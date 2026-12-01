@@ -485,6 +485,8 @@ button.chip{font-family:inherit;cursor:pointer}
           <h1 class='list-title'>‘<data:view.search.query/>’ 검색 결과</h1>
         <b:elseif cond='data:view.isArchive'/>
           <h1 class='list-title'><data:blog.pageName/> 노트</h1>
+        <b:elseif cond='data:view.isSearch'/>
+          <h1 class='list-title'>전체 노트</h1>
         <b:else/>
           <h2 class='list-title'>노트 목록</h2>
         </b:if>
@@ -513,7 +515,7 @@ button.chip{font-family:inherit;cursor:pointer}
             </b:widget-settings>
             <b:includable id='main'>
               <nav aria-label='카테고리'>
-                <a class='chip' data-all='1' expr:href='data:blog.homepageUrl'>전체</a>
+                <a class='chip' data-all='1' expr:href='data:blog.homepageUrl + &quot;search&quot;'>전체</a>
                 <b:loop values='data:labels' var='label'>
                   <a class='chip' expr:data-count='data:label.count' expr:data-label='data:label.name' expr:href='data:label.url'><data:label.name/></a>
                 </b:loop>
@@ -809,7 +811,7 @@ button.chip{font-family:inherit;cursor:pointer}
         }
         function render(open) {
           var html = '<div class="cat-row">' +
-            (allLink ? '<a class="chip" href="' + esc(allLink.href) + '"' + (!hereLabel && body.classList.contains('is-home') ? ' aria-current="page"' : '') + '>전체</a>' : '') +
+            (allLink ? '<a class="chip" href="' + esc(allLink.href) + '"' + (!hereLabel && !new URLSearchParams(location.search).get('q') ? ' aria-current="page"' : '') + '>전체</a>' : '') +
             root.kids.map(function (n) { return chip(n, open); }).join('') + '</div>';
           var path = '';
           (open ? open.split('-') : []).some(function (part) {
@@ -876,7 +878,8 @@ button.chip{font-family:inherit;cursor:pointer}
         try { per = parseInt(new URL(link.href, location.href).searchParams.get('max-results'), 10) || 0; } catch (e) {}
         if (!per) return;
         var enc = hereLabel ? encodeURIComponent(hereLabel) : '';
-        var firstUrl = hereLabel ? '/search/label/' + enc : '/';
+        // 홈에서는 1페이지 = 홈, "전체 노트"(/search)에서는 1페이지 = /search (상단 영역 없이)
+        var firstUrl = hereLabel ? '/search/label/' + enc : (location.pathname === '/' ? '/' : '/search');
         var baseUrl = hereLabel ? '/search/label/' + enc : '/search';
         var feed = hereLabel ? '/feeds/posts/summary/-/' + enc : '/feeds/posts/summary';
         var maxT = q.get('updated-max') ? Date.parse(q.get('updated-max')) : 0;
