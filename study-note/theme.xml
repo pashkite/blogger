@@ -183,6 +183,12 @@ button.chip{font-family:inherit;cursor:pointer}
 .is-single .list-row{display:none}
 
 /* ---------- 카드 ---------- */
+/* 새로고침 없이 목록을 바꾸는 동안 */
+#content{transition:opacity .15s}
+.is-loading #content{opacity:.45;pointer-events:none}
+.is-loading::after{content:"";position:fixed;top:0;left:0;height:3px;width:40%;background:var(--accent);z-index:70;animation:sn-load 1s ease-in-out infinite}
+@keyframes sn-load{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+
 /* 앨범형 (카드 격자) */
 .cards.view-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px 22px;padding-top:14px}
 .card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:4px 12px 12px 12px;padding:14px 14px 16px;display:grid;gap:8px;align-content:start;transition:transform .15s,box-shadow .15s}
@@ -739,214 +745,280 @@ button.chip{font-family:inherit;cursor:pointer}
     });
 
     /* ---------- 현재 위치 표시 (탭 · 칩) ---------- */
-    var here = decodeURIComponent(location.pathname);
-    var hereLabel = (/\/search\/label\/([^/?#]+)/.exec(here) || [])[1] || '';
-    var postLabels = $$('#postLabels [data-label]').map(function (a) { return a.getAttribute('data-label'); });
-    function pathOf(a) { try { return decodeURIComponent(new URL(a.href, location.href).pathname); } catch (e) { return ''; } }
-    (function markTabs() {
-      var tabs = $$('.tabs a'), hit = null;
-      tabs.forEach(function (a) {
-        if (hit) return;
-        var p = pathOf(a), lab = (/\/search\/label\/(.+)$/.exec(p) || [])[1];
-        if (p === '/' && here === '/') hit = a;
-        else if (lab && hereLabel && (hereLabel === lab || hereLabel.indexOf(lab + '-') === 0)) hit = a;
-        else if (lab && postLabels.some(function (n) { return n === lab || n.indexOf(lab + '-') === 0; })) hit = a;
-      });
-      if (!hit && here === '/' && tabs[0]) hit = tabs[0];
-      if (hit) hit.setAttribute('aria-current', 'page');
-    })();
-    /* ---------- 카테고리: "공부-일본어-문법" 같은 라벨을 상위 → 하위 단계로 ---------- */
-    (function categories() {
-      var nav = $('.chips nav');
-      if (!nav) return;
-      var allLink = $('a[data-all]', nav);
-      var real = {}, order = [];
-      $$('a[data-label]', nav).forEach(function (a) {
-        var n = a.getAttribute('data-label');
-        real[n] = { url: a.href, count: a.getAttribute('data-count') || '' }; order.push(n);
-      });
-      var root = { name: '', kids: [] }, index = { '': root };
-      order.forEach(function (full) {
-        var path = '';
-        full.split('-').forEach(function (part) {
-          var parent = path; path = path ? path + '-' + part : part;
-          if (!index[path]) { index[path] = { name: path, kids: [] }; index[parent].kids.push(index[path]); }
-        });
-      });
-      // 같은 단계 안에서는 하위가 있는 묶음을 앞에, 급수(N5 등)는 뒤로
-      (function sort(node) {
-        node.kids.sort(function (a, b) {
-          return (LEVEL.test(leaf(a.name)) - LEVEL.test(leaf(b.name))) || ((b.kids.length > 0) - (a.kids.length > 0));
-        });
-        node.kids.forEach(sort);
-      })(root);
+    var here = '', hereLabel = '', postLabels = [];
 
-      function within(open, name) { return open === name || open.indexOf(name + '-') === 0; }
-      function chip(node, open) {
-        var r = real[node.name], txt = esc(leaf(node.name));
-        var cur = node.name === hereLabel ? ' aria-current="page"' : within(open, node.name) ? ' aria-current="true"' : '';
-        var more = node.kids.length ? '<i aria-hidden="true">›</i>' : '';
-        if (r) return '<a class="chip" href="' + esc(r.url) + '" title="' + esc(node.name) + '"' + cur + '>' + txt + (r.count ? '<small>' + esc(r.count) + '</small>' : '') + more + '</a>';
-        return '<button class="chip" type="button" data-open="' + esc(node.name) + '" aria-expanded="' + within(open, node.name) + '"' + cur + '>' + txt + more + '</button>';
-      }
-      function render(open) {
-        var html = '<div class="cat-row">' +
-          (allLink ? '<a class="chip" href="' + esc(allLink.href) + '"' + (!hereLabel && body.classList.contains('is-home') ? ' aria-current="page"' : '') + '>전체</a>' : '') +
-          root.kids.map(function (n) { return chip(n, open); }).join('') + '</div>';
-        var path = '';
-        (open ? open.split('-') : []).some(function (part) {
-          path = path ? path + '-' + part : part;
-          var node = index[path];
-          if (!node || !node.kids.length) return true;
-          if (node.kids.length === 1) return false; // 하위가 하나뿐이면 줄을 만들지 않고 경로에 이어 붙임
-          html +='<div class="cat-row cat-sub"><span class="cat-path">' + esc(path.split('-').join(' › ')) + '</span>' +
-            node.kids.map(function (n) { return chip(n, open); }).join('') + '</div>';
-          return false;
+    /* 목록 화면 초기화: 처음 열 때와, 새로고침 없이 목록을 바꿔 끼운 뒤마다 실행 */
+    function initView() {
+      here = decodeURIComponent(location.pathname);
+      hereLabel = (/\/search\/label\/([^/?#]+)/.exec(here) || [])[1] || '';
+      postLabels = $$('#postLabels [data-label]').map(function (a) { return a.getAttribute('data-label'); });
+      function pathOf(a) { try { return decodeURIComponent(new URL(a.href, location.href).pathname); } catch (e) { return ''; } }
+      (function markTabs() {
+        var tabs = $$('.tabs a'), hit = null;
+        tabs.forEach(function (a) { a.removeAttribute('aria-current'); });
+        tabs.forEach(function (a) {
+          if (hit) return;
+          var p = pathOf(a), lab = (/\/search\/label\/(.+)$/.exec(p) || [])[1];
+          if (p === '/' && here === '/') hit = a;
+          else if (lab && hereLabel && (hereLabel === lab || hereLabel.indexOf(lab + '-') === 0)) hit = a;
+          else if (lab && postLabels.some(function (n) { return n === lab || n.indexOf(lab + '-') === 0; })) hit = a;
         });
-        nav.innerHTML = html;
-      }
-      nav.classList.add('cat');
-      var openPath = index[hereLabel] ? hereLabel : '';
-      render(openPath);
-      nav.addEventListener('click', function (e) {
-        var b = e.target.closest('button[data-open]');
-        if (!b) return;
-        var name = b.getAttribute('data-open');
-        if (within(openPath, name)) {
-          openPath = name.split('-').slice(0, -1).join('-');
-        } else {
-          openPath = name;
-          // 하위가 하나뿐인 단계는 자동으로 한 번 더 펼침 (공부 → 공부 › 일본어)
-          for (var n = index[openPath]; n && n.kids.length === 1 && !real[n.kids[0].name]; n = index[openPath]) openPath = n.kids[0].name;
-        }
-        render(openPath);
-        var again = nav.querySelector('button[data-open="' + name.replace(/"/g, '\\"') + '"]');
-        if (again) again.focus();
-      });
-    })();
-    $$('.list-title [data-label], #postLabels [data-label]').forEach(function (el) {
-      var name = el.getAttribute('data-label'); el.title = name; el.textContent = leaf(name);
-    });
-
-    /* ---------- 카드: 인덱스 탭 · 급수 도장 · 이미지 없는 카드 ---------- */
-    $$('.card').forEach(function (card) {
-      var links = $$('.card-labels a', card);
-      var names = links.map(function (a) { return a.getAttribute('data-label'); });
-      var topic = topicOf(names), lv = levelOf(names);
-      var tab = $('.card-tab', card);
-      if (topic) {
-        tab.textContent = leaf(topic); tab.title = topic;
-        tab.href = links[names.indexOf(topic)].href; tab.hidden = false;
-        card.style.setProperty('--tab', 'var(--tab' + tabIndex(leaf(topic)) + ')');
-      }
-      if (lv) { var st = $('.stamp', card); st.textContent = lv; st.hidden = false; }
-      var fb = $('.thumb-fallback', card);
-      if (fb) fb.textContent = topic ? leaf(topic) : '노트';
-    });
-    if ($('#cards') && !$('#cards .card')) $('#emptyState').hidden = false;
-
-    /* ---------- 번호 페이지네이션 (홈 · 라벨 목록) ----------
-       Blogger는 날짜 기준(updated-max)으로 페이지를 나누므로, 피드에서 글 날짜를 모아
-       각 페이지가 시작되는 날짜를 계산해 1 2 3 … 링크를 만든다. */
-    (function pageNumbers() {
-      var pager = $('.pager'), box = $('#pageNums');
-      if (!pager || !box) return;
-      var q = new URLSearchParams(location.search);
-      if (q.get('q') || (!hereLabel && !/^\/(search)?$/.test(location.pathname))) return; // 검색·보관함은 이전/다음만
-      var link = $('.older', pager) || $('.newer', pager);
-      var per = 0;
-      try { per = parseInt(new URL(link.href, location.href).searchParams.get('max-results'), 10) || 0; } catch (e) {}
-      if (!per) return;
-      var enc = hereLabel ? encodeURIComponent(hereLabel) : '';
-      var firstUrl = hereLabel ? '/search/label/' + enc : '/';
-      var baseUrl = hereLabel ? '/search/label/' + enc : '/search';
-      var feed = hereLabel ? '/feeds/posts/summary/-/' + enc : '/feeds/posts/summary';
-      var maxT = q.get('updated-max') ? Date.parse(q.get('updated-max')) : 0;
-      var dates = [];
-      function load(start) {
-        return fetch(feed + '?alt=json&orderby=published&max-results=150&start-index=' + start)
-          .then(function (r) { return r.json(); })
-          .then(function (j) {
-            var es = j.feed.entry || [];
-            es.forEach(function (e) { dates.push(e.published.$t); });
-            var total = parseInt(j.feed.openSearch$totalResults.$t, 10) || 0;
-            if (es.length && dates.length < total && dates.length < 3000) return load(start + es.length);
+        if (!hit && here === '/' && tabs[0]) hit = tabs[0];
+        if (hit) hit.setAttribute('aria-current', 'page');
+      })();
+      /* ---------- 카테고리: "공부-일본어-문법" 같은 라벨을 상위 → 하위 단계로 ---------- */
+      (function categories() {
+        var nav = $('.chips nav');
+        if (!nav) return;
+        var allLink = $('a[data-all]', nav);
+        var real = {}, order = [];
+        $$('a[data-label]', nav).forEach(function (a) {
+          var n = a.getAttribute('data-label');
+          real[n] = { url: a.href, count: a.getAttribute('data-count') || '' }; order.push(n);
+        });
+        var root = { name: '', kids: [] }, index = { '': root };
+        order.forEach(function (full) {
+          var path = '';
+          full.split('-').forEach(function (part) {
+            var parent = path; path = path ? path + '-' + part : part;
+            if (!index[path]) { index[path] = { name: path, kids: [] }; index[parent].kids.push(index[path]); }
           });
-      }
-      load(1).then(function () {
-        var pages = Math.ceil(dates.length / per);
-        if (pages < 2) return;
-        var cur = 1;
-        if (maxT) cur = Math.floor(dates.filter(function (d) { return Date.parse(d) >= maxT; }).length / per) + 1;
-        var url = function (n) {
-          if (n === 1) return firstUrl;
-          var d = dates[(n - 1) * per - 1].replace(/\.\d{3}/, '');
-          return baseUrl + '?updated-max=' + encodeURIComponent(d) + '&max-results=' + per;
-        };
-        var list = [];
-        for (var i = 1; i <= pages; i++) {
-          if (i === 1 || i === pages || Math.abs(i - cur) <= 2) list.push(i);
-          else if (list[list.length - 1] !== 0) list.push(0);
+        });
+        // 같은 단계 안에서는 하위가 있는 묶음을 앞에, 급수(N5 등)는 뒤로
+        (function sort(node) {
+          node.kids.sort(function (a, b) {
+            return (LEVEL.test(leaf(a.name)) - LEVEL.test(leaf(b.name))) || ((b.kids.length > 0) - (a.kids.length > 0));
+          });
+          node.kids.forEach(sort);
+        })(root);
+
+        function within(open, name) { return open === name || open.indexOf(name + '-') === 0; }
+        function chip(node, open) {
+          var r = real[node.name], txt = esc(leaf(node.name));
+          var cur = node.name === hereLabel ? ' aria-current="page"' : within(open, node.name) ? ' aria-current="true"' : '';
+          var more = node.kids.length ? '<i aria-hidden="true">›</i>' : '';
+          if (r) return '<a class="chip" href="' + esc(r.url) + '" title="' + esc(node.name) + '"' + cur + '>' + txt + (r.count ? '<small>' + esc(r.count) + '</small>' : '') + more + '</a>';
+          return '<button class="chip" type="button" data-open="' + esc(node.name) + '" aria-expanded="' + within(open, node.name) + '"' + cur + '>' + txt + more + '</button>';
         }
-        box.innerHTML = list.map(function (n) {
-          if (!n) return '<span class="gap" aria-hidden="true">…</span>';
-          if (n === cur) return '<span class="num" aria-current="page">' + n + '</span>';
-          return '<a class="num" href="' + esc(url(n)) + '" aria-label="' + n + '페이지">' + n + '</a>';
-        }).join('');
-        box.hidden = false;
-      }).catch(function () {});
-    })();
-
-    /* ---------- 목록 보기 방식: 리스트 · 앨범 · 제목만 (선택을 기억) ---------- */
-    (function viewSwitch() {
-      var cards = $('#cards'), sw = $('.view-switch');
-      if (!sw) return;
-      if (!cards || !$('.card', cards)) { sw.hidden = true; return; }
-      var VIEWS = ['list', 'grid', 'title'];
-      function apply(v) {
-        if (VIEWS.indexOf(v) < 0) v = 'list';
-        VIEWS.forEach(function (x) { cards.classList.toggle('view-' + x, x === v); });
-        $$('button', sw).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
-      }
-      apply(store.get('sn-view'));
-      sw.addEventListener('click', function (e) {
-        var b = e.target.closest('button[data-view]');
-        if (!b) return;
-        var v = b.getAttribute('data-view');
-        apply(v); store.set('sn-view', v);
+        function render(open) {
+          var html = '<div class="cat-row">' +
+            (allLink ? '<a class="chip" href="' + esc(allLink.href) + '"' + (!hereLabel && body.classList.contains('is-home') ? ' aria-current="page"' : '') + '>전체</a>' : '') +
+            root.kids.map(function (n) { return chip(n, open); }).join('') + '</div>';
+          var path = '';
+          (open ? open.split('-') : []).some(function (part) {
+            path = path ? path + '-' + part : part;
+            var node = index[path];
+            if (!node || !node.kids.length) return true;
+            if (node.kids.length === 1) return false; // 하위가 하나뿐이면 줄을 만들지 않고 경로에 이어 붙임
+            html +='<div class="cat-row cat-sub"><span class="cat-path">' + esc(path.split('-').join(' › ')) + '</span>' +
+              node.kids.map(function (n) { return chip(n, open); }).join('') + '</div>';
+            return false;
+          });
+          nav.innerHTML = html;
+        }
+        nav.classList.add('cat');
+        var openPath = index[hereLabel] ? hereLabel : '';
+        render(openPath);
+        nav.addEventListener('click', function (e) {
+          var b = e.target.closest('button[data-open]');
+          if (!b) return;
+          var name = b.getAttribute('data-open');
+          if (within(openPath, name)) {
+            openPath = name.split('-').slice(0, -1).join('-');
+          } else {
+            openPath = name;
+            // 하위가 하나뿐인 단계는 자동으로 한 번 더 펼침 (공부 → 공부 › 일본어)
+            for (var n = index[openPath]; n && n.kids.length === 1 && !real[n.kids[0].name]; n = index[openPath]) openPath = n.kids[0].name;
+          }
+          render(openPath);
+          var again = nav.querySelector('button[data-open="' + name.replace(/"/g, '\\"') + '"]');
+          if (again) again.focus();
+        });
+      })();
+      $$('.list-title [data-label], #postLabels [data-label]').forEach(function (el) {
+        var name = el.getAttribute('data-label'); el.title = name; el.textContent = leaf(name);
       });
-    })();
 
-    /* ---------- 홈: 제목 · 최신 노트 ---------- */
-    (function hero() {
-      if (!$('#hero')) return;
-      var src = $('#studyConfig .widget-content');
-      var lines = (src ? src.textContent : '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-      lines.forEach(function (line) {
-        var m = /^heading\s*:\s*(.*)$/i.exec(line);
-        if (m) $('#heroHeading').innerHTML = esc(m[1]).replace(/\[(.+?)\]/g, '<span class="mark">$1</span>').replace(/,\s*/, ',<br/>');
+      /* ---------- 카드: 인덱스 탭 · 급수 도장 · 이미지 없는 카드 ---------- */
+      $$('.card').forEach(function (card) {
+        var links = $$('.card-labels a', card);
+        var names = links.map(function (a) { return a.getAttribute('data-label'); });
+        var topic = topicOf(names), lv = levelOf(names);
+        var tab = $('.card-tab', card);
+        if (topic) {
+          tab.textContent = leaf(topic); tab.title = topic;
+          tab.href = links[names.indexOf(topic)].href; tab.hidden = false;
+          card.style.setProperty('--tab', 'var(--tab' + tabIndex(leaf(topic)) + ')');
+        }
+        if (lv) { var st = $('.stamp', card); st.textContent = lv; st.hidden = false; }
+        var fb = $('.thumb-fallback', card);
+        if (fb) fb.textContent = topic ? leaf(topic) : '노트';
       });
+      if ($('#cards') && !$('#cards .card')) $('#emptyState').hidden = false;
 
-      // 최신 노트: 목록 첫 카드를 히어로에 크게 보여주고, 목록에서는 숨김
-      var first = $('#cards .card'), box = $('#latest');
-      if (first && box) {
-        var link = $('.card-title a', first), img = $('.card-thumb img', first), fb = $('.thumb-fallback', first);
-        var tab = $('.card-tab', first), stamp = $('.stamp', first), time = $('time', first), ex = $('.card-excerpt', first);
-        var hasTab = tab && !tab.hidden, hasStamp = stamp && !stamp.hidden;
-        var big = img ? img.getAttribute('src').replace(/w640-h360/, 'w1200-h675') : '';
-        box.outerHTML =
-          '<a class="latest" id="latest" href="' + esc(link.href) + '" style="' + esc(first.getAttribute('style') || '') + '">' +
-            '<span class="latest-top"><b>새로 쓴 노트</b>' + (time ? '<time datetime="' + esc(time.getAttribute('datetime') || '') + '">' + esc(time.textContent) + '</time>' : '') + '</span>' +
-            '<span class="card-thumb">' + (img ? '<img alt="" decoding="async" src="' + esc(big) + '" width="1200" height="675"/>' : '<span class="thumb-fallback">' + esc(fb ? fb.textContent : '노트') + '</span>') + '</span>' +
-            (hasTab || hasStamp ? '<span class="latest-meta">' +
-              (hasTab ? '<span class="latest-tab">' + esc(tab.textContent) + '</span>' : '') +
-              (hasStamp ? '<span class="stamp">' + esc(stamp.textContent) + '</span>' : '') + '</span>' : '') +
-            '<span class="latest-title">' + esc(link.textContent.trim()) + '</span>' +
-            (ex && ex.textContent.trim() ? '<span class="latest-excerpt">' + esc(ex.textContent.trim()) + '</span>' : '') +
-            '<span class="latest-go">읽어 보기 →</span>' +
-          '</a>';
-        if ($$('#cards .card').length > 1) first.hidden = true;
+      /* ---------- 번호 페이지네이션 (홈 · 라벨 목록) ----------
+         Blogger는 날짜 기준(updated-max)으로 페이지를 나누므로, 피드에서 글 날짜를 모아
+         각 페이지가 시작되는 날짜를 계산해 1 2 3 … 링크를 만든다. */
+      (function pageNumbers() {
+        var pager = $('.pager'), box = $('#pageNums');
+        if (!pager || !box) return;
+        var q = new URLSearchParams(location.search);
+        if (q.get('q') || (!hereLabel && !/^\/(search)?$/.test(location.pathname))) return; // 검색·보관함은 이전/다음만
+        var link = $('.older', pager) || $('.newer', pager);
+        var per = 0;
+        try { per = parseInt(new URL(link.href, location.href).searchParams.get('max-results'), 10) || 0; } catch (e) {}
+        if (!per) return;
+        var enc = hereLabel ? encodeURIComponent(hereLabel) : '';
+        var firstUrl = hereLabel ? '/search/label/' + enc : '/';
+        var baseUrl = hereLabel ? '/search/label/' + enc : '/search';
+        var feed = hereLabel ? '/feeds/posts/summary/-/' + enc : '/feeds/posts/summary';
+        var maxT = q.get('updated-max') ? Date.parse(q.get('updated-max')) : 0;
+        var dates = [];
+        function load(start) {
+          return fetch(feed + '?alt=json&orderby=published&max-results=150&start-index=' + start)
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              var es = j.feed.entry || [];
+              es.forEach(function (e) { dates.push(e.published.$t); });
+              var total = parseInt(j.feed.openSearch$totalResults.$t, 10) || 0;
+              if (es.length && dates.length < total && dates.length < 3000) return load(start + es.length);
+            });
+        }
+        load(1).then(function () {
+          var pages = Math.ceil(dates.length / per);
+          if (pages < 2) return;
+          var cur = 1;
+          if (maxT) cur = Math.floor(dates.filter(function (d) { return Date.parse(d) >= maxT; }).length / per) + 1;
+          var url = function (n) {
+            if (n === 1) return firstUrl;
+            var d = dates[(n - 1) * per - 1].replace(/\.\d{3}/, '');
+            return baseUrl + '?updated-max=' + encodeURIComponent(d) + '&max-results=' + per;
+          };
+          var list = [];
+          for (var i = 1; i <= pages; i++) {
+            if (i === 1 || i === pages || Math.abs(i - cur) <= 2) list.push(i);
+            else if (list[list.length - 1] !== 0) list.push(0);
+          }
+          box.innerHTML = list.map(function (n) {
+            if (!n) return '<span class="gap" aria-hidden="true">…</span>';
+            if (n === cur) return '<span class="num" aria-current="page">' + n + '</span>';
+            return '<a class="num" href="' + esc(url(n)) + '" aria-label="' + n + '페이지">' + n + '</a>';
+          }).join('');
+          box.hidden = false;
+        }).catch(function () {});
+      })();
+
+      /* ---------- 목록 보기 방식: 리스트 · 앨범 · 제목만 (선택을 기억) ---------- */
+      (function viewSwitch() {
+        var cards = $('#cards'), sw = $('.view-switch');
+        if (!sw) return;
+        if (!cards || !$('.card', cards)) { sw.hidden = true; return; }
+        var VIEWS = ['list', 'grid', 'title'];
+        function apply(v) {
+          if (VIEWS.indexOf(v) < 0) v = 'list';
+          VIEWS.forEach(function (x) { cards.classList.toggle('view-' + x, x === v); });
+          $$('button', sw).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
+        }
+        apply(store.get('sn-view'));
+        sw.addEventListener('click', function (e) {
+          var b = e.target.closest('button[data-view]');
+          if (!b) return;
+          var v = b.getAttribute('data-view');
+          apply(v); store.set('sn-view', v);
+        });
+      })();
+
+      /* ---------- 홈: 제목 · 최신 노트 ---------- */
+      (function hero() {
+        if (!$('#hero')) return;
+        var src = $('#studyConfig .widget-content');
+        var lines = (src ? src.textContent : '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        lines.forEach(function (line) {
+          var m = /^heading\s*:\s*(.*)$/i.exec(line);
+          if (m) $('#heroHeading').innerHTML = esc(m[1]).replace(/\[(.+?)\]/g, '<span class="mark">$1</span>').replace(/,\s*/, ',<br/>');
+        });
+
+        // 최신 노트: 목록 첫 카드를 히어로에 크게 보여주고, 목록에서는 숨김
+        var first = $('#cards .card'), box = $('#latest');
+        if (first && box) {
+          var link = $('.card-title a', first), img = $('.card-thumb img', first), fb = $('.thumb-fallback', first);
+          var tab = $('.card-tab', first), stamp = $('.stamp', first), time = $('time', first), ex = $('.card-excerpt', first);
+          var hasTab = tab && !tab.hidden, hasStamp = stamp && !stamp.hidden;
+          var big = img ? img.getAttribute('src').replace(/w640-h360/, 'w1200-h675') : '';
+          box.outerHTML =
+            '<a class="latest" id="latest" href="' + esc(link.href) + '" style="' + esc(first.getAttribute('style') || '') + '">' +
+              '<span class="latest-top"><b>새로 쓴 노트</b>' + (time ? '<time datetime="' + esc(time.getAttribute('datetime') || '') + '">' + esc(time.textContent) + '</time>' : '') + '</span>' +
+              '<span class="card-thumb">' + (img ? '<img alt="" decoding="async" src="' + esc(big) + '" width="1200" height="675"/>' : '<span class="thumb-fallback">' + esc(fb ? fb.textContent : '노트') + '</span>') + '</span>' +
+              (hasTab || hasStamp ? '<span class="latest-meta">' +
+                (hasTab ? '<span class="latest-tab">' + esc(tab.textContent) + '</span>' : '') +
+                (hasStamp ? '<span class="stamp">' + esc(stamp.textContent) + '</span>' : '') + '</span>' : '') +
+              '<span class="latest-title">' + esc(link.textContent.trim()) + '</span>' +
+              (ex && ex.textContent.trim() ? '<span class="latest-excerpt">' + esc(ex.textContent.trim()) + '</span>' : '') +
+              '<span class="latest-go">읽어 보기 →</span>' +
+            '</a>';
+          if ($$('#cards .card').length > 1) first.hidden = true;
+        }
+      })();
+
+    }
+    initView();
+
+    /* ---------- 새로고침 없이 목록 바꾸기 ----------
+       카테고리 · 페이지 번호 · 상단 탭처럼 목록 페이지로 가는 링크는
+       새 페이지를 뒤에서 받아와 본문(#content)만 바꿔 끼우고 주소만 바꾼다. */
+    (function softNav() {
+      if (!window.fetch || !window.DOMParser || !history.pushState) return;
+      function isListUrl(u) {
+        return u.origin === location.origin &&
+          (u.pathname === '/' || u.pathname === '/search' || u.pathname.indexOf('/search/label/') === 0);
       }
+      var busy = null;
+      function go(url, push) {
+        if (busy) busy.abort();
+        var ctrl = window.AbortController ? new AbortController() : null;
+        busy = ctrl;
+        body.classList.add('is-loading');
+        fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var next = doc.getElementById('content'), cur = document.getElementById('content');
+          if (!next || !cur) throw new Error('no content');
+          var list = $('.list-row');
+          var listTop = list ? list.getBoundingClientRect().top + window.scrollY : 0;
+          cur.parentNode.replaceChild(document.importNode(next, true), cur);
+          body.className = doc.body.className;
+          document.title = doc.title;
+          if (push) history.pushState({ sn: 1 }, '', url);
+          initView();
+          // 목록을 보던 위치보다 아래에 있었다면 목록 머리로 올려 줌
+          var row = $('.list-row');
+          var target = row ? row.getBoundingClientRect().top + window.scrollY - 12 : 0;
+          if (window.scrollY > Math.min(target, listTop)) window.scrollTo(0, Math.max(0, target));
+        }).catch(function (e) {
+          if (e && e.name === 'AbortError') return;
+          location.href = url; // 실패하면 평소처럼 이동
+        }).then(function () {
+          if (busy === ctrl) { busy = null; body.classList.remove('is-loading'); }
+        });
+      }
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (!body.classList.contains('is-list')) return;
+        var a = e.target.closest('a[href]');
+        if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+        var u;
+        try { u = new URL(a.href, location.href); } catch (err) { return; }
+        if (!isListUrl(u)) return;
+        e.preventDefault();
+        if (u.href === location.href) return;
+        go(u.href, true);
+      });
+      history.replaceState({ sn: 1 }, '', location.href);
+      window.addEventListener('popstate', function (e) {
+        if (e.state && e.state.sn && isListUrl(new URL(location.href))) go(location.href, false);
+      });
     })();
 
     /* ---------- 글 페이지 ---------- */
