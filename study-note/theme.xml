@@ -114,14 +114,16 @@ button{font:inherit;color:inherit}
 .logo{font-family:var(--serif);font-weight:700;font-size:22px;text-decoration:none;padding-bottom:12px;margin-right:auto;line-height:1.4}
 .logo small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500;margin-left:6px}
 .tabs .widget{margin:0}
-.tabs nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs nav{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
 .tabs nav::-webkit-scrollbar{display:none}
-.tabs a{text-decoration:none;font-size:14px;padding:8px 16px 7px;border:2px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;background:var(--card);white-space:nowrap;position:relative;top:2px;color:var(--muted)}
+.tabs a{text-decoration:none;font-size:14px;padding:8px 16px 7px;border:2px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;background:var(--card);white-space:nowrap;position:relative;top:2px;color:var(--muted);transition:padding .15s ease,color .15s}
+.tabs a:hover{padding-top:11px;color:var(--ink)}
 .tabs a:nth-child(4n+2){background:var(--tab2)}
 .tabs a:nth-child(4n+3){background:var(--tab3)}
 .tabs a:nth-child(4n+4){background:var(--tab4)}
 .tabs a:nth-child(4n+5){background:var(--tab1)}
-.tabs a[aria-current]{background:var(--paper);color:var(--ink);font-weight:700;padding-bottom:9px}
+/* 선택된 탭: 제 색은 그대로 두고 위로 솟아오르게 */
+.tabs a[aria-current]{padding-top:15px;color:var(--ink);font-weight:700;z-index:1}
 .head-tools{display:flex;gap:2px;padding-bottom:8px}
 
 /* ---------- 검색 ---------- */
@@ -317,6 +319,8 @@ button{font:inherit;color:inherit}
   .page::before{left:20px}
   .page-pn a{max-width:100%;width:100%}
   .tabs a{padding:7px 11px 6px;font-size:13px}
+  .tabs a:hover{padding-top:9px}
+  .tabs a[aria-current]{padding-top:13px}
   .logo small{display:none}
   .latest-title{font-size:17.5px}
   .to-top{right:14px;bottom:14px}
