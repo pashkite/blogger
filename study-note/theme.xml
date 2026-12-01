@@ -44,12 +44,12 @@
 
   <b:skin><![CDATA[
 /*
-  Theme   : 학습 노트 (Study Note)
+  Theme   : 잡동사니 노트 (Note)
   Author  : PAshKite
-  Note    : 모눈종이 바탕 · 공책 인덱스 탭 · 형광펜 강조의 공부 블로그 테마
+  Note    : 모눈종이 바탕 · 공책 인덱스 탭 · 형광펜 강조의 개인 블로그 테마
 
 <Variable name="keycolor" description="Main Color" type="color" default="#2e6b50" value="#2e6b50"/>
-<Group description="학습 노트 색상 (라이트 모드)" selector="body">
+<Group description="노트 색상 (라이트 모드)" selector="body">
   <Variable name="note.accent" description="잉크(포인트) 색" type="color" default="#2e6b50" value="#2e6b50"/>
   <Variable name="note.marker" description="형광펜 색" type="color" default="#ffe27a" value="#ffe27a"/>
   <Variable name="note.paper" description="종이 바탕색" type="color" default="#f7f8f4" value="#f7f8f4"/>
@@ -138,11 +138,6 @@ button{font:inherit;color:inherit}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;padding-block:52px 40px;align-items:center}
 .hero h1{font-family:var(--serif);font-size:clamp(30px,4.6vw,46px);line-height:1.35;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
 .hero-desc{margin:0 0 22px;color:var(--muted);font-size:16.5px;max-width:30em}
-.progress{display:grid;gap:6px;max-width:360px;font-size:13.5px}
-.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-variant-numeric:tabular-nums}
-.progress-top b{color:var(--ink)}
-.progress-bar{height:10px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
-.progress-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s ease}
 .latest{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px 16px 18px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:8px;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .latest:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .latest-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding:0 4px;font-variant-numeric:tabular-nums}
@@ -333,13 +328,12 @@ button{font:inherit;color:inherit}
 
 <body expr:class='(data:view.isSingleItem ? "is-single" : "is-list") + (data:view.isHomepage ? " is-home" : "")'>
 
-  <!-- 홈 제목과 학습 진도 설정 (레이아웃 > 학습 설정 위젯에서 수정) -->
+  <!-- 홈 제목 설정 (레이아웃 > 홈 설정 위젯에서 수정) -->
   <div class='hidden-section' id='studyConfig'>
-    <b:section id='study' maxwidgets='1' name='학습 설정' showaddelement='no'>
-      <b:widget id='HTML1' locked='true' title='학습 설정' type='HTML' version='2' visible='true'>
+    <b:section id='study' maxwidgets='1' name='홈 설정' showaddelement='no'>
+      <b:widget id='HTML1' locked='true' title='홈 설정' type='HTML' version='2' visible='true'>
         <b:widget-settings>
-          <b:widget-setting name='content'>heading: 오늘도 [한 장씩], 배운 것을 적어 둡니다.
-progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도</b:widget-setting>
+          <b:widget-setting name='content'>heading: 오늘도 [한 장씩], 좋아하는 것을 적어 둡니다.</b:widget-setting>
         </b:widget-settings>
         <b:includable id='main'>
           <div class='widget-content'><data:content/></div>
@@ -350,7 +344,7 @@ progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도</b:widget-settin
 
   <header class='site-head'>
     <div class='wrap'>
-      <a class='logo' expr:href='data:blog.homepageUrl'><data:blog.title/><small>학습 노트</small></a>
+      <a class='logo' expr:href='data:blog.homepageUrl'><data:blog.title/></a>
       <b:section class='tabs' id='nav' maxwidgets='1' name='상단 탭 메뉴' showaddelement='no'>
         <b:widget id='LinkList1' locked='true' title='상단 탭' type='LinkList' version='2' visible='true'>
           <b:widget-settings>
@@ -388,7 +382,7 @@ progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도</b:widget-settin
     <form class='search-box' expr:action='data:blog.searchUrl' method='get' role='search'>
       <label for='searchInput'>노트 검색</label>
       <div class='search-row'>
-        <input autocomplete='off' id='searchInput' name='q' placeholder='예: 히라가나, JLPT, 편의점' type='search'/>
+        <input autocomplete='off' id='searchInput' name='q' placeholder='검색어를 입력하세요' type='search'/>
         <button type='submit'>검색</button>
       </div>
       <p>Esc 키로 닫을 수 있어요. 어느 페이지에서든 / 키를 누르면 검색이 열려요.</p>
@@ -400,16 +394,12 @@ progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도</b:widget-settin
     <b:if cond='data:view.isHomepage'>
       <section class='hero' id='hero'>
         <div>
-          <h1 id='heroHeading'>오늘도 <span class='mark'>한 장씩</span>,<br/>배운 것을 적어 둡니다.</h1>
+          <h1 id='heroHeading'>오늘도 <span class='mark'>한 장씩</span>,<br/>좋아하는 것을 적어 둡니다.</h1>
           <b:if cond='data:blog.metaDescription'>
             <p class='hero-desc'><data:blog.metaDescription/></p>
           <b:else/>
-            <p class='hero-desc'>일본어 공부, 개발과 프로젝트, 게임과 리뷰를 노트처럼 정리하는 개인 블로그입니다.</p>
+            <p class='hero-desc'>좋아하는 것을 자유롭게 기록하는 개인 블로그입니다.</p>
           </b:if>
-          <div class='progress' hidden='hidden' id='progress'>
-            <div class='progress-top'><b id='progressTitle'/><span id='progressCount'/></div>
-            <div aria-valuemax='100' aria-valuemin='0' aria-valuenow='0' class='progress-bar' id='progressBar' role='progressbar'><i/></div>
-          </div>
         </div>
         <div hidden='hidden' id='latest'/>
       </section>
@@ -706,20 +696,14 @@ progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도</b:widget-settin
     });
     if ($('#cards') && !$('#cards .card')) $('#emptyState').hidden = false;
 
-    /* ---------- 홈: 제목 · 최신 노트 · 학습 진도 ---------- */
+    /* ---------- 홈: 제목 · 최신 노트 ---------- */
     (function hero() {
       if (!$('#hero')) return;
       var src = $('#studyConfig .widget-content');
       var lines = (src ? src.textContent : '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-      var progress = null;
       lines.forEach(function (line) {
-        var m = /^(heading|progress)\s*:\s*(.*)$/i.exec(line);
-        if (m && m[1].toLowerCase() === 'heading') {
-          $('#heroHeading').innerHTML = esc(m[2]).replace(/\[(.+?)\]/g, '<span class="mark">$1</span>').replace(/,\s*/, ',<br/>');
-        } else if (m) {
-          var p = m[2].split('|').map(function (s) { return s.trim(); });
-          if (p[0]) progress = { label: p[0], goal: parseInt(p[1], 10) || 0, title: p[2] || leaf(p[0]) + ' 진도' };
-        }
+        var m = /^heading\s*:\s*(.*)$/i.exec(line);
+        if (m) $('#heroHeading').innerHTML = esc(m[1]).replace(/\[(.+?)\]/g, '<span class="mark">$1</span>').replace(/,\s*/, ',<br/>');
       });
 
       // 최신 노트: 목록 첫 카드를 히어로에 크게 보여주고, 목록에서는 숨김
@@ -741,18 +725,6 @@ progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도</b:widget-settin
             '<span class="latest-go">읽어 보기 →</span>' +
           '</a>';
         if ($$('#cards .card').length > 1) first.hidden = true;
-      }
-
-      if (progress && progress.goal > 0) {
-        fetch(labelFeed(progress.label, 0)).then(function (r) { return r.json(); }).then(function (j) {
-          var n = parseInt(j.feed.openSearch$totalResults.$t, 10) || 0;
-          var pct = Math.min(100, Math.round(n / progress.goal * 100));
-          $('#progressTitle').textContent = progress.title;
-          $('#progressCount').textContent = n + ' / ' + progress.goal + '편';
-          var bar = $('#progressBar'); bar.setAttribute('aria-valuenow', pct); bar.setAttribute('aria-label', progress.title);
-          $('#progress').hidden = false;
-          requestAnimationFrame(function () { $('i', bar).style.width = pct + '%'; });
-        }).catch(function () {});
       }
     })();
 
