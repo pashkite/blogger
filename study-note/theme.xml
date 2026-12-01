@@ -143,15 +143,18 @@ button{font:inherit;color:inherit}
 .progress-top b{color:var(--ink)}
 .progress-bar{height:10px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
 .progress-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s ease}
-.word-card{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px 24px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:10px}
-.word-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
-.word-top b{color:var(--accent);font-size:12.5px;letter-spacing:.06em}
-.word-big{font-family:var(--jp);font-size:44px;font-weight:700;line-height:1.5}
-.word-big rt{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:.1em}
-.word-mean{font-size:17px;font-weight:700}
-.word-sent{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
-.word-sent .ja{display:block;color:var(--ink);font-size:16px}
-.word-card .pill-btn{justify-self:start}
+.latest{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px 16px 18px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:8px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.latest:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.latest-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding:0 4px;font-variant-numeric:tabular-nums}
+.latest-top b{color:var(--accent);font-size:12.5px;letter-spacing:.06em}
+.latest .card-thumb{border-radius:10px}
+.latest .thumb-fallback{font-size:34px}
+.latest-meta{display:flex;gap:6px;align-items:center;padding:4px 4px 0}
+.latest-tab{font-size:12px;font-weight:700;padding:1px 10px;border-radius:6px;background:var(--tab,var(--tab2))}
+.latest-title{font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-.02em;padding:0 4px;text-wrap:balance}
+.latest:hover .latest-title{text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:5px;text-underline-offset:-2px}
+.latest-excerpt{font-size:14px;color:var(--muted);padding:0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.latest-go{font-size:13.5px;font-weight:700;color:var(--accent);padding:2px 4px 0;justify-self:end}
 
 /* ---------- 목록 머리 + 라벨 칩 ---------- */
 .list-head{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;padding-block:8px 22px}
@@ -320,7 +323,7 @@ button{font:inherit;color:inherit}
   .page-pn a{max-width:100%;width:100%}
   .tabs a{padding:7px 11px 6px;font-size:13px}
   .logo small{display:none}
-  .word-big{font-size:38px}
+  .latest-title{font-size:17.5px}
   .to-top{right:14px;bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
@@ -330,18 +333,13 @@ button{font:inherit;color:inherit}
 
 <body expr:class='(data:view.isSingleItem ? "is-single" : "is-list") + (data:view.isHomepage ? " is-home" : "")'>
 
-  <!-- 홈 '오늘의 단어'와 학습 진도 설정 (레이아웃 > 학습 설정 위젯에서 수정) -->
+  <!-- 홈 제목과 학습 진도 설정 (레이아웃 > 학습 설정 위젯에서 수정) -->
   <div class='hidden-section' id='studyConfig'>
     <b:section id='study' maxwidgets='1' name='학습 설정' showaddelement='no'>
       <b:widget id='HTML1' locked='true' title='학습 설정' type='HTML' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'>heading: 오늘도 [한 장씩], 배운 것을 적어 둡니다.
-progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도
-勉強 | べんきょう | 공부 | 毎日、日本語を勉強します。 | 매일 일본어를 공부합니다.
-今日 | きょう | 오늘 | 今日はいい天気ですね。 | 오늘은 날씨가 좋네요.
-友達 | ともだち | 친구 | 友達と映画を見ました。 | 친구와 영화를 봤습니다.
-駅 | えき | 역 | 駅はどこですか。 | 역은 어디입니까?
-水 | みず | 물 | 水をください。 | 물 주세요.</b:widget-setting>
+progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도</b:widget-setting>
         </b:widget-settings>
         <b:includable id='main'>
           <div class='widget-content'><data:content/></div>
@@ -413,7 +411,7 @@ progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도
             <div aria-valuemax='100' aria-valuemin='0' aria-valuenow='0' class='progress-bar' id='progressBar' role='progressbar'><i/></div>
           </div>
         </div>
-        <div aria-live='polite' class='word-card' hidden='hidden' id='wordCard'/>
+        <div hidden='hidden' id='latest'/>
       </section>
     </b:if>
 
@@ -708,13 +706,12 @@ progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도
     });
     if ($('#cards') && !$('#cards .card')) $('#emptyState').hidden = false;
 
-    /* ---------- 홈: 제목 · 오늘의 단어 · 학습 진도 ---------- */
+    /* ---------- 홈: 제목 · 최신 노트 · 학습 진도 ---------- */
     (function hero() {
       if (!$('#hero')) return;
       var src = $('#studyConfig .widget-content');
-      if (!src) return;
-      var lines = src.textContent.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-      var words = [], progress = null;
+      var lines = (src ? src.textContent : '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var progress = null;
       lines.forEach(function (line) {
         var m = /^(heading|progress)\s*:\s*(.*)$/i.exec(line);
         if (m && m[1].toLowerCase() === 'heading') {
@@ -722,27 +719,28 @@ progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도
         } else if (m) {
           var p = m[2].split('|').map(function (s) { return s.trim(); });
           if (p[0]) progress = { label: p[0], goal: parseInt(p[1], 10) || 0, title: p[2] || leaf(p[0]) + ' 진도' };
-        } else if (line.indexOf('|') > -1) {
-          var w = line.split('|').map(function (s) { return s.trim(); });
-          if (w[0]) words.push({ k: w[0], r: w[1] || '', m: w[2] || '', s: w[3] || '', sk: w[4] || '' });
         }
       });
 
-      var card = $('#wordCard');
-      if (words.length) {
-        var i = Math.floor(Date.now() / 864e5) % words.length;
-        var draw = function () {
-          var w = words[i];
-          card.innerHTML =
-            '<div class="word-top"><b>오늘의 단어</b><span>' + (i + 1) + ' / ' + words.length + '</span></div>' +
-            '<div class="word-big" lang="ja">' + (w.r ? '<ruby>' + esc(w.k) + '<rt>' + esc(w.r) + '</rt></ruby>' : esc(w.k)) + '</div>' +
-            (w.m ? '<div class="word-mean">' + esc(w.m) + '</div>' : '') +
-            (w.s ? '<div class="word-sent"><span class="ja" lang="ja">' + esc(w.s) + '</span>' + esc(w.sk) + '</div>' : '') +
-            (words.length > 1 ? '<button class="pill-btn" type="button">다른 단어 보기</button>' : '');
-          var b = $('button', card);
-          if (b) b.addEventListener('click', function () { i = (i + 1) % words.length; draw(); $('button', card).focus(); });
-        };
-        draw(); card.hidden = false;
+      // 최신 노트: 목록 첫 카드를 히어로에 크게 보여주고, 목록에서는 숨김
+      var first = $('#cards .card'), box = $('#latest');
+      if (first && box) {
+        var link = $('.card-title a', first), img = $('.card-thumb img', first), fb = $('.thumb-fallback', first);
+        var tab = $('.card-tab', first), stamp = $('.stamp', first), time = $('time', first), ex = $('.card-excerpt', first);
+        var hasTab = tab && !tab.hidden, hasStamp = stamp && !stamp.hidden;
+        var big = img ? img.getAttribute('src').replace(/w640-h360/, 'w1200-h675') : '';
+        box.outerHTML =
+          '<a class="latest" id="latest" href="' + esc(link.href) + '" style="' + esc(first.getAttribute('style') || '') + '">' +
+            '<span class="latest-top"><b>새로 쓴 노트</b>' + (time ? '<time datetime="' + esc(time.getAttribute('datetime') || '') + '">' + esc(time.textContent) + '</time>' : '') + '</span>' +
+            '<span class="card-thumb">' + (img ? '<img alt="" decoding="async" src="' + esc(big) + '" width="1200" height="675"/>' : '<span class="thumb-fallback">' + esc(fb ? fb.textContent : '노트') + '</span>') + '</span>' +
+            (hasTab || hasStamp ? '<span class="latest-meta">' +
+              (hasTab ? '<span class="latest-tab">' + esc(tab.textContent) + '</span>' : '') +
+              (hasStamp ? '<span class="stamp">' + esc(stamp.textContent) + '</span>' : '') + '</span>' : '') +
+            '<span class="latest-title">' + esc(link.textContent.trim()) + '</span>' +
+            (ex && ex.textContent.trim() ? '<span class="latest-excerpt">' + esc(ex.textContent.trim()) + '</span>' : '') +
+            '<span class="latest-go">읽어 보기 →</span>' +
+          '</a>';
+        if ($$('#cards .card').length > 1) first.hidden = true;
       }
 
       if (progress && progress.goal > 0) {
