@@ -154,7 +154,13 @@ button{font:inherit;color:inherit}
 .latest-go{font-size:13.5px;font-weight:700;color:var(--accent);padding:2px 4px 0;justify-self:end}
 
 /* ---------- 목록 머리 + 라벨 칩 ---------- */
-.list-head{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;padding-block:8px 22px}
+.list-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;padding-block:8px 20px}
+.list-head .chips{grid-column:1/-1}
+.view-switch{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);padding:2px}
+.view-switch button{border:0;background:transparent;display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;font-size:13px;color:var(--muted);cursor:pointer}
+.view-switch button:hover{color:var(--ink)}
+.view-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+.view-switch svg{width:16px;height:16px}
 .is-list:not(.is-home) .list-head{padding-top:40px}
 .list-title{font-family:var(--serif);font-size:24px;margin:0;line-height:1.4}
 .chips .widget{margin:0}
@@ -165,7 +171,8 @@ button{font:inherit;color:inherit}
 .is-single .list-row{display:none}
 
 /* ---------- 카드 ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px 22px}
+/* 앨범형 (카드 격자) */
+.cards.view-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px 22px;padding-top:14px}
 .card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:4px 12px 12px 12px;padding:14px 14px 16px;display:grid;gap:8px;align-content:start;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--line)}
 .card-tab{position:absolute;top:-15px;left:-1.5px;font-size:12px;font-weight:700;padding:2px 12px;border-radius:8px 8px 0 0;background:var(--tab,var(--tab2));color:var(--ink);text-decoration:none;z-index:2}
@@ -180,6 +187,32 @@ button{font:inherit;color:inherit}
 .card-title a:hover{text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:4px;text-underline-offset:-1px}
 .card-excerpt{margin:0 4px;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card-foot{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin:2px 4px 0;font-variant-numeric:tabular-nums}
+.card-info{display:inline-flex;gap:10px;align-items:center}
+.card-cmt::before{content:"·";margin-right:10px}
+
+/* 리스트형 · 제목만: 여백선 있는 공책 한 장 위에 한 줄씩 */
+.cards.view-list,.cards.view-title{background:var(--card);border:1.5px solid var(--line);border-radius:6px;position:relative;padding:4px 28px 4px 60px}
+.cards.view-list::before,.cards.view-title::before{content:"";position:absolute;top:0;bottom:0;left:36px;width:2px;background:var(--margin)}
+.view-list .card,.view-title .card{border:0;border-radius:0;background:none;box-shadow:none;transform:none;border-bottom:1px dashed var(--line)}
+.view-list .card:last-child,.view-title .card:last-child{border-bottom:0}
+.view-list .card:hover,.view-title .card:hover{transform:none;box-shadow:none}
+.view-list .card-tab,.view-title .card-tab{position:static;justify-self:start;border-radius:6px;padding:1px 10px;line-height:1.7}
+.view-list .card:hover .card-title a,.view-title .card:hover .card-title a{text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:5px;text-underline-offset:-2px}
+
+.view-list .card{padding:24px 0;grid-template-columns:minmax(0,1fr) 176px;grid-template-areas:"tab thumb" "title thumb" "excerpt thumb" "foot thumb";column-gap:28px;row-gap:6px;align-content:center}
+.view-list .card-tab{grid-area:tab}
+.view-list .card-thumb{grid-area:thumb;aspect-ratio:4/3;align-self:center;border-radius:8px}
+.view-list .card-title{grid-area:title;margin:0;font-size:18.5px;line-height:1.5}
+.view-list .card-excerpt{grid-area:excerpt;margin:0;font-size:14.5px;line-height:1.7}
+.view-list .thumb-fallback{font-size:20px;padding:8px;line-height:1.3}
+.view-list .card-foot{grid-area:foot;border:0;padding:4px 0 0;margin:0;justify-content:flex-start;gap:10px}
+
+.view-title .card{padding:13px 0;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"tab title foot";column-gap:14px;align-items:center}
+.view-title .card-thumb,.view-title .card-excerpt{display:none}
+.view-title .card-tab{grid-area:tab;font-size:11.5px}
+.view-title .card-title{grid-area:title;margin:0;font-size:15.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-title .card-foot{grid-area:foot;border:0;padding:0;margin:0;gap:10px}
+
 .stamp{border:1.5px solid var(--accent);color:var(--accent);border-radius:4px;padding:0 6px;font-weight:700;font-size:12px;line-height:1.6}
 .empty{background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;color:var(--muted)}
 
@@ -314,6 +347,16 @@ button{font:inherit;color:inherit}
   .page-aside{position:static;order:-1;max-height:none}
 }
 @media (max-width:560px){
+  .view-switch span{display:none}
+  .view-switch button{padding:5px 10px}
+  .cards.view-list,.cards.view-title{padding:0 14px 0 34px}
+  .cards.view-list::before,.cards.view-title::before{left:18px}
+  .view-list .card{grid-template-columns:minmax(0,1fr) 96px;column-gap:14px;padding:18px 0}
+  .view-list .card-title{font-size:16px}
+  .view-list .thumb-fallback{font-size:14px}
+  .view-list .card-excerpt{font-size:13.5px}
+  .view-title .card{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tab foot" "title title";row-gap:4px}
+  .view-title .card-title{white-space:normal}
   .wrap{padding-inline:16px}
   .page{padding:28px 18px 28px 34px}
   .page::before{left:20px}
@@ -420,6 +463,20 @@ button{font:inherit;color:inherit}
         <b:else/>
           <h2 class='list-title'>노트 목록</h2>
         </b:if>
+        <div aria-label='보기 방식' class='view-switch' role='group'>
+          <button aria-pressed='true' data-view='list' title='리스트형' type='button'>
+            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='1.8' viewBox='0 0 24 24'><path d='M3 6h10M3 10h7M3 15h10M3 19h7'/><rect height='5' rx='1' width='5' x='16' y='5'/><rect height='5' rx='1' width='5' x='16' y='14'/></svg>
+            <span>리스트</span>
+          </button>
+          <button aria-pressed='false' data-view='grid' title='앨범형' type='button'>
+            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.8' viewBox='0 0 24 24'><rect height='7' rx='1.5' width='7' x='3.5' y='3.5'/><rect height='7' rx='1.5' width='7' x='13.5' y='3.5'/><rect height='7' rx='1.5' width='7' x='3.5' y='13.5'/><rect height='7' rx='1.5' width='7' x='13.5' y='13.5'/></svg>
+            <span>앨범</span>
+          </button>
+          <button aria-pressed='false' data-view='title' title='제목만 보기' type='button'>
+            <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='1.8' viewBox='0 0 24 24'><path d='M4 6h16M4 12h16M4 18h16'/></svg>
+            <span>제목만</span>
+          </button>
+        </div>
         <b:section class='chips' id='filters' maxwidgets='1' name='카테고리 칩' showaddelement='no'>
           <b:widget id='Label1' locked='true' title='카테고리' type='Label' version='2' visible='true'>
             <b:widget-settings>
@@ -463,7 +520,7 @@ button{font:inherit;color:inherit}
 
         <b:includable id='main'>
           <b:if cond='data:view.isMultipleItems'>
-            <div class='cards' id='cards'>
+            <div class='cards view-list' id='cards'>
               <b:loop values='data:posts' var='post'>
                 <b:include data='post' name='noteCard'/>
               </b:loop>
@@ -495,7 +552,12 @@ button{font:inherit;color:inherit}
             <h2 class='card-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
             <p class='card-excerpt'><data:post.snippets.short/></p>
             <div class='card-foot'>
-              <time expr:datetime='data:post.date.iso8601'><b:eval expr='data:post.date format "yyyy. MM. dd."'/></time>
+              <span class='card-info'>
+                <time expr:datetime='data:post.date.iso8601'><b:eval expr='data:post.date format "yyyy. MM. dd."'/></time>
+                <b:if cond='data:post.numberOfComments != 0'>
+                  <span class='card-cmt'>댓글 <data:post.numberOfComments/></span>
+                </b:if>
+              </span>
               <span class='stamp' hidden='hidden'/>
             </div>
           </article>
@@ -699,6 +761,26 @@ button{font:inherit;color:inherit}
       if (fb) fb.textContent = topic ? leaf(topic) : '노트';
     });
     if ($('#cards') && !$('#cards .card')) $('#emptyState').hidden = false;
+
+    /* ---------- 목록 보기 방식: 리스트 · 앨범 · 제목만 (선택을 기억) ---------- */
+    (function viewSwitch() {
+      var cards = $('#cards'), sw = $('.view-switch');
+      if (!sw) return;
+      if (!cards || !$('.card', cards)) { sw.hidden = true; return; }
+      var VIEWS = ['list', 'grid', 'title'];
+      function apply(v) {
+        if (VIEWS.indexOf(v) < 0) v = 'list';
+        VIEWS.forEach(function (x) { cards.classList.toggle('view-' + x, x === v); });
+        $$('button', sw).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
+      }
+      apply(store.get('sn-view'));
+      sw.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-view]');
+        if (!b) return;
+        var v = b.getAttribute('data-view');
+        apply(v); store.set('sn-view', v);
+      });
+    })();
 
     /* ---------- 홈: 제목 · 최신 노트 ---------- */
     (function hero() {
