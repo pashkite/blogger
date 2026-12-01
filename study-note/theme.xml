@@ -1,0 +1,890 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' lang='ko' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <meta content='light dark' name='color-scheme'/>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- 제목 · 공유 미리보기 -->
+  <b:if cond='data:view.isSingleItem'>
+    <title><data:view.title.escaped/> - <data:blog.title.escaped/></title>
+    <meta content='article' property='og:type'/>
+  <b:else/>
+    <title><data:blog.pageTitle/></title>
+    <meta content='website' property='og:type'/>
+  </b:if>
+  <meta expr:content='data:view.title.escaped' property='og:title'/>
+  <meta expr:content='data:blog.title.escaped' property='og:site_name'/>
+  <meta expr:content='data:view.url.canonical' property='og:url'/>
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' property='og:description'/>
+  </b:if>
+  <b:if cond='data:view.featuredImage'>
+    <meta expr:content='resizeImage(data:view.featuredImage, 1200, "1200:630")' property='og:image'/>
+    <meta content='summary_large_image' name='twitter:card'/>
+  <b:else/>
+    <meta content='summary' name='twitter:card'/>
+  </b:if>
+
+  <!-- 다크모드: 깜빡임 없이 저장된 선택을 먼저 적용 -->
+  <script>
+    //<![CDATA[
+    try{var t=localStorage.getItem('sn-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}
+    //]]>
+  </script>
+
+  <!-- 글꼴: 본문 Pretendard, 제목 Gowun Batang, 일본어 Noto Sans JP -->
+  <link crossorigin='anonymous' href='https://cdn.jsdelivr.net' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css' rel='stylesheet'/>
+  <link href='https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+/*
+  Theme   : 학습 노트 (Study Note)
+  Author  : PAshKite
+  Note    : 모눈종이 바탕 · 공책 인덱스 탭 · 형광펜 강조의 공부 블로그 테마
+
+<Variable name="keycolor" description="Main Color" type="color" default="#2e6b50" value="#2e6b50"/>
+<Group description="학습 노트 색상 (라이트 모드)" selector="body">
+  <Variable name="note.accent" description="잉크(포인트) 색" type="color" default="#2e6b50" value="#2e6b50"/>
+  <Variable name="note.marker" description="형광펜 색" type="color" default="#ffe27a" value="#ffe27a"/>
+  <Variable name="note.paper" description="종이 바탕색" type="color" default="#f7f8f4" value="#f7f8f4"/>
+</Group>
+*/
+
+/* ---------- 토큰 ---------- */
+:root{
+  --paper:$(note.paper); --grid:#eceee7; --margin:#f2c0b6;
+  --ink:#1f2a24; --muted:#5f6b63; --accent:$(note.accent); --marker:$(note.marker);
+  --card:#ffffff; --line:#dde2d9; --on-accent:#ffffff;
+  --tab1:#f4cbb9; --tab2:#c4dcef; --tab3:#cfe6c3; --tab4:#f3e2a4;
+  --note:#fff3b0; --note-ink:#3b3410; --toast:#1f2a24; --toast-ink:#f7f8f4;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Gowun Batang","Noto Serif KR","AppleMyungjo",serif;
+  --jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --wrap:1080px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#151916; --grid:#1c211e; --margin:#5a302a;
+  --ink:#e4eae5; --muted:#9aa59e; --accent:#7cc4a0; --marker:#5b4d12;
+  --card:#1c221f; --line:#2c3430; --on-accent:#10241a;
+  --tab1:#6a3f31; --tab2:#2e4961; --tab3:#38522f; --tab4:#5d5122;
+  --note:#4a4418; --note-ink:#f5edc4; --toast:#e4eae5; --toast-ink:#151916;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#151916; --grid:#1c211e; --margin:#5a302a;
+  --ink:#e4eae5; --muted:#9aa59e; --accent:#7cc4a0; --marker:#5b4d12;
+  --card:#1c221f; --line:#2c3430; --on-accent:#10241a;
+  --tab1:#6a3f31; --tab2:#2e4961; --tab3:#38522f; --tab4:#5d5122;
+  --note:#4a4418; --note-ink:#f5edc4; --toast:#e4eae5; --toast-ink:#151916;
+  color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+/* ---------- 기본 ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.75;color:var(--ink);-webkit-font-smoothing:antialiased;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+a{color:inherit}
+img{max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[lang="ja"],.ja{font-family:var(--jp)}
+[hidden]{display:none!important}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:20px}
+.mark,mark{background:linear-gradient(transparent 58%,var(--marker) 58%,var(--marker) 92%,transparent 92%);color:inherit;padding:0 .1em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hidden-section{display:none}
+.icon-btn{border:0;background:transparent;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{background:var(--grid)}
+.icon-btn svg{width:20px;height:20px}
+.pill-btn{border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:5px 14px;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill-btn:hover{background:var(--marker)}
+.pill-btn[aria-pressed="true"]{background:var(--marker)}
+
+/* ---------- 헤더 ---------- */
+.site-head{background:var(--paper);border-bottom:2px solid var(--ink)}
+.site-head .wrap{display:flex;align-items:flex-end;gap:20px;padding-top:18px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-weight:700;font-size:22px;text-decoration:none;padding-bottom:12px;margin-right:auto;line-height:1.4}
+.logo small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500;margin-left:6px}
+.tabs .widget{margin:0}
+.tabs nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs nav::-webkit-scrollbar{display:none}
+.tabs a{text-decoration:none;font-size:14px;padding:8px 16px 7px;border:2px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;background:var(--card);white-space:nowrap;position:relative;top:2px;color:var(--muted)}
+.tabs a:nth-child(4n+2){background:var(--tab2)}
+.tabs a:nth-child(4n+3){background:var(--tab3)}
+.tabs a:nth-child(4n+4){background:var(--tab4)}
+.tabs a:nth-child(4n+5){background:var(--tab1)}
+.tabs a[aria-current]{background:var(--paper);color:var(--ink);font-weight:700;padding-bottom:9px}
+.head-tools{display:flex;gap:2px;padding-bottom:8px}
+
+/* ---------- 검색 ---------- */
+.search-panel{position:fixed;inset:0;z-index:50;background:rgba(10,14,12,.45);display:grid;place-items:start center;padding:12vh 20px 20px}
+.search-box{width:min(560px,100%);background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:18px}
+.search-box label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.search-row{display:flex;gap:8px}
+.search-row input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.search-row input:focus{outline:none;border-color:var(--accent)}
+.search-row button{border:0;background:var(--accent);color:var(--on-accent);font-weight:700;padding:0 18px;border-radius:10px;cursor:pointer}
+.search-box p{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* ---------- 홈 히어로 ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;padding-block:52px 40px;align-items:center}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,4.6vw,46px);line-height:1.35;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+.hero-desc{margin:0 0 22px;color:var(--muted);font-size:16.5px;max-width:30em}
+.progress{display:grid;gap:6px;max-width:360px;font-size:13.5px}
+.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress-top b{color:var(--ink)}
+.progress-bar{height:10px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
+.progress-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s ease}
+.word-card{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px 24px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:10px}
+.word-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.word-top b{color:var(--accent);font-size:12.5px;letter-spacing:.06em}
+.word-big{font-family:var(--jp);font-size:44px;font-weight:700;line-height:1.5}
+.word-big rt{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:.1em}
+.word-mean{font-size:17px;font-weight:700}
+.word-sent{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.word-sent .ja{display:block;color:var(--ink);font-size:16px}
+.word-card .pill-btn{justify-self:start}
+
+/* ---------- 목록 머리 + 라벨 칩 ---------- */
+.list-head{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;padding-block:8px 22px}
+.is-list:not(.is-home) .list-head{padding-top:40px}
+.list-title{font-family:var(--serif);font-size:24px;margin:0;line-height:1.4}
+.chips .widget{margin:0}
+.chips nav{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);padding:4px 14px;border-radius:999px;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-current]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:700}
+.is-single .list-row{display:none}
+
+/* ---------- 카드 ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px 22px}
+.card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:4px 12px 12px 12px;padding:14px 14px 16px;display:grid;gap:8px;align-content:start;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--line)}
+.card-tab{position:absolute;top:-15px;left:-1.5px;font-size:12px;font-weight:700;padding:2px 12px;border-radius:8px 8px 0 0;background:var(--tab,var(--tab2));color:var(--ink);text-decoration:none;z-index:2}
+.card-labels{display:none}
+.card-thumb{display:block;text-decoration:none;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--tab,var(--tab2));border:1px solid var(--line)}
+.card-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.card:hover .card-thumb img{transform:scale(1.03)}
+.thumb-fallback{width:100%;height:100%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:26px;color:var(--ink);opacity:.8;padding:12px;text-align:center}
+.card-title{font-size:16.5px;line-height:1.55;margin:4px 4px 0;letter-spacing:-.015em}
+.card-title a{text-decoration:none}
+.card-title a::after{content:"";position:absolute;inset:0;z-index:1}
+.card-title a:hover{text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:4px;text-underline-offset:-1px}
+.card-excerpt{margin:0 4px;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin:2px 4px 0;font-variant-numeric:tabular-nums}
+.stamp{border:1.5px solid var(--accent);color:var(--accent);border-radius:4px;padding:0 6px;font-weight:700;font-size:12px;line-height:1.6}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;color:var(--muted)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;padding-block:36px 64px;flex-wrap:wrap}
+.pager .pill-btn{background:var(--card)}
+.pager .older{margin-left:auto}
+
+/* ---------- 글 페이지 ---------- */
+.page-wrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;padding-block:40px 72px}
+.page{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:40px 44px 44px 64px;position:relative;min-width:0}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:40px;width:2px;background:var(--margin)}
+.page-meta{font-size:13.5px;color:var(--muted);display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center}
+.page-meta a{text-decoration:none}
+.page-meta a:hover{color:var(--accent)}
+.page-title{font-family:var(--serif);font-size:clamp(26px,3.6vw,34px);line-height:1.45;margin:12px 0 28px;text-wrap:balance}
+.page-labels{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
+
+.post-body{font-size:16.5px;line-height:1.9;overflow-wrap:break-word;counter-reset:sec}
+.post-body > :first-child{margin-top:0}
+.post-body p{margin:0 0 18px}
+.post-body h2{font-family:var(--serif);font-size:23px;line-height:1.45;margin:44px 0 14px;display:flex;gap:10px;align-items:baseline;counter-increment:sec}
+.post-body h2::before{content:counter(sec);font-family:var(--sans);font-size:13px;font-weight:700;color:var(--on-accent);background:var(--accent);border-radius:6px;padding:1px 8px;flex:none;position:relative;top:-2px}
+.post-body h3{font-size:19px;margin:32px 0 10px}
+.post-body h4{font-size:17px;margin:24px 0 8px}
+.post-body ul,.post-body ol{padding-left:1.4em;margin:0 0 18px}
+.post-body li{margin:4px 0}
+.post-body a{color:var(--accent);text-underline-offset:3px}
+.post-body ruby rt{font-size:.5em;color:var(--muted)}
+.post-body img{border-radius:8px}
+.post-body .separator{text-align:center;margin:20px 0}
+.post-body .separator a{margin:0!important;display:inline-block}
+.post-body .tr-caption-container{margin:20px auto}
+.post-body .tr-caption{font-size:13.5px;color:var(--muted)}
+.post-body blockquote{margin:0 0 20px;padding:12px 18px;border-left:4px solid var(--accent);background:var(--paper);border-radius:0 8px 8px 0}
+.post-body hr{border:0;border-top:2px dashed var(--line);margin:36px 0}
+.post-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.post-body pre{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.6}
+.post-body pre code{background:none;border:0;padding:0}
+.table-wrap{overflow-x:auto;margin:0 0 22px}
+.post-body table{width:100%;border-collapse:collapse;font-size:15px}
+.post-body .table-wrap table{min-width:420px}
+.post-body th,.post-body td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.post-body th{background:var(--paper);font-size:13.5px}
+.post-body table.tr-caption-container td,.post-body table.tr-caption-container th{border:0;padding:4px}
+
+/* 글쓰기용 블록: 포스트잇 · 예문 카드 · 체크리스트 */
+.post-body .note{background:var(--note);color:var(--note-ink);padding:16px 20px;border-radius:2px;margin:6px 0 26px;transform:rotate(-.5deg);box-shadow:0 2px 0 rgba(0,0,0,.08);font-size:15.5px;max-width:560px}
+.post-body .note > :last-child{margin-bottom:0}
+.post-body .note b:first-child,.post-body .note strong:first-child{display:block}
+.vocab-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px;gap:10px;flex-wrap:wrap}
+.vocab-head b{font-size:13.5px;color:var(--muted);font-weight:500}
+.post-body .vocab{margin:0 0 24px}
+.post-body .vocab > p,.post-body .vocab li{border:1.5px dashed var(--line);border-radius:10px;padding:10px 16px;margin:0 0 10px;display:grid;gap:2px;list-style:none}
+.post-body .vocab ul,.post-body .vocab ol{padding:0;margin:0}
+.post-body .vocab .ja{font-size:20px;line-height:2}
+.post-body .vocab .ko{font-size:14.5px;color:var(--muted);transition:filter .2s}
+.post-body .vocab.hide-ko .ko{filter:blur(6px);user-select:none}
+.post-body .vocab.hide-ko > p:hover .ko,.post-body .vocab.hide-ko li:hover .ko{filter:none}
+.post-body .checklist{list-style:none;padding:18px 0 0;margin:40px 0 0;border-top:2px solid var(--ink)}
+.post-body .checklist-title{font-family:var(--serif);font-size:19px;margin:40px 0 0;padding-top:18px;border-top:2px solid var(--ink)}
+.post-body .checklist-title + .checklist{border-top:0;margin-top:0;padding-top:8px}
+.post-body .checklist li{margin:0}
+.post-body .checklist label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:15.5px}
+.post-body .checklist input{width:18px;height:18px;margin-top:5px;accent-color:var(--accent);flex:none}
+.post-body .checklist input:checked + span{text-decoration:line-through;color:var(--muted)}
+
+/* 공유 · 이전/다음 */
+.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:28px;padding-top:20px;border-top:1px dashed var(--line)}
+.share > span{font-size:13.5px;color:var(--muted);margin-right:4px}
+.page-pn{display:flex;justify-content:space-between;gap:16px;margin-top:28px;flex-wrap:wrap}
+.page-pn a{text-decoration:none;font-size:14.5px;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;max-width:48%;display:grid;gap:2px;background:var(--paper);line-height:1.5}
+.page-pn a small{color:var(--muted);font-size:12.5px}
+.page-pn a:hover{border-color:var(--ink)}
+.page-pn .newer{margin-left:auto;text-align:right}
+
+/* 관련 글 */
+.related{margin-top:44px}
+.related h2,.comments h3.title,.comments > h4{font-family:var(--serif);font-size:21px;margin:0 0 14px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.related-grid a{text-decoration:none;display:grid;gap:8px;font-size:14.5px;line-height:1.5;font-weight:500}
+.related-grid a:hover span{text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:4px;text-underline-offset:-1px}
+.related-grid .card-thumb{--tab:var(--tab3)}
+
+/* 사이드: 목차 포스트잇 */
+.page-aside{display:grid;gap:22px;align-content:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}
+.toc{background:var(--note);color:var(--note-ink);padding:16px 18px;transform:rotate(1deg);font-size:14px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.toc b{font-family:var(--serif);font-size:16px}
+.toc ol{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+.toc li.sub{margin-left:12px;list-style:circle}
+.toc a{text-decoration:none}
+.toc a:hover,.toc a[aria-current]{text-decoration:underline;font-weight:700}
+
+/* 댓글 (Blogger 기본 마크업) */
+.comments{margin-top:48px;padding-top:24px;border-top:2px solid var(--ink)}
+.comments a{color:var(--accent)}
+.comments ol,.comments ul{list-style:none;margin:0;padding:0}
+.comments .comment-thread li.comment{margin:0 0 14px}
+.comments .comment-block{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;overflow:hidden}
+.comments .avatar-image-container{float:left;width:34px;height:34px;border-radius:50%;overflow:hidden;margin:2px 10px 0 0;background:var(--grid)}
+.comments .avatar-image-container img{width:100%;height:100%;object-fit:cover}
+.comments .comment-header .user{font-weight:700;text-decoration:none;color:var(--ink)}
+.comments .comment-header .datetime{font-size:12.5px;margin-left:6px}
+.comments .comment-header .datetime a{color:var(--muted);text-decoration:none}
+.comments .comment-content{margin:6px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.comments .comment-actions a{font-size:13px;margin-right:12px;text-decoration:none}
+.comments .comment-replies{margin:12px 0 0 28px}
+.comments .thread-toggle{font-size:13px}
+.comments .thread-count a,.comments .continue a{font-size:13.5px;text-decoration:none}
+.comments .comment-footer,.comments #comment-holder + p{margin-top:12px}
+.comments iframe{width:100%;border:0}
+.comments .comment-form{margin-top:16px}
+.comments .loadmore{text-align:center;margin:10px 0}
+
+/* ---------- 푸터 ---------- */
+.site-foot{border-top:2px solid var(--ink);background:var(--paper);padding-block:28px;font-size:13.5px;color:var(--muted);margin-top:24px}
+.site-foot .wrap{display:grid;gap:16px}
+.site-foot .widget h3{font-family:var(--serif);font-size:16px;color:var(--ink);margin:0 0 6px}
+.site-foot .widget{margin:0}
+.site-foot a{color:var(--ink)}
+
+/* ---------- 맨 위로 · 토스트 ---------- */
+.to-top{position:fixed;right:20px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,20px);background:var(--toast);color:var(--toast-ink);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-block:36px 28px}
+  .page-wrap{grid-template-columns:1fr;padding-top:28px}
+  .page-aside{position:static;order:-1;max-height:none}
+}
+@media (max-width:560px){
+  .wrap{padding-inline:16px}
+  .page{padding:28px 18px 28px 34px}
+  .page::before{left:20px}
+  .page-pn a{max-width:100%;width:100%}
+  .tabs a{padding:7px 11px 6px;font-size:13px}
+  .logo small{display:none}
+  .word-big{font-size:38px}
+  .to-top{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:none}.site-head,.site-foot,.page-aside,.share,.related,.comments,.to-top,.page-pn{display:none!important}.page{border:0;padding:0}.page::before{display:none}}
+  ]]></b:skin>
+</head>
+
+<body expr:class='(data:view.isSingleItem ? "is-single" : "is-list") + (data:view.isHomepage ? " is-home" : "")'>
+
+  <!-- 홈 '오늘의 단어'와 학습 진도 설정 (레이아웃 > 학습 설정 위젯에서 수정) -->
+  <div class='hidden-section' id='studyConfig'>
+    <b:section id='study' maxwidgets='1' name='학습 설정' showaddelement='no'>
+      <b:widget id='HTML1' locked='true' title='학습 설정' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'>heading: 오늘도 [한 장씩], 배운 것을 적어 둡니다.
+progress: 공부-일본어-JLPT N5 | 20 | JLPT N5 정리 진도
+勉強 | べんきょう | 공부 | 毎日、日本語を勉強します。 | 매일 일본어를 공부합니다.
+今日 | きょう | 오늘 | 今日はいい天気ですね。 | 오늘은 날씨가 좋네요.
+友達 | ともだち | 친구 | 友達と映画を見ました。 | 친구와 영화를 봤습니다.
+駅 | えき | 역 | 駅はどこですか。 | 역은 어디입니까?
+水 | みず | 물 | 水をください。 | 물 주세요.</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <div class='widget-content'><data:content/></div>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </div>
+
+  <header class='site-head'>
+    <div class='wrap'>
+      <a class='logo' expr:href='data:blog.homepageUrl'><data:blog.title/><small>학습 노트</small></a>
+      <b:section class='tabs' id='nav' maxwidgets='1' name='상단 탭 메뉴' showaddelement='no'>
+        <b:widget id='LinkList1' locked='true' title='상단 탭' type='LinkList' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='link-0'>/</b:widget-setting>
+            <b:widget-setting name='text-0'>홈</b:widget-setting>
+            <b:widget-setting name='link-1'>/search/label/공부</b:widget-setting>
+            <b:widget-setting name='text-1'>공부</b:widget-setting>
+            <b:widget-setting name='link-2'>/search/label/블로그</b:widget-setting>
+            <b:widget-setting name='text-2'>블로그</b:widget-setting>
+            <b:widget-setting name='link-3'>/search/label/공지</b:widget-setting>
+            <b:widget-setting name='text-3'>공지</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <nav aria-label='메뉴'>
+              <b:loop values='data:links' var='link'>
+                <a expr:href='data:link.target'><data:link.name/></a>
+              </b:loop>
+            </nav>
+          </b:includable>
+        </b:widget>
+      </b:section>
+      <div class='head-tools'>
+        <button aria-label='검색' class='icon-btn' id='searchOpen' type='button'>
+          <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='1.8' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>
+        </button>
+        <button aria-label='다크모드 전환' class='icon-btn' id='themeToggle' type='button'>
+          <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='1.8' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div aria-label='검색' aria-modal='true' class='search-panel' hidden='hidden' id='searchPanel' role='dialog'>
+    <form class='search-box' expr:action='data:blog.searchUrl' method='get' role='search'>
+      <label for='searchInput'>노트 검색</label>
+      <div class='search-row'>
+        <input autocomplete='off' id='searchInput' name='q' placeholder='예: 히라가나, JLPT, 편의점' type='search'/>
+        <button type='submit'>검색</button>
+      </div>
+      <p>Esc 키로 닫을 수 있어요. 어느 페이지에서든 / 키를 누르면 검색이 열려요.</p>
+    </form>
+  </div>
+
+  <main class='wrap' id='content'>
+
+    <b:if cond='data:view.isHomepage'>
+      <section class='hero' id='hero'>
+        <div>
+          <h1 id='heroHeading'>오늘도 <span class='mark'>한 장씩</span>,<br/>배운 것을 적어 둡니다.</h1>
+          <b:if cond='data:blog.metaDescription'>
+            <p class='hero-desc'><data:blog.metaDescription/></p>
+          <b:else/>
+            <p class='hero-desc'>일본어 공부, 개발과 프로젝트, 게임과 리뷰를 노트처럼 정리하는 개인 블로그입니다.</p>
+          </b:if>
+          <div class='progress' hidden='hidden' id='progress'>
+            <div class='progress-top'><b id='progressTitle'/><span id='progressCount'/></div>
+            <div aria-valuemax='100' aria-valuemin='0' aria-valuenow='0' class='progress-bar' id='progressBar' role='progressbar'><i/></div>
+          </div>
+        </div>
+        <div aria-live='polite' class='word-card' hidden='hidden' id='wordCard'/>
+      </section>
+    </b:if>
+
+    <div class='list-row'>
+      <div class='list-head'>
+        <b:if cond='data:view.isLabelSearch'>
+          <h1 class='list-title'><span class='mark' expr:data-label='data:view.search.label'><data:view.search.label/></span> 노트</h1>
+        <b:elseif cond='data:view.isSearch and data:view.search.query'/>
+          <h1 class='list-title'>‘<data:view.search.query/>’ 검색 결과</h1>
+        <b:elseif cond='data:view.isArchive'/>
+          <h1 class='list-title'><data:blog.pageName/> 노트</h1>
+        <b:else/>
+          <h2 class='list-title'>노트 목록</h2>
+        </b:if>
+        <b:section class='chips' id='filters' maxwidgets='1' name='카테고리 칩' showaddelement='no'>
+          <b:widget id='Label1' locked='true' title='카테고리' type='Label' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+              <b:widget-setting name='display'>LIST</b:widget-setting>
+              <b:widget-setting name='selectedLabelsList'/>
+              <b:widget-setting name='showType'>ALL</b:widget-setting>
+              <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <nav aria-label='카테고리'>
+                <a class='chip' data-all='1' expr:href='data:blog.homepageUrl'>전체</a>
+                <b:loop values='data:labels' var='label'>
+                  <a class='chip' expr:data-label='data:label.name' expr:href='data:label.url'><data:label.name/></a>
+                </b:loop>
+              </nav>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+    </div>
+
+    <b:section id='main' maxwidgets='1' name='본문' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='블로그 게시물' type='Blog' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+          <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+          <b:widget-setting name='showCommentLink'>false</b:widget-setting>
+          <b:widget-setting name='showAuthor'>true</b:widget-setting>
+          <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+          <b:widget-setting name='showLabels'>true</b:widget-setting>
+          <b:widget-setting name='showLocation'>false</b:widget-setting>
+          <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+          <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+          <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+          <b:widget-setting name='showReactions'>false</b:widget-setting>
+          <b:widget-setting name='timestampLabel'/>
+          <b:widget-setting name='reactionsLabel'/>
+          <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+        </b:widget-settings>
+
+        <b:includable id='main'>
+          <b:if cond='data:view.isMultipleItems'>
+            <div class='cards' id='cards'>
+              <b:loop values='data:posts' var='post'>
+                <b:include data='post' name='noteCard'/>
+              </b:loop>
+            </div>
+            <p class='empty' hidden='hidden' id='emptyState'>아직 이곳에 정리된 노트가 없어요. 다른 카테고리를 골라 보거나 검색해 보세요.</p>
+            <b:include name='notePager'/>
+          <b:else/>
+            <b:loop values='data:posts' var='post'>
+              <b:include data='post' name='notePage'/>
+            </b:loop>
+          </b:if>
+        </b:includable>
+
+        <b:includable id='noteCard' var='post'>
+          <article class='card'>
+            <a class='card-tab' expr:href='data:post.url' hidden='hidden'/>
+            <div class='card-labels'>
+              <b:loop values='data:post.labels' var='label'>
+                <a expr:data-label='data:label.name' expr:href='data:label.url'><data:label.name/></a>
+              </b:loop>
+            </div>
+            <a aria-hidden='true' class='card-thumb' expr:href='data:post.url' tabindex='-1'>
+              <b:if cond='data:post.featuredImage'>
+                <img alt='' decoding='async' expr:src='resizeImage(data:post.featuredImage, 640, "16:9")' height='360' loading='lazy' width='640'/>
+              <b:else/>
+                <span class='thumb-fallback'/>
+              </b:if>
+            </a>
+            <h2 class='card-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+            <p class='card-excerpt'><data:post.snippets.short/></p>
+            <div class='card-foot'>
+              <time expr:datetime='data:post.date.iso8601'><b:eval expr='data:post.date format "yyyy. MM. dd."'/></time>
+              <span class='stamp' hidden='hidden'/>
+            </div>
+          </article>
+        </b:includable>
+
+        <b:includable id='notePager'>
+          <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+            <nav aria-label='페이지 이동' class='pager'>
+              <b:if cond='data:newerPageUrl'>
+                <a class='pill-btn newer' expr:href='data:newerPageUrl'>← 최근 노트</a>
+              </b:if>
+              <b:if cond='data:olderPageUrl'>
+                <a class='pill-btn older' expr:href='data:olderPageUrl'>이전 노트 더 보기 →</a>
+              </b:if>
+            </nav>
+          </b:if>
+        </b:includable>
+
+        <b:includable id='notePage' var='post'>
+          <div class='page-wrap'>
+            <article class='page' expr:data-post-url='data:post.url'>
+              <div class='page-meta'>
+                <b:if cond='!data:view.isPage'>
+                  <time expr:datetime='data:post.date.iso8601'><b:eval expr='data:post.date format "yyyy. MM. dd (EEE)"'/></time>
+                  <span hidden='hidden' id='crumbSep'>·</span>
+                  <span hidden='hidden' id='crumb'/>
+                  <span class='stamp' hidden='hidden' id='levelStamp'/>
+                </b:if>
+              </div>
+              <h1 class='page-title'><data:post.title/></h1>
+              <div class='post-body' id='postBody'><data:post.body/></div>
+
+              <b:if cond='data:post.labels'>
+                <div class='page-labels' id='postLabels'>
+                  <b:loop values='data:post.labels' var='label'>
+                    <a class='chip' expr:data-label='data:label.name' expr:href='data:label.url'><data:label.name/></a>
+                  </b:loop>
+                </div>
+              </b:if>
+
+              <div class='share'>
+                <span>공유하기</span>
+                <button class='pill-btn' id='shareCopy' type='button'>링크 복사</button>
+                <a class='pill-btn' href='https://twitter.com/intent/tweet' id='shareX' rel='noopener' target='_blank'>X</a>
+                <a class='pill-btn' href='https://www.facebook.com/sharer/sharer.php' id='shareFb' rel='noopener' target='_blank'>Facebook</a>
+                <button class='pill-btn' hidden='hidden' id='shareMore' type='button'>더보기</button>
+              </div>
+
+              <b:if cond='!data:view.isPage'>
+                <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+                  <nav aria-label='이전 다음 글' class='page-pn'>
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='older' expr:href='data:olderPageUrl'><small>← 이전 장</small><b:if cond='data:olderPageTitle'><data:olderPageTitle/><b:else/>이전 글</b:if></a>
+                    </b:if>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='newer' expr:href='data:newerPageUrl'><small>다음 장 →</small><b:if cond='data:newerPageTitle'><data:newerPageTitle/><b:else/>다음 글</b:if></a>
+                    </b:if>
+                  </nav>
+                </b:if>
+
+                <section aria-labelledby='relatedTitle' class='related' hidden='hidden' id='related'>
+                  <h2 id='relatedTitle'>같은 노트의 다른 장</h2>
+                  <div class='related-grid' id='relatedGrid'/>
+                </section>
+              </b:if>
+
+              <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+            </article>
+
+            <aside class='page-aside'>
+              <nav aria-label='목차' class='toc' hidden='hidden' id='toc'>
+                <b>목차</b>
+                <ol id='tocList'/>
+              </nav>
+            </aside>
+          </div>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </main>
+
+  <footer class='site-foot'>
+    <div class='wrap'>
+      <b:section id='footer' name='푸터' showaddelement='yes'>
+        <b:widget id='HTML2' locked='false' title='블로그 소개' type='HTML' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='content'>좋아하는 것을 기록하는 개인 블로그입니다. 작은 기록이 모여 조금 더 나은 하루가 되기를 바랍니다.</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <b:if cond='data:title'><h3><data:title/></h3></b:if>
+            <div class='widget-content'><data:content/></div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+      <div>© <span id='year'>2026</span> <data:blog.title/></div>
+    </div>
+  </footer>
+
+  <button aria-label='맨 위로' class='to-top' id='toTop' type='button'>
+    <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M12 19V5M5 12l7-7 7 7'/></svg>
+  </button>
+  <div aria-live='polite' class='toast' id='toast' role='status'/>
+
+  <script>
+  //<![CDATA[
+  (function () {
+    'use strict';
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var store = {
+      get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    var root = document.documentElement;
+    var body = document.body;
+    var isSingle = body.classList.contains('is-single');
+
+    /* ---------- 라벨 도우미: "공부-일본어-JLPT N5" 같은 계층 라벨 ---------- */
+    var LEVEL = /^(JLPT\s*)?N[1-5]$/i;
+    function leaf(name) { var p = String(name || '').split('-'); return (p[p.length - 1] || '').trim() || name; }
+    function depth(name) { return String(name).split('-').length; }
+    function levelOf(names) {
+      for (var i = 0; i < names.length; i++) { var m = /N([1-5])$/i.exec(leaf(names[i])); if (m && LEVEL.test(leaf(names[i]))) return 'N' + m[1]; }
+      return '';
+    }
+    function topicOf(names) {
+      var best = '';
+      names.forEach(function (n) { if (!LEVEL.test(leaf(n)) && (!best || depth(n) > depth(best))) best = n; });
+      return best || names[0] || '';
+    }
+    function tabIndex(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % 4 + 1; }
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function labelFeed(label, n) { return '/feeds/posts/summary/-/' + encodeURIComponent(label) + '?alt=json&max-results=' + n; }
+
+    /* ---------- 토스트 ---------- */
+    var toastEl = $('#toast'), toastTimer;
+    function toast(msg) {
+      toastEl.textContent = msg; toastEl.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+    }
+
+    /* ---------- 다크모드 ---------- */
+    $('#themeToggle').addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme');
+      var dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next); store.set('sn-theme', next);
+    });
+
+    /* ---------- 검색 ---------- */
+    var panel = $('#searchPanel'), input = $('#searchInput'), lastFocus = null;
+    function openSearch() { lastFocus = document.activeElement; panel.hidden = false; setTimeout(function () { input.focus(); }, 0); }
+    function closeSearch() { panel.hidden = true; if (lastFocus) lastFocus.focus(); }
+    $('#searchOpen').addEventListener('click', openSearch);
+    panel.addEventListener('click', function (e) { if (e.target === panel) closeSearch(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) closeSearch();
+      var t = e.target.tagName;
+      if (e.key === '/' && panel.hidden && !/INPUT|TEXTAREA|SELECT/.test(t) && !e.target.isContentEditable) { e.preventDefault(); openSearch(); }
+    });
+
+    /* ---------- 현재 위치 표시 (탭 · 칩) ---------- */
+    var here = decodeURIComponent(location.pathname);
+    var hereLabel = (/\/search\/label\/([^/?#]+)/.exec(here) || [])[1] || '';
+    var postLabels = $$('#postLabels [data-label]').map(function (a) { return a.getAttribute('data-label'); });
+    function pathOf(a) { try { return decodeURIComponent(new URL(a.href, location.href).pathname); } catch (e) { return ''; } }
+    (function markTabs() {
+      var tabs = $$('.tabs a'), hit = null;
+      tabs.forEach(function (a) {
+        if (hit) return;
+        var p = pathOf(a), lab = (/\/search\/label\/(.+)$/.exec(p) || [])[1];
+        if (p === '/' && here === '/') hit = a;
+        else if (lab && hereLabel && (hereLabel === lab || hereLabel.indexOf(lab + '-') === 0)) hit = a;
+        else if (lab && postLabels.some(function (n) { return n === lab || n.indexOf(lab + '-') === 0; })) hit = a;
+      });
+      if (!hit && here === '/' && tabs[0]) hit = tabs[0];
+      if (hit) hit.setAttribute('aria-current', 'page');
+    })();
+    $$('.chips .chip').forEach(function (a) {
+      var name = a.getAttribute('data-label');
+      if (name) { a.title = name; a.textContent = leaf(name); if (name === hereLabel) a.setAttribute('aria-current', 'page'); }
+      else if (a.hasAttribute('data-all') && body.classList.contains('is-home')) a.setAttribute('aria-current', 'page');
+    });
+    $$('.list-title [data-label], #postLabels [data-label]').forEach(function (el) {
+      var name = el.getAttribute('data-label'); el.title = name; el.textContent = leaf(name);
+    });
+
+    /* ---------- 카드: 인덱스 탭 · 급수 도장 · 이미지 없는 카드 ---------- */
+    $$('.card').forEach(function (card) {
+      var links = $$('.card-labels a', card);
+      var names = links.map(function (a) { return a.getAttribute('data-label'); });
+      var topic = topicOf(names), lv = levelOf(names);
+      var tab = $('.card-tab', card);
+      if (topic) {
+        tab.textContent = leaf(topic); tab.title = topic;
+        tab.href = links[names.indexOf(topic)].href; tab.hidden = false;
+        card.style.setProperty('--tab', 'var(--tab' + tabIndex(leaf(topic)) + ')');
+      }
+      if (lv) { var st = $('.stamp', card); st.textContent = lv; st.hidden = false; }
+      var fb = $('.thumb-fallback', card);
+      if (fb) fb.textContent = topic ? leaf(topic) : '노트';
+    });
+    if ($('#cards') && !$('#cards .card')) $('#emptyState').hidden = false;
+
+    /* ---------- 홈: 제목 · 오늘의 단어 · 학습 진도 ---------- */
+    (function hero() {
+      if (!$('#hero')) return;
+      var src = $('#studyConfig .widget-content');
+      if (!src) return;
+      var lines = src.textContent.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var words = [], progress = null;
+      lines.forEach(function (line) {
+        var m = /^(heading|progress)\s*:\s*(.*)$/i.exec(line);
+        if (m && m[1].toLowerCase() === 'heading') {
+          $('#heroHeading').innerHTML = esc(m[2]).replace(/\[(.+?)\]/g, '<span class="mark">$1</span>').replace(/,\s*/, ',<br/>');
+        } else if (m) {
+          var p = m[2].split('|').map(function (s) { return s.trim(); });
+          if (p[0]) progress = { label: p[0], goal: parseInt(p[1], 10) || 0, title: p[2] || leaf(p[0]) + ' 진도' };
+        } else if (line.indexOf('|') > -1) {
+          var w = line.split('|').map(function (s) { return s.trim(); });
+          if (w[0]) words.push({ k: w[0], r: w[1] || '', m: w[2] || '', s: w[3] || '', sk: w[4] || '' });
+        }
+      });
+
+      var card = $('#wordCard');
+      if (words.length) {
+        var i = Math.floor(Date.now() / 864e5) % words.length;
+        var draw = function () {
+          var w = words[i];
+          card.innerHTML =
+            '<div class="word-top"><b>오늘의 단어</b><span>' + (i + 1) + ' / ' + words.length + '</span></div>' +
+            '<div class="word-big" lang="ja">' + (w.r ? '<ruby>' + esc(w.k) + '<rt>' + esc(w.r) + '</rt></ruby>' : esc(w.k)) + '</div>' +
+            (w.m ? '<div class="word-mean">' + esc(w.m) + '</div>' : '') +
+            (w.s ? '<div class="word-sent"><span class="ja" lang="ja">' + esc(w.s) + '</span>' + esc(w.sk) + '</div>' : '') +
+            (words.length > 1 ? '<button class="pill-btn" type="button">다른 단어 보기</button>' : '');
+          var b = $('button', card);
+          if (b) b.addEventListener('click', function () { i = (i + 1) % words.length; draw(); $('button', card).focus(); });
+        };
+        draw(); card.hidden = false;
+      }
+
+      if (progress && progress.goal > 0) {
+        fetch(labelFeed(progress.label, 0)).then(function (r) { return r.json(); }).then(function (j) {
+          var n = parseInt(j.feed.openSearch$totalResults.$t, 10) || 0;
+          var pct = Math.min(100, Math.round(n / progress.goal * 100));
+          $('#progressTitle').textContent = progress.title;
+          $('#progressCount').textContent = n + ' / ' + progress.goal + '편';
+          var bar = $('#progressBar'); bar.setAttribute('aria-valuenow', pct); bar.setAttribute('aria-label', progress.title);
+          $('#progress').hidden = false;
+          requestAnimationFrame(function () { $('i', bar).style.width = pct + '%'; });
+        }).catch(function () {});
+      }
+    })();
+
+    /* ---------- 글 페이지 ---------- */
+    (function post() {
+      var pb = $('#postBody');
+      if (!pb) return;
+
+      // 위치(브레드크럼)와 급수 도장
+      if (postLabels.length && $('#crumb')) {
+        var topic = topicOf(postLabels), lv = levelOf(postLabels);
+        if (topic) {
+          var parts = topic.split('-'), acc = [];
+          $('#crumb').innerHTML = parts.map(function (p) {
+            acc.push(p);
+            return '<a href="/search/label/' + encodeURIComponent(acc.join('-')) + '">' + esc(p.trim()) + '</a>';
+          }).join(' › ');
+          $('#crumb').hidden = false; $('#crumbSep').hidden = false;
+        }
+        if (lv) { $('#levelStamp').textContent = lv; $('#levelStamp').hidden = false; }
+      }
+
+      // 표는 좁은 화면에서 가로 스크롤
+      $$('table', pb).forEach(function (t) {
+        if (t.classList.contains('tr-caption-container') || t.parentNode.classList.contains('table-wrap')) return;
+        var w = document.createElement('div'); w.className = 'table-wrap';
+        t.parentNode.insertBefore(w, t); w.appendChild(t);
+      });
+      $$('img', pb).forEach(function (img) { img.loading = 'lazy'; img.decoding = 'async'; });
+
+      // 목차
+      var heads = $$('h2, h3', pb).filter(function (h) { return h.textContent.trim(); });
+      if (heads.length >= 2) {
+        var list = $('#tocList');
+        heads.forEach(function (h, idx) {
+          if (!h.id) h.id = 'sec-' + (idx + 1);
+          var li = document.createElement('li');
+          if (h.tagName === 'H3') li.className = 'sub';
+          li.innerHTML = '<a href="#' + h.id + '">' + esc(h.textContent.trim()) + '</a>';
+          list.appendChild(li);
+        });
+        $('#toc').hidden = false;
+        if ('IntersectionObserver' in window) {
+          var links = $$('a', list);
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              links.forEach(function (a) { a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id); });
+            });
+          }, { rootMargin: '0px 0px -70% 0px' });
+          heads.forEach(function (h) { io.observe(h); });
+        }
+      }
+
+      // 예문 카드: 뜻 가리기
+      $$('.vocab', pb).forEach(function (box) {
+        var n = $$(':scope > p, li', box).length;
+        var head = document.createElement('div'); head.className = 'vocab-head';
+        head.innerHTML = '<b>예문 ' + n + '개 · 뜻을 가리고 먼저 읽어 보세요</b><button class="pill-btn" type="button" aria-pressed="false">뜻 가리기</button>';
+        box.parentNode.insertBefore(head, box);
+        $('button', head).addEventListener('click', function () {
+          var on = box.classList.toggle('hide-ko');
+          this.setAttribute('aria-pressed', on); this.textContent = on ? '뜻 보이기' : '뜻 가리기';
+        });
+      });
+
+      // 체크리스트: 체크 상태를 이 브라우저에 기억
+      $$('ul.checklist', pb).forEach(function (ul, li) {
+        $$('li', ul).forEach(function (item, j) {
+          var key = 'sn-chk:' + location.pathname + ':' + li + ':' + j;
+          var label = document.createElement('label');
+          var box = document.createElement('input'); box.type = 'checkbox'; box.checked = store.get(key) === '1';
+          box.addEventListener('change', function () { store.set(key, box.checked ? '1' : '0'); });
+          var span = document.createElement('span');
+          while (item.firstChild) span.appendChild(item.firstChild);
+          label.appendChild(box); label.appendChild(span); item.appendChild(label);
+        });
+      });
+
+      // 공유
+      var url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href.split('#')[0];
+      $('#shareCopy').addEventListener('click', function () {
+        var done = function () { toast('링크를 복사했어요'); };
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt('아래 주소를 복사하세요', url); });
+        else window.prompt('아래 주소를 복사하세요', url);
+      });
+      var enc = encodeURIComponent(url), title = ($('.page-title') || {}).textContent || document.title;
+      $('#shareX').href = 'https://twitter.com/intent/tweet?url=' + enc + '&text=' + encodeURIComponent(title.trim());
+      $('#shareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + enc;
+      if (navigator.share) {
+        var more = $('#shareMore'); more.hidden = false;
+        more.addEventListener('click', function () { navigator.share({ title: document.title, url: url }).catch(function () {}); });
+      }
+
+      // 관련 글: 가장 구체적인 라벨의 다른 글
+      var rel = $('#related');
+      var topicLabel = topicOf(postLabels);
+      if (rel && topicLabel) {
+        var self = url.replace(/^https?:/, '').replace(/[?#].*$/, '');
+        fetch(labelFeed(topicLabel, 8)).then(function (r) { return r.json(); }).then(function (j) {
+          var items = (j.feed.entry || []).map(function (e) {
+            var link = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
+            var thumb = e.media$thumbnail ? e.media$thumbnail.url.replace(/\/s\d+(-c)?\//, '/w480-h270-c/').replace(/=s\d+(-c)?$/, '=w480-h270-c') : '';
+            return link ? { url: link.href, title: e.title.$t, thumb: thumb } : null;
+          }).filter(function (x) { return x && x.url.replace(/^https?:/, '').replace(/[?#].*$/, '') !== self; }).slice(0, 4);
+          if (!items.length) return;
+          $('#relatedGrid').innerHTML = items.map(function (x) {
+            return '<a href="' + esc(x.url) + '"><span class="card-thumb">' +
+              (x.thumb ? '<img alt="" loading="lazy" decoding="async" src="' + esc(x.thumb) + '" width="480" height="270"/>' : '<span class="thumb-fallback">' + esc(leaf(topicLabel)) + '</span>') +
+              '</span><span>' + esc(x.title) + '</span></a>';
+          }).join('');
+          rel.hidden = false;
+        }).catch(function () {});
+      }
+    })();
+
+    /* ---------- 맨 위로 ---------- */
+    var top = $('#toTop'), ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { top.classList.toggle('show', window.scrollY > 600); ticking = false; });
+    }, { passive: true });
+    top.addEventListener('click', function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+
+    $('#year').textContent = new Date().getFullYear();
+  })();
+  //]]>
+  </script>
+</body>
+</html>
