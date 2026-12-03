@@ -726,6 +726,60 @@ button.chip{font-family:inherit;cursor:pointer}
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function labelFeed(label, n) { return '/feeds/posts/summary/-/' + encodeURIComponent(label) + '?alt=json&max-results=' + n; }
 
+    /* ---------- 모든 글 요약 (상위 카테고리 모아 보기용) ----------
+       한 번 받으면 메모리와 sessionStorage에 10분 동안 보관해서, 다시 열 때는 바로 보여준다. */
+    var allPostsP = null;
+    function slimEntry(e) {
+      var th = e.media$thumbnail && e.media$thumbnail.url;
+      if (th) th = th.replace(/\/s72(-[a-z]+)*\//, '/w640-h360-p-k-no-nu/').replace(/=s72(-[a-z]+)*$/, '=w640-h360-p-k-no-nu').replace(/\/default\.jpg$/, '/hqdefault.jpg');
+      var text = ((e.summary && e.summary.$t) || '').replace(/\s+/g, ' ').trim();
+      return {
+        u: ((e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0] || {}).href || '#',
+        t: (e.title && e.title.$t) || '',
+        s: text.length > 140 ? text.slice(0, 140) + '…' : text,
+        p: e.published.$t,
+        c: (e.category || []).map(function (c) { return c.term; }),
+        m: th || '',
+        n: parseInt(e.thr$total && e.thr$total.$t, 10) || 0
+      };
+    }
+    function allPosts() {
+      if (allPostsP) return allPostsP;
+      try {
+        var c = JSON.parse(sessionStorage.getItem('sn-all') || 'null');
+        if (c && Date.now() - c.at < 6e5) return (allPostsP = Promise.resolve(c.list));
+      } catch (e) {}
+      var list = [];
+      function load(start) {
+        return fetch('/feeds/posts/summary?alt=json&max-results=150&start-index=' + start)
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (j) {
+            var es = j.feed.entry || [];
+            es.forEach(function (e) { list.push(slimEntry(e)); });
+            var total = parseInt(j.feed.openSearch$totalResults.$t, 10) || 0;
+            if (es.length && list.length < total && list.length < 1500) return load(start + es.length);
+          });
+      }
+      allPostsP = load(1).then(function () {
+        try { sessionStorage.setItem('sn-all', JSON.stringify({ at: Date.now(), list: list })); } catch (e) {}
+        return list;
+      }, function (err) { allPostsP = null; throw err; });
+      return allPostsP;
+    }
+    // 상위 단계로 가는 링크에 마우스를 올리거나 손가락을 대면 미리 받아 둠
+    function warmGroup(e) {
+      var a = e.target.closest && e.target.closest('a[href*="/search/label/"]');
+      if (!a) return;
+      var lab = '';
+      try { lab = decodeURIComponent((/\/search\/label\/([^/?#]+)/.exec(new URL(a.href, location.href).pathname) || [])[1] || ''); } catch (err) { return; }
+      if (!lab) return;
+      var parent = allLabels.length ? allLabels.some(function (n) { return n.indexOf(lab + '-') === 0; })
+        : !!a.closest('#crumb') && !!a.nextElementSibling; // 글 화면의 경로: 마지막(가장 하위)만 빼고
+      if (parent) allPosts().catch(function () {});
+    }
+    document.addEventListener('mouseover', warmGroup, { passive: true });
+    document.addEventListener('touchstart', warmGroup, { passive: true });
+
     /* ---------- 토스트 ---------- */
     var toastEl = $('#toast'), toastTimer;
     function toast(msg) {
@@ -874,52 +928,32 @@ button.chip{font-family:inherit;cursor:pointer}
       function groupView() {
         var cards = $('#cards'), empty = $('#emptyState');
         if (!cards) return;
-        var labels = groupKids.slice();
-        if (allLabels.indexOf(hereLabel) >= 0) labels.unshift(hereLabel);
         var page = Math.max(1, parseInt(new URLSearchParams(location.search).get('page'), 10) || 1);
         var per = 10;
         cards.innerHTML = '';
         cards.setAttribute('aria-busy', 'true');
-        if (empty) { empty.dataset.text = empty.dataset.text || empty.textContent; empty.textContent = '노트를 모으는 중…'; empty.hidden = false; }
+        if (empty) { empty.dataset.text = empty.dataset.text || empty.textContent; empty.hidden = true; }
+        // 금방 끝나면 "모으는 중" 문구는 띄우지 않음
+        var slow = setTimeout(function () { if (empty) { empty.textContent = '노트를 모으는 중…'; empty.hidden = false; } }, 200);
         var oldPager = $('.pager');
         if (oldPager) oldPager.hidden = true;
-        function load(label, start, out) {
-          return fetch('/feeds/posts/summary/-/' + encodeURIComponent(label) + '?alt=json&max-results=150&start-index=' + start)
-            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-            .then(function (j) {
-              var es = j.feed.entry || [];
-              out.push.apply(out, es);
-              var total = parseInt(j.feed.openSearch$totalResults.$t, 10) || 0;
-              if (es.length && start - 1 + es.length < total && out.length < 1500) return load(label, start + es.length, out);
-            });
-        }
         function cardHtml(e) {
-          var url = ((e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0] || {}).href || '#';
-          var labs = (e.category || []).map(function (c) { return c.term; });
-          var th = e.media$thumbnail && e.media$thumbnail.url;
-          if (th) th = th.replace(/\/s72(-[a-z]+)*\//, '/w640-h360-p-k-no-nu/').replace(/=s72(-[a-z]+)*$/, '=w640-h360-p-k-no-nu').replace(/\/default\.jpg$/, '/hqdefault.jpg');
-          var text = ((e.summary && e.summary.$t) || '').replace(/\s+/g, ' ').trim();
-          if (text.length > 140) text = text.slice(0, 140) + '…';
-          var d = (e.published.$t || '').slice(0, 10).split('-');
-          var cmt = parseInt(e.thr$total && e.thr$total.$t, 10) || 0;
-          return '<article class="card"><a class="card-tab" href="' + esc(url) + '" hidden></a>' +
-            '<div class="card-labels">' + labs.map(function (l) { return '<a data-label="' + esc(l) + '" href="/search/label/' + encodeURIComponent(l) + '">' + esc(l) + '</a>'; }).join('') + '</div>' +
-            '<a aria-hidden="true" class="card-thumb" href="' + esc(url) + '" tabindex="-1">' +
-              (th ? '<img alt="" decoding="async" src="' + esc(th) + '" width="640" height="360" loading="lazy"/>' : '<span class="thumb-fallback"></span>') + '</a>' +
-            '<h2 class="card-title"><a href="' + esc(url) + '">' + esc((e.title && e.title.$t) || '(제목 없음)') + '</a></h2>' +
-            '<p class="card-excerpt">' + esc(text) + '</p>' +
-            '<div class="card-foot"><span class="card-info"><time datetime="' + esc(e.published.$t) + '">' + esc(d.join('. ')) + '.</time>' +
-              (cmt ? '<span class="card-cmt">댓글 ' + cmt + '</span>' : '') + '</span><span class="stamp" hidden></span></div></article>';
+          var d = (e.p || '').slice(0, 10).split('-');
+          return '<article class="card"><a class="card-tab" href="' + esc(e.u) + '" hidden></a>' +
+            '<div class="card-labels">' + e.c.map(function (l) { return '<a data-label="' + esc(l) + '" href="/search/label/' + encodeURIComponent(l) + '">' + esc(l) + '</a>'; }).join('') + '</div>' +
+            '<a aria-hidden="true" class="card-thumb" href="' + esc(e.u) + '" tabindex="-1">' +
+              (e.m ? '<img alt="" decoding="async" src="' + esc(e.m) + '" width="640" height="360" loading="lazy"/>' : '<span class="thumb-fallback"></span>') + '</a>' +
+            '<h2 class="card-title"><a href="' + esc(e.u) + '">' + esc(e.t || '(제목 없음)') + '</a></h2>' +
+            '<p class="card-excerpt">' + esc(e.s) + '</p>' +
+            '<div class="card-foot"><span class="card-info"><time datetime="' + esc(e.p) + '">' + esc(d.join('. ')) + '.</time>' +
+              (e.n ? '<span class="card-cmt">댓글 ' + e.n + '</span>' : '') + '</span><span class="stamp" hidden></span></div></article>';
         }
-        var all = [];
-        Promise.all(labels.map(function (l) {
-          var out = [];
-          return load(l, 1, out).then(function () { all.push.apply(all, out); }, function () { all.push.apply(all, out); });
-        })).then(function () {
+        var me = hereLabel;
+        allPosts().catch(function () { return []; }).then(function (list) {
+          clearTimeout(slow);
           if (!document.body.contains(cards)) return; // 그새 다른 목록으로 이동함
-          var seen = {};
-          all = all.filter(function (e) { var id = e.id && e.id.$t; if (!id || seen[id]) return false; seen[id] = 1; return true; });
-          all.sort(function (a, b) { return Date.parse(b.published.$t) - Date.parse(a.published.$t); });
+          var all = list.filter(function (e) { return e.c.some(function (l) { return l === me || l.indexOf(me + '-') === 0; }); });
+          all.sort(function (a, b) { return Date.parse(b.p) - Date.parse(a.p); });
           var pages = Math.max(1, Math.ceil(all.length / per));
           if (page > pages) page = pages;
           cards.innerHTML = all.slice((page - 1) * per, page * per).map(cardHtml).join('');
@@ -947,7 +981,7 @@ button.chip{font-family:inherit;cursor:pointer}
             }).join('') + '</div>' +
             (page < pages ? '<a class="pill-btn older" href="' + esc(url(page + 1)) + '">다음 ›</a>' : '');
           (empty || cards).insertAdjacentElement('afterend', nav);
-        }).catch(function () {});
+        });
       }
       decorateCards();
       if (groupKids.length) groupView();
