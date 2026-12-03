@@ -754,7 +754,7 @@ button.chip{font-family:inherit;cursor:pointer}
     });
 
     /* ---------- 현재 위치 표시 (탭 · 칩) ---------- */
-    var here = '', hereLabel = '', postLabels = [];
+    var here = '', hereLabel = '', postLabels = [], allLabels = [];
 
     /* 목록 화면 초기화: 처음 열 때와, 새로고침 없이 목록을 바꿔 끼운 뒤마다 실행 */
     function initView() {
@@ -785,6 +785,7 @@ button.chip{font-family:inherit;cursor:pointer}
           var n = a.getAttribute('data-label');
           real[n] = { url: a.href, count: a.getAttribute('data-count') || '' }; order.push(n);
         });
+        allLabels = order.slice();
         var root = { name: '', kids: [] }, index = { '': root };
         order.forEach(function (full) {
           var path = '';
@@ -849,6 +850,7 @@ button.chip{font-family:inherit;cursor:pointer}
       });
 
       /* ---------- 카드: 인덱스 탭 · 급수 도장 · 이미지 없는 카드 ---------- */
+      function decorateCards() {
       $$('.card').forEach(function (card) {
         var links = $$('.card-labels a', card);
         var names = links.map(function (a) { return a.getAttribute('data-label'); });
@@ -863,14 +865,100 @@ button.chip{font-family:inherit;cursor:pointer}
         var fb = $('.thumb-fallback', card);
         if (fb) fb.textContent = topic ? leaf(topic) : '노트';
       });
-      if ($('#cards') && !$('#cards .card')) $('#emptyState').hidden = false;
+      }
+
+      /* ---------- 상위 카테고리 모아 보기 ----------
+         "공부"처럼 하위 라벨(공부-일본어-문법 …)로만 글이 있는 단계는 Blogger에서 보면 비어 있으므로,
+         자신과 하위 라벨들의 글을 피드에서 모아 최신순으로 직접 보여준다. (?page=N 으로 페이지) */
+      var groupKids = hereLabel ? allLabels.filter(function (n) { return n.indexOf(hereLabel + '-') === 0; }) : [];
+      function groupView() {
+        var cards = $('#cards'), empty = $('#emptyState');
+        if (!cards) return;
+        var labels = groupKids.slice();
+        if (allLabels.indexOf(hereLabel) >= 0) labels.unshift(hereLabel);
+        var page = Math.max(1, parseInt(new URLSearchParams(location.search).get('page'), 10) || 1);
+        var per = 10;
+        cards.innerHTML = '';
+        cards.setAttribute('aria-busy', 'true');
+        if (empty) { empty.dataset.text = empty.dataset.text || empty.textContent; empty.textContent = '노트를 모으는 중…'; empty.hidden = false; }
+        var oldPager = $('.pager');
+        if (oldPager) oldPager.hidden = true;
+        function load(label, start, out) {
+          return fetch('/feeds/posts/summary/-/' + encodeURIComponent(label) + '?alt=json&max-results=150&start-index=' + start)
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (j) {
+              var es = j.feed.entry || [];
+              out.push.apply(out, es);
+              var total = parseInt(j.feed.openSearch$totalResults.$t, 10) || 0;
+              if (es.length && start - 1 + es.length < total && out.length < 1500) return load(label, start + es.length, out);
+            });
+        }
+        function cardHtml(e) {
+          var url = ((e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0] || {}).href || '#';
+          var labs = (e.category || []).map(function (c) { return c.term; });
+          var th = e.media$thumbnail && e.media$thumbnail.url;
+          if (th) th = th.replace(/\/s72(-[a-z]+)*\//, '/w640-h360-p-k-no-nu/').replace(/=s72(-[a-z]+)*$/, '=w640-h360-p-k-no-nu').replace(/\/default\.jpg$/, '/hqdefault.jpg');
+          var text = ((e.summary && e.summary.$t) || '').replace(/\s+/g, ' ').trim();
+          if (text.length > 140) text = text.slice(0, 140) + '…';
+          var d = (e.published.$t || '').slice(0, 10).split('-');
+          var cmt = parseInt(e.thr$total && e.thr$total.$t, 10) || 0;
+          return '<article class="card"><a class="card-tab" href="' + esc(url) + '" hidden></a>' +
+            '<div class="card-labels">' + labs.map(function (l) { return '<a data-label="' + esc(l) + '" href="/search/label/' + encodeURIComponent(l) + '">' + esc(l) + '</a>'; }).join('') + '</div>' +
+            '<a aria-hidden="true" class="card-thumb" href="' + esc(url) + '" tabindex="-1">' +
+              (th ? '<img alt="" decoding="async" src="' + esc(th) + '" width="640" height="360" loading="lazy"/>' : '<span class="thumb-fallback"></span>') + '</a>' +
+            '<h2 class="card-title"><a href="' + esc(url) + '">' + esc((e.title && e.title.$t) || '(제목 없음)') + '</a></h2>' +
+            '<p class="card-excerpt">' + esc(text) + '</p>' +
+            '<div class="card-foot"><span class="card-info"><time datetime="' + esc(e.published.$t) + '">' + esc(d.join('. ')) + '.</time>' +
+              (cmt ? '<span class="card-cmt">댓글 ' + cmt + '</span>' : '') + '</span><span class="stamp" hidden></span></div></article>';
+        }
+        var all = [];
+        Promise.all(labels.map(function (l) {
+          var out = [];
+          return load(l, 1, out).then(function () { all.push.apply(all, out); }, function () { all.push.apply(all, out); });
+        })).then(function () {
+          if (!document.body.contains(cards)) return; // 그새 다른 목록으로 이동함
+          var seen = {};
+          all = all.filter(function (e) { var id = e.id && e.id.$t; if (!id || seen[id]) return false; seen[id] = 1; return true; });
+          all.sort(function (a, b) { return Date.parse(b.published.$t) - Date.parse(a.published.$t); });
+          var pages = Math.max(1, Math.ceil(all.length / per));
+          if (page > pages) page = pages;
+          cards.innerHTML = all.slice((page - 1) * per, page * per).map(cardHtml).join('');
+          cards.removeAttribute('aria-busy');
+          if (empty) { empty.textContent = empty.dataset.text; empty.hidden = all.length > 0; }
+          decorateCards();
+          viewSwitch();
+          if (oldPager) oldPager.parentNode.removeChild(oldPager);
+          if (pages < 2) return;
+          var base = '/search/label/' + encodeURIComponent(hereLabel);
+          var url = function (n) { return n === 1 ? base : base + '?page=' + n; };
+          var list = [];
+          for (var i = 1; i <= pages; i++) {
+            if (i === 1 || i === pages || Math.abs(i - page) <= 2) list.push(i);
+            else if (list[list.length - 1] !== 0) list.push(0);
+          }
+          var nav = document.createElement('nav');
+          nav.className = 'pager'; nav.setAttribute('aria-label', '페이지 이동');
+          nav.innerHTML =
+            (page > 1 ? '<a class="pill-btn newer" href="' + esc(url(page - 1)) + '">‹ 이전</a>' : '') +
+            '<div class="page-nums" id="pageNums">' + list.map(function (n) {
+              if (!n) return '<span class="gap" aria-hidden="true">…</span>';
+              if (n === page) return '<span class="num" aria-current="page">' + n + '</span>';
+              return '<a class="num" href="' + esc(url(n)) + '" aria-label="' + n + '페이지">' + n + '</a>';
+            }).join('') + '</div>' +
+            (page < pages ? '<a class="pill-btn older" href="' + esc(url(page + 1)) + '">다음 ›</a>' : '');
+          (empty || cards).insertAdjacentElement('afterend', nav);
+        }).catch(function () {});
+      }
+      decorateCards();
+      if (groupKids.length) groupView();
+      else if ($('#cards') && !$('#cards .card')) $('#emptyState').hidden = false;
 
       /* ---------- 번호 페이지네이션 (홈 · 라벨 목록) ----------
          Blogger는 날짜 기준(updated-max)으로 페이지를 나누므로, 피드에서 글 날짜를 모아
          각 페이지가 시작되는 날짜를 계산해 1 2 3 … 링크를 만든다. */
       (function pageNumbers() {
         var pager = $('.pager'), box = $('#pageNums');
-        if (!pager || !box) return;
+        if (!pager || !box || groupKids.length) return;
         var q = new URLSearchParams(location.search);
         if (q.get('q') || (!hereLabel && !/^\/(search)?$/.test(location.pathname))) return; // 검색·보관함은 이전/다음만
         var link = $('.older', pager) || $('.newer', pager);
@@ -919,10 +1007,11 @@ button.chip{font-family:inherit;cursor:pointer}
       })();
 
       /* ---------- 목록 보기 방식: 리스트 · 앨범 · 제목만 (선택을 기억) ---------- */
-      (function viewSwitch() {
+      function viewSwitch() {
         var cards = $('#cards'), sw = $('.view-switch');
         if (!sw) return;
-        if (!cards || !$('.card', cards)) { sw.hidden = true; return; }
+        sw.hidden = !cards || !$('.card', cards);
+        if (sw.hidden) return;
         var VIEWS = ['list', 'grid', 'title'];
         function apply(v) {
           if (VIEWS.indexOf(v) < 0) v = 'list';
@@ -930,13 +1019,16 @@ button.chip{font-family:inherit;cursor:pointer}
           $$('button', sw).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
         }
         apply(store.get('sn-view'));
+        if (sw.dataset.ready) return;
+        sw.dataset.ready = '1';
         sw.addEventListener('click', function (e) {
           var b = e.target.closest('button[data-view]');
           if (!b) return;
           var v = b.getAttribute('data-view');
           apply(v); store.set('sn-view', v);
         });
-      })();
+      }
+      viewSwitch();
 
       /* ---------- 홈: 제목 · 최신 노트 ---------- */
       (function hero() {
