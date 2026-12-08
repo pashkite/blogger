@@ -1,0 +1,777 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false'
+      b:defaultwidgetversion='2'
+      b:layoutsVersion='3'
+      b:responsive='true'
+      data-theme='light'
+      expr:data-page-type='data:view.isHomepage ? &quot;home&quot; : (data:view.isPost ? &quot;post&quot; : (data:view.isPage ? &quot;page&quot; : (data:view.isArchive ? &quot;archive&quot; : (data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot; ? &quot;study&quot; : (data:view.isSearch ? &quot;search&quot; : &quot;home&quot;)))))'
+      expr:dir='data:blog.languageDirection'
+      expr:lang='data:blog.locale ?: &quot;ko&quot;'
+      xmlns='http://www.w3.org/1999/xhtml'
+      xmlns:b='http://www.google.com/2005/gml/b'
+      xmlns:data='http://www.google.com/2005/gml/data'
+      xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1, maximum-scale=5' name='viewport'/>
+  <meta content='#F7F6FC' id='metaThemeColor' name='theme-color'/>
+  <meta content='light dark' name='color-scheme'/>
+  <meta content='strict-origin-when-cross-origin' name='referrer'/>
+  <meta content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' name='robots'/>
+  <meta content='ko_KR' property='og:locale'/>
+
+  <link href='//www.blogger.com' rel='dns-prefetch'/>
+  <link href='//img1.blogblog.com' rel='dns-prefetch'/>
+  <link href='//resources.blogblog.com' rel='dns-prefetch'/>
+  <link crossorigin='anonymous' href='https://www.blogger.com' rel='preconnect'/>
+  <link href='/sitemap.xml' rel='sitemap' type='application/xml'/>
+
+  <b:include data='blog' name='all-head-content'/>
+
+  <title>
+    <b:if cond='data:view.isHomepage'>
+      <data:blog.title.escaped/>
+    <b:elseif cond='data:view.isError'/>
+      404 — <data:blog.title.escaped/>
+    <b:else/>
+      <data:view.title.escaped/> — <data:blog.title.escaped/>
+    </b:if>
+  </title>
+
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' name='description'/>
+    <meta expr:content='data:view.description.escaped' property='og:description'/>
+    <meta expr:content='data:view.description.escaped' name='twitter:description'/>
+  <b:elseif cond='data:blog.metaDescription'/>
+    <meta expr:content='data:blog.metaDescription.escaped' name='description'/>
+    <meta expr:content='data:blog.metaDescription.escaped' property='og:description'/>
+    <meta expr:content='data:blog.metaDescription.escaped' name='twitter:description'/>
+  <b:else/>
+    <meta expr:content='data:blog.title.escaped' name='description'/>
+    <meta expr:content='data:blog.title.escaped' property='og:description'/>
+    <meta expr:content='data:blog.title.escaped' name='twitter:description'/>
+  </b:if>
+
+  <meta expr:content='data:view.isSingleItem ? &quot;article&quot; : &quot;website&quot;' property='og:type'/>
+  <meta expr:content='data:view.title.escaped' property='og:title'/>
+  <meta expr:content='data:view.url.canonical' property='og:url'/>
+  <meta expr:content='data:blog.title.escaped' property='og:site_name'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta expr:content='data:view.title.escaped' name='twitter:title'/>
+
+  <b:if cond='data:view.featuredImage'>
+    <meta expr:content='resizeImage(data:view.featuredImage, 1200, &quot;1200:630&quot;)' property='og:image'/>
+    <meta expr:content='resizeImage(data:view.featuredImage, 1200, &quot;1200:630&quot;)' name='twitter:image'/>
+    <meta expr:content='data:view.title.escaped' property='og:image:alt'/>
+  <b:elseif cond='data:blog.postImageUrl'/>
+    <meta expr:content='data:blog.postImageUrl' property='og:image'/>
+    <meta expr:content='data:blog.postImageUrl' name='twitter:image'/>
+    <meta expr:content='data:view.title.escaped' property='og:image:alt'/>
+  <b:elseif cond='data:blog.logoUrl'/>
+    <meta expr:content='data:blog.logoUrl' property='og:image'/>
+    <meta expr:content='data:blog.logoUrl' name='twitter:image'/>
+    <meta expr:content='data:blog.title.escaped' property='og:image:alt'/>
+  <b:else/>
+    <meta content='https://resources.blogblog.com/img/blogger-logotype-color-black-1x.png' property='og:image'/>
+    <meta content='https://resources.blogblog.com/img/blogger-logotype-color-black-1x.png' name='twitter:image'/>
+    <meta expr:content='data:blog.title.escaped' property='og:image:alt'/>
+  </b:if>
+
+  <script type='application/ld+json'>
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "<data:blog.title.jsonEscaped/>",
+    "url": "<data:blog.homepageUrl.canonical.jsonEscaped/>",
+    "description": "<data:blog.metaDescription.jsonEscaped/>",
+    "inLanguage": "ko",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "<data:blog.homepageUrl.canonical.jsonEscaped/>search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <script>//<![CDATA[
+  (function(){try{var t=localStorage.getItem('pk-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0F111A');}}catch(e){}})();
+  //]]></script>
+
+  <b:skin><![CDATA[/*__INLINE_CSS__*/]]></b:skin>
+  <b:template-skin><![CDATA[
+    body#layout { background: #F7F6FC; padding: 16px; font-family: sans-serif; }
+    body#layout .page-shell { display: grid; grid-template-columns: 7fr 3fr; gap: 16px; }
+    body#layout #header-section, body#layout #nav-section, body#layout #footer-section {
+      background: #FFFFFF; border: 1px solid #DDDCE8; border-radius: 8px; padding: 10px; margin-bottom: 12px;
+    }
+    body#layout #main-section, body#layout #sidebar-section {
+      background: #FFFFFF; border: 1px solid #DDDCE8; border-radius: 8px; padding: 12px;
+    }
+    body#layout .hero-section, body#layout .lightbox, body#layout .modal { display: none; }
+  ]]></b:template-skin>
+</head>
+
+<body>
+  <b:if cond='data:view.isPost'>
+    <div aria-label='읽기 진행률' aria-valuemax='100' aria-valuemin='0' aria-valuenow='0' class='reading-progress' id='readingProgress' role='progressbar'>
+      <div class='reading-progress-bar'/>
+    </div>
+  </b:if>
+
+  <!-- Sticky Site Header -->
+  <header class='site-header' id='siteHeader'>
+    <div class='header-inner'>
+      <div class='header-brand'>
+        <b:section class='header-section' id='header-section' maxwidgets='1' showaddelement='no'>
+          <b:widget id='Header1' locked='true' title='PAshKite의 잡동사니 (Header)' type='Header' version='2' visible='true'>
+            <b:includable id='main'>
+              <a class='brand-link' expr:href='data:blog.homepageUrl'>
+                <span class='brand-title'><data:title/></span>
+                <span class='brand-url'>pashkite.blogspot.com</span>
+              </a>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+
+      <nav aria-label='주 메뉴' class='primary-nav' id='primaryNav'>
+        <b:section class='nav-section' id='nav-section' maxwidgets='1' showaddelement='no'>
+          <b:widget id='PageList1' locked='false' title='페이지' type='PageList' version='2' visible='true'>
+            <b:includable id='main'>
+              <a class='nav-link' data-nav-key='home' expr:href='data:blog.homepageUrl'>홈</a>
+              <div class='nav-dropdown' data-dropdown='study'>
+                <a aria-expanded='false' aria-haspopup='true' class='nav-link nav-dropdown-trigger' data-nav-key='study' href='/search/label/%EA%B3%B5%EB%B6%80'>
+                  <span>공부</span>
+                  <svg aria-hidden='true' class='nav-caret' focusable='false' height='14' viewBox='0 0 24 24' width='14'><path d='M6 9l6 6 6-6' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>
+                </a>
+                <div class='nav-dropdown-menu' role='menu'>
+                  <a class='dropdown-item' href='/search/label/%EA%B3%B5%EB%B6%80' role='menuitem'>학습 공간 전체</a>
+                  <a class='dropdown-item' href='/search/label/%EA%B3%B5%EB%B6%80-%EC%9D%BC%EB%B3%B8%EC%96%B4-JLPT%20N5' role='menuitem'>JLPT N5</a>
+                  <a class='dropdown-item' href='/search/label/%EA%B3%B5%EB%B6%80-%EC%9D%BC%EB%B3%B8%EC%96%B4-%EB%AC%B8%EB%B2%95' role='menuitem'>문법 · 입문</a>
+                  <a class='dropdown-item' href='/search/label/%EA%B3%B5%EB%B6%80-%EC%9D%BC%EB%B3%B8%EC%96%B4-%ED%9A%8C%ED%99%94' role='menuitem'>회화 · 어휘</a>
+                </div>
+              </div>
+              <div class='nav-dropdown' data-dropdown='all'>
+                <a aria-expanded='false' aria-haspopup='true' class='nav-link nav-dropdown-trigger' data-nav-key='all' href='/search'>
+                  <span>전체 글</span>
+                  <svg aria-hidden='true' class='nav-caret' focusable='false' height='14' viewBox='0 0 24 24' width='14'><path d='M6 9l6 6 6-6' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>
+                </a>
+                <div class='nav-dropdown-menu' role='menu'>
+                  <a class='dropdown-item' href='/search' role='menuitem'>최신 글 전체</a>
+                  <b:loop values='data:links' var='link'>
+                    <a class='dropdown-item' expr:href='data:link.href' role='menuitem'><data:link.title/></a>
+                  </b:loop>
+                </div>
+              </div>
+              <a class='nav-link' data-nav-key='rss' href='/p/rss.html'>새 글 구독</a>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </nav>
+
+      <div class='header-actions'>
+        <label class='sr-only' for='langSelect'>언어 선택</label>
+        <select aria-label='언어 선택' class='lang-select' id='langSelect'>
+          <option selected='selected' value='ko'>한국어</option>
+          <option value='ja'>日本語</option>
+          <option value='en'>English</option>
+        </select>
+
+        <a class='btn btn-primary btn-sm header-study-cta' href='/search/label/%EA%B3%B5%EB%B6%80'>
+          <span>학습 공간</span>
+        </a>
+
+        <button aria-label='다크 모드 전환' aria-pressed='false' class='icon-btn' data-theme-toggle='true' id='themeToggleBtn' type='button'>
+          <svg aria-hidden='true' class='icon-sun' focusable='false' height='18' viewBox='0 0 24 24' width='18'><circle cx='12' cy='12' fill='none' r='5' stroke='currentColor' stroke-width='2'/><path d='M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42' stroke='currentColor' stroke-linecap='round' stroke-width='2'/></svg>
+          <svg aria-hidden='true' class='icon-moon' focusable='false' height='18' viewBox='0 0 24 24' width='18'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>
+        </button>
+
+        <button aria-controls='searchPopover' aria-expanded='false' aria-label='검색 열기' class='icon-btn' data-search-toggle='true' type='button'>
+          <svg aria-hidden='true' focusable='false' height='18' viewBox='0 0 24 24' width='18'><circle cx='11' cy='11' fill='none' r='8' stroke='currentColor' stroke-width='2'/><path d='m21 21-4.35-4.35' stroke='currentColor' stroke-linecap='round' stroke-width='2'/></svg>
+        </button>
+
+        <button aria-controls='primaryNav' aria-expanded='false' aria-label='메뉴 열기' class='icon-btn mobile-nav-toggle' data-mobile-nav-toggle='true' type='button'>
+          <svg aria-hidden='true' focusable='false' height='20' viewBox='0 0 24 24' width='20'><path d='M3 6h18M3 12h18M3 18h18' stroke='currentColor' stroke-linecap='round' stroke-width='2'/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Popover -->
+    <div aria-label='블로그 글 검색' class='search-popover' hidden='hidden' id='searchPopover' role='dialog'>
+      <form action='/search' class='search-form' id='searchForm' method='get'>
+        <div class='search-input-wrap'>
+          <input aria-label='검색어 입력' autocomplete='off' class='search-input' id='searchInput' name='q' placeholder='어떤 기록을 찾으세요? (/ 또는 ⌘K)' type='search'/>
+          <kbd class='search-kbd'>/</kbd>
+        </div>
+        <button class='btn btn-primary btn-sm' type='submit'>검색</button>
+      </form>
+      <div aria-label='추천 검색어' class='search-quick-tags'>
+        <button class='quick-tag' data-search-term='JLPT N5' type='button'>JLPT N5</button>
+        <button class='quick-tag' data-search-term='문법' type='button'>문법</button>
+        <button class='quick-tag' data-search-term='CSS' type='button'>CSS</button>
+        <button class='quick-tag' data-search-term='파이썬' type='button'>파이썬</button>
+      </div>
+      <div aria-live='polite' class='search-results' id='searchResults' role='listbox'/>
+    </div>
+  </header>
+
+  <!-- Homepage 50/50 Hero with 3D Architectural Stage -->
+  <b:if cond='data:view.isHomepage'>
+    <section aria-label='블로그 소개 배너' class='hero-section' id='heroSection'>
+      <div class='hero-inner'>
+        <div class='hero-copy'>
+          <span class='hero-badge'><data:blog.title/></span>
+          <h1 class='hero-title'>기록이 쌓이고,<br/>배움이 이어지는 공간.</h1>
+          <p class='hero-desc'>개발·프로젝트, 공부, 게임, 기록, 리뷰를 남기는 개인 블로그이자, 외국어와 자격증 공부를 정리하는 작은 학습 공간입니다.</p>
+          <div class='hero-actions'>
+            <a class='btn btn-primary' href='/search/label/%EA%B3%B5%EB%B6%80'>학습 공간 들어가기 →</a>
+            <a class='btn btn-secondary' href='#recentPosts'>최신 글 보기</a>
+          </div>
+        </div>
+        <div aria-label='3D 학습 및 기록 요약 스테이지' class='hero-stage'>
+          <div class='hero-scene' data-hero-scene='true'>
+            <div class='hero-layer hero-layer-base' data-depth='1'>
+              <span class='stage-label'>EDITORIAL ARCHIVE · 2026</span>
+            </div>
+            <div class='hero-layer hero-layer-main' data-depth='2'>
+              <span class='stage-chip'>JLPT N5 · 일본어 노트</span>
+              <strong class='stage-heading'>これ · それ · あれ</strong>
+              <p class='stage-sub'>지시어 핵심 정리 &amp; 3D 암기 카드</p>
+              <div class='stage-progress'><span style='width: 72%'/></div>
+            </div>
+            <div class='hero-layer hero-layer-accent' data-depth='3'>
+              <span class='stage-chip stage-chip-warm'>개발 · 웹 CSS</span>
+              <code class='stage-code'>transform-style: preserve-3d;</code>
+            </div>
+            <div class='hero-layer hero-layer-float' data-depth='4'>
+              <span class='stage-stat-num'>12+</span>
+              <span class='stage-stat-label'>누적 기록 · 4개 트랙</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </b:if>
+
+  <!-- 2-Column Main + Sidebar Layout -->
+  <div class='page-shell'>
+    <main class='main-column' id='mainContent'>
+      <b:section class='main-section' id='main-section' maxwidgets='1' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='블로그 게시물' type='Blog' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+            <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+            <b:widget-setting name='showLabels'>true</b:widget-setting>
+            <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+            <b:widget-setting name='showAuthor'>true</b:widget-setting>
+            <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+            <b:widget-setting name='showReactions'>false</b:widget-setting>
+          </b:widget-settings>
+
+          <b:includable id='main'>
+            <b:if cond='data:view.isError'>
+              <section class='static-page error-view'>
+                <h1 class='page-title'>404 — 페이지를 찾을 수 없습니다</h1>
+                <p>요청하신 문서가 이동되었거나 존재하지 않습니다.</p>
+                <a class='btn btn-primary' expr:href='data:blog.homepageUrl'>홈으로 돌아가기</a>
+              </section>
+            <b:else/>
+              <b:if cond='data:view.isSingleItem'>
+                <b:loop values='data:posts' var='post'>
+                  <b:if cond='data:view.isPage'>
+                    <b:include data='post' name='staticPageView'/>
+                  <b:else/>
+                    <b:include data='post' name='singlePostView'/>
+                  </b:if>
+                  <b:include cond='data:post.allowComments' data='post' name='commentPicker'/>
+                </b:loop>
+              <b:else/>
+              <b:if cond='data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot;'>
+                <div aria-label='학습 주제 필터' class='study-filter-bar' role='region'>
+                  <div class='study-filter-head'>
+                    <nav aria-label='현재 위치' class='breadcrumb'>
+                      <a expr:href='data:blog.homepageUrl'>홈</a>
+                      <span aria-hidden='true'>/</span>
+                      <span aria-current='page'><data:view.search.label/></span>
+                    </nav>
+                    <span class='study-count' id='studyResultCount'>학습 노트</span>
+                  </div>
+                  <div aria-label='하위 카테고리' class='filter-chip-group' role='tablist'>
+                    <button aria-selected='true' class='filter-chip is-active' data-filter='all' data-study-filter='all' type='button'>전체</button>
+                    <button aria-selected='false' class='filter-chip' data-filter='일본어' data-study-filter='일본어' type='button'>일본어</button>
+                    <button aria-selected='false' class='filter-chip' data-filter='JLPT N5' data-study-filter='JLPT N5' id='jlpt-n5' type='button'>JLPT N5</button>
+                    <button aria-selected='false' class='filter-chip' data-filter='문법' data-study-filter='문법' id='grammar' type='button'>문법</button>
+                    <button aria-selected='false' class='filter-chip' data-filter='어휘' data-study-filter='어휘' id='vocab' type='button'>어휘</button>
+                    <button aria-selected='false' class='filter-chip' data-filter='회화' data-study-filter='회화' type='button'>회화</button>
+                    <button aria-selected='false' class='filter-chip' data-filter='CS' data-study-filter='CS' type='button'>CS · 개발</button>
+                  </div>
+                </div>
+                <section aria-label='3D 암기 플래시카드' class='section-block flashcard-section' data-reveal='true'>
+                  <div class='section-head'>
+                    <h2 class='section-title'>3D 암기 플래시카드</h2>
+                    <p class='section-hint'>카드를 클릭하거나 Enter / Space 키로 뒤집어 뜻을 확인하세요.</p>
+                  </div>
+                  <div class='flashcard-grid' id='studyFlashcardGrid'>
+                    <div class='flashcard-scene'>
+                      <button aria-label='플래시카드 뒤집기: これ · それ · あれ' aria-pressed='false' class='flashcard-inner' type='button'>
+                        <span class='flashcard-face flashcard-front'>
+                          <span class='flashcard-badge'>JLPT N5 · 지시어</span>
+                          <strong class='flashcard-term'>これ · それ · あれ</strong>
+                          <span class='flashcard-reading'>코레 · 소레 · 아레</span>
+                          <span class='flashcard-cue'>뜻 보기 ↻</span>
+                        </span>
+                        <span class='flashcard-face flashcard-back'>
+                          <span class='flashcard-badge'>의미 &amp; 예문</span>
+                          <strong class='flashcard-meaning'>이것 · 그것 · 저것</strong>
+                          <span class='flashcard-example'>これは 日本語の 本です。</span>
+                          <span class='flashcard-cue'>앞면으로 ↺</span>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </section>
+              <b:elseif cond='data:view.isSearch or data:view.isArchive'/>
+                <div class='study-filter-bar'>
+                  <div class='study-filter-head'>
+                    <h1 class='section-title'><data:view.title.escaped/></h1>
+                  </div>
+                </div>
+              <b:elseif cond='data:view.isHomepage'/>
+                <section class='section-block categories-section' data-reveal='true' id='categories'>
+                  <div class='section-head'>
+                    <h2 class='section-title'>주요 카테고리</h2>
+                    <p class='section-hint'>주제별로 정리된 기록을 둘러보세요.</p>
+                  </div>
+                  <div class='category-grid'/>
+                </section>
+
+                <b:if cond='data:posts.size gte 2'>
+                  <section class='section-block featured-section' data-reveal='true' id='featuredPosts'>
+                    <div class='section-head'>
+                      <h2 class='section-title'>주목할 만한 글</h2>
+                    </div>
+                    <div class='featured-bento'>
+                      <b:loop index='idx' values='data:posts' var='post'>
+                        <b:if cond='data:idx == 0'>
+                          <b:include data='post' name='featuredPrimaryCard'/>
+                        </b:if>
+                      </b:loop>
+                      <b:if cond='data:posts.size gte 3'>
+                        <div class='featured-stack'>
+                          <b:loop index='idx' values='data:posts' var='post'>
+                            <b:if cond='data:posts.size gte 5'>
+                              <b:if cond='data:idx gte 1 and data:idx lt 4'>
+                                <b:include data='post' name='featuredCompactCard'/>
+                              </b:if>
+                            <b:elseif cond='data:idx == 1'/>
+                              <b:include data='post' name='featuredCompactCard'/>
+                            </b:if>
+                          </b:loop>
+                        </div>
+                      </b:if>
+                    </div>
+                  </section>
+                </b:if>
+              </b:if>
+
+              <section class='section-block recent-section' data-reveal='true' id='recentPosts'>
+                <div class='section-head'>
+                  <h2 class='section-title'>
+                    <b:if cond='data:view.isHomepage'>최신 글<b:else/><data:view.title.escaped/></b:if>
+                  </h2>
+                  <b:if cond='data:view.isHomepage'>
+                    <p class='section-hint'>주목할 만한 글과 중복되지 않는 최근 기록입니다.</p>
+                  </b:if>
+                </div>
+                <b:if cond='data:posts.empty'>
+                  <div class='static-page'>
+                    <p>표시할 게시물이 아직 없습니다.</p>
+                  </div>
+                <b:else/>
+                  <div class='post-grid' id='latestPosts'>
+                    <b:loop index='idx' values='data:posts' var='post'>
+                      <b:if cond='data:view.isHomepage and data:posts.size gte 5'>
+                        <b:if cond='data:idx gte 4'>
+                          <b:include data='post' name='postCard'/>
+                        </b:if>
+                      <b:elseif cond='data:view.isHomepage and data:posts.size gte 3'/>
+                        <b:if cond='data:idx gte 2'>
+                          <b:include data='post' name='postCard'/>
+                        </b:if>
+                      <b:elseif cond='data:view.isHomepage and data:posts.size gte 2'/>
+                        <b:if cond='data:idx gte 1'>
+                          <b:include data='post' name='postCard'/>
+                        </b:if>
+                      <b:else/>
+                        <b:include data='post' name='postCard'/>
+                      </b:if>
+                    </b:loop>
+                  </div>
+                </b:if>
+              </section>
+
+              <b:include name='postPagination'/>
+              </b:if>
+            </b:if>
+          </b:includable>
+
+          <b:includable id='postCardBody' var='post'>
+            <div aria-hidden='true' class='card-sheen'/>
+            <b:if cond='data:post.featuredImage'>
+              <a class='card-thumb' expr:href='data:post.url'>
+                <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:10&quot;)' loading='lazy'/>
+              </a>
+            </b:if>
+            <div class='card-body'>
+              <b:if cond='data:post.labels'>
+                <span class='sr-only' data-all-labels='true'><b:loop values='data:post.labels' var='l'><data:l.name/>,</b:loop></span>
+                <div aria-label='태그' class='tag-list'>
+                  <b:loop index='idx' values='data:post.labels' var='label'>
+                    <b:if cond='data:idx lt 2'>
+                      <a class='tag-pill' expr:data-full-label='data:label.name' expr:href='data:label.url'><data:label.name/></a>
+                    </b:if>
+                  </b:loop>
+                  <b:if cond='data:post.labels.size gt 2'>
+                    <span class='tag-overflow'>+<b:eval expr='data:post.labels.size - 2'/></span>
+                  </b:if>
+                </div>
+              </b:if>
+              <h3 class='card-title'>
+                <a expr:href='data:post.url'><data:post.title/></a>
+              </h3>
+              <p class='card-excerpt'><data:post.snippet/></p>
+              <div class='card-meta'>
+                <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+              </div>
+            </div>
+          </b:includable>
+
+          <b:includable id='postCard' var='post'>
+            <article class='post-card' data-reveal='true' data-tilt='true' expr:data-post-id='data:post.id' tabindex='0'>
+              <b:include data='post' name='postCardBody'/>
+            </article>
+          </b:includable>
+
+          <b:includable id='featuredPrimaryCard' var='post'>
+            <article class='featured-card featured-primary' data-reveal='true' data-tilt='true' expr:data-post-id='data:post.id' tabindex='0'>
+              <b:include data='post' name='postCardBody'/>
+            </article>
+          </b:includable>
+
+          <b:includable id='featuredCompactCard' var='post'>
+            <article class='featured-card featured-compact' data-reveal='true' data-tilt='true' expr:data-post-id='data:post.id' tabindex='0'>
+              <b:include data='post' name='postCardBody'/>
+            </article>
+          </b:includable>
+
+          <b:includable id='singlePostView' var='post'>
+            <script type='application/ld+json'>
+            {
+              "@context": "https://schema.org",
+              "@type": "BlogPosting",
+              "headline": "<data:post.title.jsonEscaped/>",
+              "description": "<data:post.snippet.jsonEscaped/>",
+              "url": "<data:post.url.canonical.jsonEscaped/>",
+              "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "<data:post.url.canonical.jsonEscaped/>"
+              },
+              "datePublished": "<data:post.date.iso8601/>",
+              "dateModified": "<data:post.lastUpdated.iso8601/>",
+              "author": {
+                "@type": "Person",
+                "name": "<data:post.author.name.jsonEscaped/>"
+              },
+              "publisher": {
+                "@type": "Organization",
+                "name": "<data:blog.title.jsonEscaped/>"
+              }<b:if cond='data:post.featuredImage'>,
+              "image": "<data:post.featuredImage.jsonEscaped/>"</b:if>
+            }
+            </script>
+
+            <article class='post-article' expr:data-post-id='data:post.id'>
+              <header class='post-header'>
+                <nav aria-label='현재 위치' class='breadcrumb'>
+                  <a expr:href='data:blog.homepageUrl'>홈</a>
+                  <b:if cond='data:post.labels.first'>
+                    <span aria-hidden='true'>/</span>
+                    <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                  </b:if>
+                </nav>
+                <h1 class='post-title'><data:post.title/></h1>
+                <div class='post-meta'>
+                  <span><data:post.author.name/></span>
+                  <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                  <span id='readingTimeEstimate'/>
+                  <button class='btn btn-secondary btn-sm' data-share-open='true' type='button'>공유</button>
+                </div>
+              </header>
+
+              <nav aria-label='글 목차' class='post-toc' id='postToc'/>
+
+              <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id'>
+                <data:post.body/>
+              </div>
+
+              <footer class='post-footer'>
+                <b:if cond='data:post.labels'>
+                  <div aria-label='태그' class='tag-list'>
+                    <b:loop values='data:post.labels' var='label'>
+                      <a class='tag-pill' expr:data-full-label='data:label.name' expr:href='data:label.url'><data:label.name/></a>
+                    </b:loop>
+                  </div>
+                </b:if>
+                <button class='btn btn-secondary btn-sm' data-share-open='true' type='button'>이 글 공유하기</button>
+              </footer>
+            </article>
+
+            <section class='related-posts' data-reveal='true' id='relatedPosts'/>
+          </b:includable>
+
+          <b:includable id='staticPageView' var='post'>
+            <article class='static-page static-page-article' expr:data-page-url='data:post.url'>
+              <header class='page-header'>
+                <h1 class='page-title'><data:post.title/></h1>
+              </header>
+              <div class='post-body entry-content' expr:id='&quot;page-body-&quot; + data:post.id'>
+                <data:post.body/>
+              </div>
+            </article>
+          </b:includable>
+
+          <b:includable id='postPagination'>
+            <nav aria-label='페이지 이동' class='blog-pager' id='blog-pager'>
+              <b:if cond='data:newerPageUrl'>
+                <a class='btn btn-secondary btn-sm' expr:href='data:newerPageUrl'>← 최신 글</a>
+              </b:if>
+              <b:if cond='data:olderPageUrl'>
+                <a class='btn btn-secondary btn-sm' expr:href='data:olderPageUrl'>이전 글 →</a>
+              </b:if>
+            </nav>
+          </b:includable>
+
+          <b:includable id='commentPicker' var='post'>
+            <b:if cond='data:view.isSingleItem and data:post.allowComments'>
+              <section expr:class='&quot;comments&quot; + (data:post.showThreadedComments ? &quot; threaded&quot; : &quot;&quot;) + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)'
+                       expr:data-embed='data:post.embedCommentForm'
+                       expr:data-num-comments='data:post.numberOfComments'
+                       id='comments'>
+                <a name='comments'/>
+                <h3 class='comments-title'><data:messages.comments/> (<data:post.numberOfComments/>)</h3>
+                <b:if cond='data:post.showThreadedComments'>
+                  <b:include data='post' name='threadedComments'/>
+                <b:else/>
+                  <b:include data='post' name='legacyComments'/>
+                </b:if>
+                <b:if cond='data:post.embedCommentForm'>
+                  <b:if cond='data:post.allowNewComments'>
+                    <b:include data='post' name='commentForm'/>
+                  <b:else/>
+                    <p class='comments-closed'><data:post.noNewCommentsText/></p>
+                  </b:if>
+                <b:else/>
+                  <a class='btn btn-secondary btn-sm comment-add-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+                    <data:messages.postAComment/>
+                  </a>
+                </b:if>
+                <b:if cond='data:showCmtPopup'>
+                  <div id='comment-popup'>
+                    <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no' title='댓글 관리'/>
+                  </div>
+                </b:if>
+              </section>
+            </b:if>
+          </b:includable>
+
+          <b:includable id='threadedComments' var='post'>
+            <div class='comments-content'>
+              <b:if cond='data:post.embedCommentForm'>
+                <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+                <b:template-script inline='true' name='threaded_comments'/>
+                <script type='text/javascript'>
+                  blogger.widgets.blog.initThreadedComments(
+                      <data:post.commentJso/>,
+                      <data:post.commentMsgs/>,
+                      <data:post.commentConfig/>);
+                </script>
+              </b:if>
+              <div id='comment-holder'>
+                <data:post.commentHtml/>
+              </div>
+            </div>
+          </b:includable>
+
+          <b:includable id='legacyComments' var='post'>
+            <div class='comments-content' id='comments-block'>
+              <ol class='comment-list'>
+                <b:loop values='data:post.comments' var='comment'>
+                  <li class='comment-item' expr:id='&quot;c&quot; + data:comment.id'>
+                    <div class='comment-author'><data:comment.author/></div>
+                    <div class='comment-body'><data:comment.body/></div>
+                  </li>
+                </b:loop>
+              </ol>
+            </div>
+          </b:includable>
+
+          <b:includable id='commentForm' var='post'>
+            <div class='comment-form'>
+              <a name='comment-form'/>
+              <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+              <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+                <p><data:this.messages.blogComment/></p>
+              </b:if>
+              <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+              <iframe allowtransparency='allowtransparency'
+                      class='blogger-iframe-colorize blogger-comment-from-post'
+                      expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;'
+                      frameborder='0'
+                      id='comment-editor'
+                      name='comment-editor'
+                      src=''
+                      title='댓글 작성'
+                      width='100%'/>
+              <data:post.cmtfpIframe/>
+              <script type='text/javascript'>
+                BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+              </script>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </main>
+
+    <!-- Sidebar Column -->
+    <aside aria-label='사이드바' class='sidebar-column'>
+      <b:section class='sidebar-section' id='sidebar-section' showaddelement='yes'>
+        <b:widget id='Profile1' locked='false' title='블로그 소개' type='Profile' version='2' visible='true'>
+          <b:includable id='main'>
+            <section class='widget widget-profile'>
+              <h2 class='widget-title'><data:title/></h2>
+              <div class='profile-head'>
+                <div aria-hidden='true' class='profile-avatar'>PK</div>
+                <div class='profile-identity'>
+                  <strong class='profile-name'><data:blog.title/></strong>
+                  <span class='profile-url'>pashkite.blogspot.com</span>
+                </div>
+              </div>
+              <p class='profile-bio'>
+                <b:if cond='data:aboutme != &quot;&quot;'>
+                  <data:aboutme/>
+                <b:else/>
+                  개발과 프로젝트, 공부, 기록과 리뷰를 남기는 개인 블로그입니다.
+                </b:if>
+              </p>
+              <a class='sidebar-link' href='/p/rss.html'>새 글 구독 보기 →</a>
+            </section>
+          </b:includable>
+        </b:widget>
+
+        <b:widget id='Label1' locked='false' title='카테고리' type='Label' version='2' visible='true'>
+          <b:includable id='main'>
+            <section class='widget widget-categories'>
+              <h2 class='widget-title'><data:title/></h2>
+              <ul class='category-tree' id='categoryTree'>
+                <b:loop values='data:labels' var='label'>
+                  <li class='tree-node' expr:data-label-count='data:label.count' expr:data-label-name='data:label.name'>
+                    <div class='tree-row'>
+                      <a class='tree-link' expr:href='data:label.url'><data:label.name/></a>
+                      <span class='count-badge'><data:label.count/></span>
+                    </div>
+                  </li>
+                </b:loop>
+              </ul>
+            </section>
+          </b:includable>
+        </b:widget>
+
+        <b:widget id='PopularPosts1' locked='false' title='인기 글' type='PopularPosts' version='2' visible='true'>
+          <b:includable id='main'>
+            <section class='widget widget-popular'>
+              <h2 class='widget-title'><data:title/></h2>
+              <b:if cond='data:posts.empty'>
+                <div class='popular-fallback' data-popular-fallback='true'>
+                  <p class='profile-bio'>최신 인기 글을 불러오는 중입니다.</p>
+                </div>
+              <b:else/>
+                <ol class='popular-list' data-popular-list='true'>
+                  <b:loop index='idx' values='data:posts' var='post'>
+                    <li class='popular-item'>
+                      <span class='popular-rank'><b:if cond='data:idx lt 9'>0</b:if><b:eval expr='data:idx + 1'/></span>
+                      <div class='popular-body'>
+                        <a class='popular-link' expr:href='data:post.href'><data:post.title/></a>
+                      </div>
+                    </li>
+                  </b:loop>
+                </ol>
+              </b:if>
+            </section>
+          </b:includable>
+        </b:widget>
+
+        <b:widget id='BlogArchive1' locked='false' title='월별 글 목록' type='BlogArchive' version='2' visible='true'>
+          <b:includable id='main'>
+            <section class='widget widget-archive'>
+              <h2 class='widget-title'><data:title/></h2>
+              <ul class='archive-tree'>
+                <b:loop values='data:data' var='i'>
+                  <li class='archive-year'>
+                    <div class='archive-row'>
+                      <a class='archive-link' expr:href='data:i.url'><data:i.name/></a>
+                      <span class='count-badge archive-count'><data:i.post-count/></span>
+                    </div>
+                  </li>
+                </b:loop>
+              </ul>
+            </section>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class='site-footer'>
+    <div class='footer-inner'>
+      <span>© 2026 <data:blog.title/>. All rights reserved.</span>
+      <a href='/feeds/posts/default?alt=rss&amp;redirect=false'>RSS 피드</a>
+    </div>
+    <b:section class='footer-section' id='footer-section' showaddelement='yes'/>
+  </footer>
+
+  <!-- Lightbox Overlay -->
+  <div aria-label='이미지 크게 보기' class='lightbox' hidden='hidden' id='lightbox' role='dialog'>
+    <div class='lightbox-backdrop'/>
+    <div class='lightbox-content'>
+      <button aria-label='이미지 닫기' class='lightbox-close' type='button'>×</button>
+      <img alt='' class='lightbox-img' id='lightboxImg' src=''/>
+      <p class='lightbox-caption' id='lightboxCaption'/>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div aria-labelledby='shareModalTitle' class='modal' hidden='hidden' id='shareModal' role='dialog'>
+    <div class='modal-backdrop' data-share-backdrop='true'/>
+    <div class='modal-dialog'>
+      <div class='modal-head'>
+        <h2 class='modal-title' id='shareModalTitle'>이 글 공유하기</h2>
+        <button aria-label='닫기' class='icon-btn' data-share-close='true' type='button'>×</button>
+      </div>
+      <div class='share-url-row'>
+        <label class='sr-only' for='shareUrlInput'>글 주소</label>
+        <input class='rss-url-input' id='shareUrlInput' readonly='readonly' type='text' value=''/>
+        <button class='btn btn-primary btn-sm' data-copy-share='true' type='button'>링크 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Status -->
+  <div aria-live='polite' class='toast' id='toastContainer' role='status'/>
+
+  <script>//<![CDATA[
+/*__INLINE_JS__*/
+  //]]></script>
+</body>
+</html>

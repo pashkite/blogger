@@ -1,0 +1,184 @@
+/* ==========================================================================
+   PAshKite의 잡동사니 — Design Tokens (Alabaster Light & Obsidian Dark)
+   Strictly non-neon editorial palette & neutral multi-layer elevation.
+   ========================================================================== */
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surface & Canvas */
+  --bg-canvas: #F7F6FC;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-recessed: #EFECE6;
+  --bg-header: rgba(247, 246, 252, 0.88);
+  --bg-code: #F3F2F8;
+
+  /* Ink & Typography */
+  --text-primary: #161920;
+  --text-secondary: #4E5565;
+  --text-muted: #5B6373;
+  --text-on-accent: #FFFFFF;
+
+  /* Mineral Accents (Zero Neon) */
+  --accent-primary: #3730A3;
+  --accent-primary-hover: #4338CA;
+  --accent-primary-soft: rgba(55, 48, 163, 0.09);
+  --accent-primary-text: #3730A3;
+  --accent-secondary: #9F4808;
+  --accent-secondary-soft: rgba(159, 72, 8, 0.11);
+
+  /* Hairlines & Neutral Shadows */
+  --border-hairline: rgba(22, 25, 32, 0.09);
+  --border-strong: rgba(22, 25, 32, 0.16);
+  --shadow-sm: 0 1px 2px rgba(22, 25, 32, 0.05), 0 4px 12px rgba(22, 25, 32, 0.04);
+  --shadow-md: 0 2px 6px rgba(22, 25, 32, 0.06), 0 12px 28px rgba(22, 25, 32, 0.08);
+  --shadow-lg: 0 4px 12px rgba(22, 25, 32, 0.08), 0 22px 44px rgba(22, 25, 32, 0.12);
+  --sheen-color: rgba(255, 255, 255, 0.55);
+
+  /* Typography */
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Radii */
+  --header-height: 64px;
+  --max-width: 1200px;
+  --sidebar-width: 312px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Motion Easing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Obsidian Architectural Surfaces */
+  --bg-canvas: #0F111A;
+  --bg-surface: #171A26;
+  --bg-card: #1E2231;
+  --bg-recessed: #141722;
+  --bg-header: rgba(15, 17, 26, 0.88);
+  --bg-code: #141722;
+
+  /* Ink & Typography */
+  --text-primary: #ECEFF4;
+  --text-secondary: #A6AEBE;
+  --text-muted: #848DA0;
+  --text-on-accent: #0F111A;
+
+  /* Mineral Accents (Zero Neon) */
+  --accent-primary: #818CF8;
+  --accent-primary-hover: #A5B4FC;
+  --accent-primary-soft: rgba(129, 140, 248, 0.14);
+  --accent-primary-text: #A5B4FC;
+  --accent-secondary: #C8A96B;
+  --accent-secondary-soft: rgba(200, 169, 107, 0.14);
+
+  /* Hairlines & Neutral Shadows */
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28), 0 6px 16px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.34), 0 16px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 8px 18px rgba(0, 0, 0, 0.42), 0 28px 56px rgba(0, 0, 0, 0.48);
+  --sheen-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Unified Button System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-editorial);
+}
+
+.btn-pill {
+  border-radius: var(--radius-pill);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.85rem;
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--bg-recessed);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  background-color: var(--bg-recessed);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Focus Ring Accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

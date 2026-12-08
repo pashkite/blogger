@@ -1,0 +1,374 @@
+/* ==========================================================================
+   PAshKite의 잡동사니 — GPU-Composited 3D Motion & Reduced-Motion Guardrails
+   Animates transform and opacity only. Strictly zero neon glows.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero 3D Architectural Stage
+   -------------------------------------------------------------------------- */
+.hero-stage {
+  perspective: 1200px;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-scene {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 270px;
+  transform-style: preserve-3d;
+  transform: rotateX(4deg) rotateY(-6deg);
+  transition: transform 280ms var(--ease-editorial);
+  will-change: transform;
+}
+
+.hero-layer {
+  position: absolute;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-md);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hero-layer[data-depth="1"] {
+  inset: 14px 12px 14px 12px;
+  padding: 1rem 1.2rem;
+  background-color: var(--bg-recessed);
+  transform: translateZ(-36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.hero-layer[data-depth="2"] {
+  top: 26px;
+  left: 24px;
+  right: 48px;
+  padding: 1.15rem 1.25rem;
+  transform: translateZ(0px);
+}
+
+.hero-layer[data-depth="3"] {
+  bottom: 24px;
+  left: 16px;
+  padding: 0.75rem 1rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transform: translate3d(0, 0, 28px);
+}
+
+.hero-layer[data-depth="4"] {
+  top: 12px;
+  right: 8px;
+  padding: 0.85rem 1rem;
+  text-align: right;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transform: translate3d(0, 0, 56px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes heroLayerDrift3 {
+    from { transform: translate3d(0, 0, 28px); }
+    to { transform: translate3d(0, 4px, 28px); }
+  }
+
+  @keyframes heroLayerDrift4 {
+    from { transform: translate3d(0, 0, 56px); }
+    to { transform: translate3d(0, -4px, 56px); }
+  }
+
+  .hero-layer[data-depth="3"] {
+    animation: heroLayerDrift3 7s ease-in-out infinite alternate;
+  }
+
+  .hero-layer[data-depth="4"] {
+    animation: heroLayerDrift4 7s ease-in-out infinite alternate;
+  }
+
+  .hero-stage.is-paused .hero-layer {
+    animation-play-state: paused;
+  }
+}
+
+.stage-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.stage-chip {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.stage-chip-warm {
+  background-color: var(--accent-secondary-soft);
+  color: var(--accent-secondary);
+}
+
+.stage-heading {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.stage-sub {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.stage-progress {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-recessed);
+  overflow: hidden;
+}
+
+.stage-progress span {
+  display: block;
+  height: 100%;
+  background-color: var(--accent-primary);
+  border-radius: var(--radius-pill);
+}
+
+.stage-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-primary);
+}
+
+.stage-stat-num {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent-primary);
+}
+
+.stage-stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   3D Interactive Card Tilt & Matte Specular Sheen
+   -------------------------------------------------------------------------- */
+.card-sheen {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt] {
+    transform-style: preserve-3d;
+    transition: transform 260ms var(--ease-editorial);
+    will-change: transform;
+  }
+
+  [data-tilt]:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-sheen {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    z-index: 2;
+  }
+
+  [data-tilt].is-tilting .card-sheen {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Study Space 3D Flip Flashcards
+   -------------------------------------------------------------------------- */
+.flashcard-scene {
+  perspective: 1000px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 196px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--ease-editorial);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-inner:focus-visible {
+  border-radius: var(--radius-md);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background-color: var(--bg-recessed);
+}
+
+.flashcard-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.flashcard-term,
+.flashcard-meaning {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.flashcard-reading,
+.flashcard-example {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.flashcard-cue {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   SSR-Safe 3D Scroll Reveal
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, -24px) rotateX(4deg);
+    transition: opacity 480ms ease, transform 480ms var(--ease-editorial);
+  }
+
+  html.motion-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stage {
+    min-height: 268px;
+  }
+
+  .hero-scene {
+    height: 268px;
+  }
+
+  .hero-layer[data-depth="2"] {
+    top: 64px;
+    left: 14px;
+    right: 24px;
+    padding: 0.9rem 1rem;
+  }
+
+  .hero-layer[data-depth="3"] {
+    bottom: 12px;
+    left: 10px;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .hero-layer[data-depth="4"] {
+    top: 6px;
+    right: 6px;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .hero-layer[data-depth="4"] .stage-stat-num {
+    font-size: 1.15rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Strict Reduced Motion Guardrail
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-scene,
+  [data-tilt],
+  [data-reveal],
+  html.motion-ready [data-reveal] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero-layer {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .card-sheen {
+    display: none !important;
+  }
+
+  .flashcard-inner,
+  .flashcard-inner.is-flipped {
+    transform: none !important;
+  }
+
+  .flashcard-back {
+    transform: none !important;
+    display: none;
+  }
+
+  .flashcard-inner.is-flipped .flashcard-front {
+    display: none;
+  }
+
+  .flashcard-inner.is-flipped .flashcard-back {
+    display: flex;
+  }
+}

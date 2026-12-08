@@ -1,0 +1,4558 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-page-type="home">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta id="metaThemeColor" name="theme-color" content="#F7F6FC" />
+  <title>PAshKite의 잡동사니</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "PAshKite의 잡동사니", "url": "https://pashkite.blogspot.com/", "inLanguage": "ko"}</script>
+  
+  <script>
+  (function(){try{var t=localStorage.getItem('pk-theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0F111A');}}catch(e){}})();
+  </script>
+  <style id="pk-theme-styles">
+/* === src/styles/tokens.css === */
+/* ==========================================================================
+   PAshKite의 잡동사니 — Design Tokens (Alabaster Light & Obsidian Dark)
+   Strictly non-neon editorial palette & neutral multi-layer elevation.
+   ========================================================================== */
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surface & Canvas */
+  --bg-canvas: #F7F6FC;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-recessed: #EFECE6;
+  --bg-header: rgba(247, 246, 252, 0.88);
+  --bg-code: #F3F2F8;
+
+  /* Ink & Typography */
+  --text-primary: #161920;
+  --text-secondary: #4E5565;
+  --text-muted: #5B6373;
+  --text-on-accent: #FFFFFF;
+
+  /* Mineral Accents (Zero Neon) */
+  --accent-primary: #3730A3;
+  --accent-primary-hover: #4338CA;
+  --accent-primary-soft: rgba(55, 48, 163, 0.09);
+  --accent-primary-text: #3730A3;
+  --accent-secondary: #9F4808;
+  --accent-secondary-soft: rgba(159, 72, 8, 0.11);
+
+  /* Hairlines & Neutral Shadows */
+  --border-hairline: rgba(22, 25, 32, 0.09);
+  --border-strong: rgba(22, 25, 32, 0.16);
+  --shadow-sm: 0 1px 2px rgba(22, 25, 32, 0.05), 0 4px 12px rgba(22, 25, 32, 0.04);
+  --shadow-md: 0 2px 6px rgba(22, 25, 32, 0.06), 0 12px 28px rgba(22, 25, 32, 0.08);
+  --shadow-lg: 0 4px 12px rgba(22, 25, 32, 0.08), 0 22px 44px rgba(22, 25, 32, 0.12);
+  --sheen-color: rgba(255, 255, 255, 0.55);
+
+  /* Typography */
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Radii */
+  --header-height: 64px;
+  --max-width: 1200px;
+  --sidebar-width: 312px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Motion Easing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Obsidian Architectural Surfaces */
+  --bg-canvas: #0F111A;
+  --bg-surface: #171A26;
+  --bg-card: #1E2231;
+  --bg-recessed: #141722;
+  --bg-header: rgba(15, 17, 26, 0.88);
+  --bg-code: #141722;
+
+  /* Ink & Typography */
+  --text-primary: #ECEFF4;
+  --text-secondary: #A6AEBE;
+  --text-muted: #848DA0;
+  --text-on-accent: #0F111A;
+
+  /* Mineral Accents (Zero Neon) */
+  --accent-primary: #818CF8;
+  --accent-primary-hover: #A5B4FC;
+  --accent-primary-soft: rgba(129, 140, 248, 0.14);
+  --accent-primary-text: #A5B4FC;
+  --accent-secondary: #C8A96B;
+  --accent-secondary-soft: rgba(200, 169, 107, 0.14);
+
+  /* Hairlines & Neutral Shadows */
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28), 0 6px 16px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.34), 0 16px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 8px 18px rgba(0, 0, 0, 0.42), 0 28px 56px rgba(0, 0, 0, 0.48);
+  --sheen-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Unified Button System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-editorial);
+}
+
+.btn-pill {
+  border-radius: var(--radius-pill);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.85rem;
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--bg-recessed);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  background-color: var(--bg-recessed);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Focus Ring Accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* === src/styles/layout.css === */
+/* ==========================================================================
+   PAshKite의 잡동사니 — Core Layout, Header, Hero, 2-Col Shell, Study, Post, RSS
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Reading Progress Bar
+   -------------------------------------------------------------------------- */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 200;
+  background-color: var(--accent-primary);
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 80ms linear;
+}
+
+.reading-progress-bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Sticky Header & Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-header);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  min-height: var(--header-height);
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-brand {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.brand-link {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.brand-url {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--text-primary);
+  background-color: var(--bg-recessed);
+}
+
+.nav-link.is-active {
+  color: var(--accent-primary-text);
+  background-color: var(--accent-primary-soft);
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 190px;
+  padding: 0.4rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 120;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu,
+.nav-dropdown.is-open .nav-dropdown-menu {
+  display: flex;
+}
+
+.dropdown-item {
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
+  background-color: var(--bg-recessed);
+  color: var(--accent-primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-select {
+  height: 36px;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+html[data-theme="light"] .icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: none; }
+
+.mobile-nav-toggle {
+  display: none;
+}
+
+/* Search Popover */
+.search-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 1.25rem;
+  width: min(440px, calc(100vw - 2rem));
+  padding: 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 150;
+}
+
+.search-popover[hidden] {
+  display: none;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 2.2rem 0 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.search-kbd {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-recessed);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.search-quick-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.quick-tag {
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-recessed);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.quick-tag:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.search-results {
+  margin-top: 0.75rem;
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.search-result-item {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+}
+
+.search-result-item:hover {
+  border-color: var(--accent-primary);
+}
+
+.search-result-title {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.search-result-meta {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.title-hl {
+  background-color: var(--accent-secondary-soft);
+  color: var(--accent-secondary);
+  padding: 0 0.18rem;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Hero 50/50 Section (Homepage)
+   -------------------------------------------------------------------------- */
+.hero-section {
+  max-width: var(--max-width);
+  margin: 1.5rem auto 0;
+  padding: 0 1.25rem;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+
+.hero-title {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+}
+
+.hero-desc {
+  margin: 0 0 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   2-Column Page Shell (Main + Sidebar)
+   -------------------------------------------------------------------------- */
+.page-shell {
+  max-width: var(--max-width);
+  margin: 2rem auto 3rem;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+  gap: 2rem;
+  align-items: start;
+}
+
+.main-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.sidebar-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.section-hint {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Category Grid, Featured Bento & Post Grid
+   -------------------------------------------------------------------------- */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.15rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.category-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.category-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.category-count {
+  margin-top: auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.featured-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.featured-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.featured-card,
+.post-card,
+.study-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-compact {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.featured-compact .card-thumb {
+  width: 120px;
+  flex-shrink: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.card-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--bg-recessed);
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.card-title a:hover {
+  color: var(--accent-primary);
+}
+
+.card-excerpt {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Single-Line Tag Pills */
+.tag-list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.tag-pill,
+.tag-overflow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tag-pill {
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary-text);
+}
+
+.tag-overflow {
+  background-color: var(--bg-recessed);
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Study Filter Bar (Strictly Inside main.main-column) & Flashcard Grid
+   -------------------------------------------------------------------------- */
+.study-filter-bar {
+  padding: 1.15rem 1.25rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.study-filter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-primary);
+}
+
+.study-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.filter-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-chip {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.filter-chip.is-active,
+.filter-chip:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.flashcard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar Widgets
+   -------------------------------------------------------------------------- */
+.widget {
+  padding: 1.15rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.widget-title {
+  margin: 0 0 0.85rem;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.profile-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.profile-name {
+  font-size: 0.94rem;
+}
+
+.profile-url {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.profile-bio {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.sidebar-link {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-top: 0.5rem;
+}
+
+.category-tree,
+.tree-children,
+.archive-tree,
+.archive-months {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree-children,
+.archive-months {
+  padding-left: 1rem;
+  margin-top: 0.2rem;
+}
+
+.tree-row,
+.archive-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0;
+  font-size: 0.88rem;
+}
+
+.tree-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 0.2rem;
+  font-size: 0.85rem;
+}
+
+.archive-label {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tree-link,
+.archive-link {
+  flex: 1;
+  color: var(--text-secondary);
+}
+
+.tree-link:hover,
+.archive-link:hover {
+  color: var(--accent-primary);
+}
+
+.count-badge,
+.archive-count,
+.archive-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 20px;
+  margin-left: auto;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-recessed);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.popular-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.popular-item {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.popular-rank {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  min-width: 1.6rem;
+}
+
+.popular-link {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.popular-link:hover {
+  color: var(--accent-primary);
+}
+
+.popular-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.popular-fallback {
+  padding: 0.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Single Post & Static RSS Page
+   -------------------------------------------------------------------------- */
+.post-article,
+.static-page {
+  padding: 2rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: break-word;
+}
+
+.post-title,
+.page-title {
+  margin: 0.5rem 0 0.75rem;
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.post-toc {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-recessed);
+  border-radius: var(--radius-md);
+}
+
+.post-toc:empty,
+.category-grid:empty {
+  display: none;
+}
+
+.post-toc-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.toc-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.86rem;
+}
+
+.toc-list a:hover {
+  color: var(--accent-primary);
+}
+
+.post-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+}
+
+.post-body h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.post-body h3 {
+  margin: 1.5rem 0 0.6rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.post-body pre {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 2.35rem 1.2rem 1.1rem;
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.code-copy-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.post-figure {
+  margin: 1.5rem 0;
+}
+
+.post-figure img {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  cursor: zoom-in;
+}
+
+.post-figure figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.post-footer {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.related-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Native Blogger Comments Outer Container */
+.comments,
+.comments-section {
+  padding: 1.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.comments-title {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.comment-list {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.comment-item {
+  padding: 0.9rem 1rem;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.comment-author {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.comment-body {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.comments-closed {
+  margin: 0.75rem 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.comment-form iframe {
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+}
+
+/* RSS / Subscribe Page */
+.page-lead {
+  margin: 0 0 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.subscribe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.subscribe-card {
+  margin-top: 1.25rem;
+  padding: 1.35rem;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.subscribe-card-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.subscribe-card-desc {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.rss-url-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.rss-url-input {
+  flex: 1;
+  min-width: 220px;
+  height: 40px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+/* --------------------------------------------------------------------------
+   Lightbox, Share Modal, Toast & Footer
+   -------------------------------------------------------------------------- */
+.lightbox,
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.lightbox[hidden],
+.modal[hidden] {
+  display: none;
+}
+
+.lightbox-backdrop,
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: rgba(15, 17, 26, 0.72);
+}
+
+.lightbox-content {
+  position: relative;
+  z-index: 2;
+  max-width: min(920px, 92vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lightbox-img {
+  max-height: 76vh;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -2.75rem;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(22, 25, 32, 0.85);
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.lightbox-caption {
+  margin: 0;
+  color: #ECEFF4;
+  font-size: 0.88rem;
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(440px, 92vw);
+  padding: 1.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.modal-head .icon-btn {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.share-url-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.share-url-row .rss-url-input {
+  min-width: 0;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--text-primary);
+  color: var(--bg-canvas);
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 400;
+  transition: opacity 200ms ease, transform 200ms var(--ease-editorial);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  padding: 2rem 1.25rem;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.blog-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (1280px / 768px / 375px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.75rem;
+  }
+
+  .page-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flashcard-grid,
+  .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .primary-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem 1.25rem 1rem;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-md);
+  }
+
+  .primary-nav.is-open {
+    display: flex;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+  }
+
+  .header-study-cta,
+  .lang-select {
+    display: none;
+  }
+
+  .post-grid,
+  .study-grid,
+  .flashcard-grid,
+  .related-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-article,
+  .static-page {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner,
+  .hero-section,
+  .page-shell {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+
+  .hero-inner {
+    padding: 1.25rem;
+  }
+
+  .rss-url-input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .category-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured-compact {
+    flex-direction: column;
+  }
+
+  .featured-compact .card-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* === src/styles/motion3d.css === */
+/* ==========================================================================
+   PAshKite의 잡동사니 — GPU-Composited 3D Motion & Reduced-Motion Guardrails
+   Animates transform and opacity only. Strictly zero neon glows.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero 3D Architectural Stage
+   -------------------------------------------------------------------------- */
+.hero-stage {
+  perspective: 1200px;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-scene {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 270px;
+  transform-style: preserve-3d;
+  transform: rotateX(4deg) rotateY(-6deg);
+  transition: transform 280ms var(--ease-editorial);
+  will-change: transform;
+}
+
+.hero-layer {
+  position: absolute;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-md);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hero-layer[data-depth="1"] {
+  inset: 14px 12px 14px 12px;
+  padding: 1rem 1.2rem;
+  background-color: var(--bg-recessed);
+  transform: translateZ(-36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.hero-layer[data-depth="2"] {
+  top: 26px;
+  left: 24px;
+  right: 48px;
+  padding: 1.15rem 1.25rem;
+  transform: translateZ(0px);
+}
+
+.hero-layer[data-depth="3"] {
+  bottom: 24px;
+  left: 16px;
+  padding: 0.75rem 1rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transform: translate3d(0, 0, 28px);
+}
+
+.hero-layer[data-depth="4"] {
+  top: 12px;
+  right: 8px;
+  padding: 0.85rem 1rem;
+  text-align: right;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transform: translate3d(0, 0, 56px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes heroLayerDrift3 {
+    from { transform: translate3d(0, 0, 28px); }
+    to { transform: translate3d(0, 4px, 28px); }
+  }
+
+  @keyframes heroLayerDrift4 {
+    from { transform: translate3d(0, 0, 56px); }
+    to { transform: translate3d(0, -4px, 56px); }
+  }
+
+  .hero-layer[data-depth="3"] {
+    animation: heroLayerDrift3 7s ease-in-out infinite alternate;
+  }
+
+  .hero-layer[data-depth="4"] {
+    animation: heroLayerDrift4 7s ease-in-out infinite alternate;
+  }
+
+  .hero-stage.is-paused .hero-layer {
+    animation-play-state: paused;
+  }
+}
+
+.stage-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.stage-chip {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.stage-chip-warm {
+  background-color: var(--accent-secondary-soft);
+  color: var(--accent-secondary);
+}
+
+.stage-heading {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.stage-sub {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.stage-progress {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-recessed);
+  overflow: hidden;
+}
+
+.stage-progress span {
+  display: block;
+  height: 100%;
+  background-color: var(--accent-primary);
+  border-radius: var(--radius-pill);
+}
+
+.stage-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-primary);
+}
+
+.stage-stat-num {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent-primary);
+}
+
+.stage-stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   3D Interactive Card Tilt & Matte Specular Sheen
+   -------------------------------------------------------------------------- */
+.card-sheen {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt] {
+    transform-style: preserve-3d;
+    transition: transform 260ms var(--ease-editorial);
+    will-change: transform;
+  }
+
+  [data-tilt]:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-sheen {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    z-index: 2;
+  }
+
+  [data-tilt].is-tilting .card-sheen {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Study Space 3D Flip Flashcards
+   -------------------------------------------------------------------------- */
+.flashcard-scene {
+  perspective: 1000px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 196px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--ease-editorial);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-inner:focus-visible {
+  border-radius: var(--radius-md);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background-color: var(--bg-recessed);
+}
+
+.flashcard-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.flashcard-term,
+.flashcard-meaning {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.flashcard-reading,
+.flashcard-example {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.flashcard-cue {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   SSR-Safe 3D Scroll Reveal
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, -24px) rotateX(4deg);
+    transition: opacity 480ms ease, transform 480ms var(--ease-editorial);
+  }
+
+  html.motion-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stage {
+    min-height: 268px;
+  }
+
+  .hero-scene {
+    height: 268px;
+  }
+
+  .hero-layer[data-depth="2"] {
+    top: 64px;
+    left: 14px;
+    right: 24px;
+    padding: 0.9rem 1rem;
+  }
+
+  .hero-layer[data-depth="3"] {
+    bottom: 12px;
+    left: 10px;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .hero-layer[data-depth="4"] {
+    top: 6px;
+    right: 6px;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .hero-layer[data-depth="4"] .stage-stat-num {
+    font-size: 1.15rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Strict Reduced Motion Guardrail
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-scene,
+  [data-tilt],
+  [data-reveal],
+  html.motion-ready [data-reveal] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero-layer {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .card-sheen {
+    display: none !important;
+  }
+
+  .flashcard-inner,
+  .flashcard-inner.is-flipped {
+    transform: none !important;
+  }
+
+  .flashcard-back {
+    transform: none !important;
+    display: none;
+  }
+
+  .flashcard-inner.is-flipped .flashcard-front {
+    display: none;
+  }
+
+  .flashcard-inner.is-flipped .flashcard-back {
+    display: flex;
+  }
+}
+
+  </style>
+</head>
+<body>
+  
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="header-brand">
+      <a class="brand-link" href="home.html">
+        <span class="brand-title">PAshKite의 잡동사니</span>
+        <span class="brand-url">pashkite.blogspot.com</span>
+      </a>
+    </div>
+
+    <nav class="primary-nav" id="primaryNav" aria-label="주 메뉴">
+      <a class="nav-link is-active" data-nav-key="home" href="home.html" aria-current="page">홈</a>
+      <div class="nav-dropdown" data-dropdown="study">
+        <a class="nav-link nav-dropdown-trigger" data-nav-key="study" href="study.html" aria-haspopup="true" aria-expanded="false">
+          <span>공부</span>
+          <svg class="nav-caret" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dropdown-menu" role="menu">
+          <a class="dropdown-item" role="menuitem" href="study.html">일본어 학습 공간</a>
+          <a class="dropdown-item" role="menuitem" href="study.html#jlpt-n5">JLPT N5</a>
+          <a class="dropdown-item" role="menuitem" href="study.html#grammar">문법 · 입문</a>
+          <a class="dropdown-item" role="menuitem" href="study.html#vocab">어휘 · 회화</a>
+        </div>
+      </div>
+      <div class="nav-dropdown" data-dropdown="all">
+        <a class="nav-link nav-dropdown-trigger" data-nav-key="all" href="home.html#recentPosts" aria-haspopup="true" aria-expanded="false">
+          <span>전체 글</span>
+          <svg class="nav-caret" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="nav-dropdown-menu" role="menu">
+          <a class="dropdown-item" role="menuitem" href="home.html#recentPosts">최신 글 전체</a>
+          <a class="dropdown-item" role="menuitem" href="post.html">개발 · 웹 CSS</a>
+          <a class="dropdown-item" role="menuitem" href="home.html#categories">카테고리별 보기</a>
+          <a class="dropdown-item" role="menuitem" href="rss.html">새 글 구독 (RSS)</a>
+        </div>
+      </div>
+      <a class="nav-link" data-nav-key="rss" href="rss.html">새 글 구독</a>
+    </nav>
+
+    <div class="header-actions">
+      <label class="sr-only" for="langSelect">언어 선택</label>
+      <select class="lang-select" id="langSelect" aria-label="언어 선택">
+        <option value="ko" selected="selected">한국어</option>
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+      </select>
+      <a class="btn btn-primary btn-sm header-study-cta" href="study.html"><span>학습 공간</span></a>
+      <button class="icon-btn" type="button" id="themeToggleBtn" data-theme-toggle="true" aria-label="다크 모드 전환" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-search-toggle="true" aria-label="검색 열기" aria-expanded="false" aria-controls="searchPopover">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn mobile-nav-toggle" type="button" data-mobile-nav-toggle="true" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primaryNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-popover" id="searchPopover" role="dialog" aria-label="블로그 글 검색" hidden="hidden">
+    <form class="search-form" id="searchForm" action="/search" method="get">
+      <div class="search-input-wrap">
+        <input class="search-input" id="searchInput" name="q" type="search" placeholder="어떤 기록을 찾으세요? (/ 또는 ⌘K)" autocomplete="off" aria-label="검색어 입력" />
+        <kbd class="search-kbd">/</kbd>
+      </div>
+      <button class="btn btn-primary btn-sm" type="submit">검색</button>
+    </form>
+    <div class="search-quick-tags" aria-label="추천 검색어">
+      <button class="quick-tag" type="button" data-search-term="JLPT N5">JLPT N5</button>
+      <button class="quick-tag" type="button" data-search-term="문법">문법</button>
+      <button class="quick-tag" type="button" data-search-term="CSS">CSS</button>
+      <button class="quick-tag" type="button" data-search-term="파이썬">파이썬</button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox" aria-live="polite"></div>
+  </div>
+</header>
+  <section class="hero-section" id="heroSection" aria-label="블로그 소개 배너">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-badge">PAshKite의 잡동사니</span>
+      <h1 class="hero-title">기록이 쌓이고,<br />배움이 이어지는 공간.</h1>
+      <p class="hero-desc">개발·프로젝트, 공부, 게임, 기록, 리뷰를 남기는 개인 블로그이자, 그림·외국어·자격증 공부를 정리하는 작은 학습 공간입니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="study.html">학습 공간 들어가기 →</a>
+        <a class="btn btn-secondary" href="#recentPosts">최신 글 보기</a>
+      </div>
+    </div>
+    <div class="hero-stage" aria-label="3D 학습 및 기록 요약 스테이지">
+      <div class="hero-scene" data-hero-scene="true">
+        <div class="hero-layer hero-layer-base" data-depth="1">
+          <span class="stage-label">EDITORIAL ARCHIVE · 2026</span>
+        </div>
+        <div class="hero-layer hero-layer-main" data-depth="2">
+          <span class="stage-chip">JLPT N5 · 일본어 노트</span>
+          <strong class="stage-heading">これ · それ · あれ</strong>
+          <p class="stage-sub">지시어 핵심 정리 &amp; 3D 암기 카드</p>
+          <div class="stage-progress"><span style="width: 72%"></span></div>
+        </div>
+        <div class="hero-layer hero-layer-accent" data-depth="3">
+          <span class="stage-chip stage-chip-warm">개발 · 웹 CSS</span>
+          <code class="stage-code">transform-style: preserve-3d;</code>
+        </div>
+        <div class="hero-layer hero-layer-float" data-depth="4">
+          <span class="stage-stat-num">12</span>
+          <span class="stage-stat-label">누적 기록 · 4개 트랙</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  <div class="page-shell">
+    <main class="main-column" id="mainContent">
+      <section class="section-block categories-section" id="categories" data-reveal="true">
+  <div class="section-head">
+    <h2 class="section-title">주요 카테고리</h2>
+    <p class="section-hint">주제별로 정리된 기록을 둘러보세요.</p>
+  </div>
+  <div class="category-grid">
+    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="study.html">
+      <div class="card-sheen" aria-hidden="true"></div>
+      <h3 class="category-name"><a href="study.html">공부</a></h3>
+      <p class="category-desc">JLPT N5 일본어 문법·회화·어휘 노트</p>
+      <span class="category-count">7편</span>
+    </article>
+    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="post.html">
+      <div class="card-sheen" aria-hidden="true"></div>
+      <h3 class="category-name"><a href="post.html">개발</a></h3>
+      <p class="category-desc">웹 CSS 3D, 접근성, 파이썬 자동화</p>
+      <span class="category-count">3편</span>
+    </article>
+    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="home.html#recentPosts">
+      <div class="card-sheen" aria-hidden="true"></div>
+      <h3 class="category-name"><a href="home.html#recentPosts">블로그 운영</a></h3>
+      <p class="category-desc">Blogger 테마 설계와 운영 기록</p>
+      <span class="category-count">2편</span>
+    </article>
+    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="home.html#recentPosts">
+      <div class="card-sheen" aria-hidden="true"></div>
+      <h3 class="category-name"><a href="home.html#recentPosts">독서·기록</a></h3>
+      <p class="category-desc">매일의 학습 회고와 정리 습관</p>
+      <span class="category-count">1편</span>
+    </article>
+  </div>
+</section>
+<section class="section-block featured-section" id="featuredPosts" data-reveal="true">
+  <div class="section-head">
+    <h2 class="section-title">주목할 만한 글</h2>
+  </div>
+  <div class="featured-bento">
+    <article class="featured-card featured-primary" data-tilt="true" data-reveal="true" data-post-id="p-01" data-labels="공부-일본어-JLPT N5,공부-일본어-문법,공부-일본어-입문" data-category="공부-일본어-JLPT N5,공부-일본어-문법,공부-일본어-입문" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%233730A3%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%81%93%E3%82%8C%20%C2%B7%20%E3%81%9D%E3%82%8C%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3EJLPT%20N5%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%233730A3%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%233730A3%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[일본어 입문] これ·それ·あれ·どれ: 이것·그것·저것 가리키는 말 처음 배우기" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="공부-일본어-JLPT N5">JLPT N5</span><span class="tag-pill" data-full-label="공부-일본어-문법">문법</span><span class="tag-overflow" title="입문">+1</span></div>
+    <h3 class="card-title"><a href="post.html">[일본어 입문] これ·それ·あれ·どれ: 이것·그것·저것 가리키는 말 처음 배우기</a></h3>
+    <p class="card-excerpt">가게에서 진열대를 가리키거나 책상 위 물건을 말할 때 바로 쓰는 일본어 지시어 4가지를 화자와 청자의 거리감으로 정리했습니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-11-09">2026-11-09</time>
+      <span>5분 읽기</span>
+    </div>
+  </div>
+</article>
+    <div class="featured-stack"><article class="featured-card featured-compact" data-tilt="true" data-reveal="true" data-post-id="p-02" data-labels="블로그 운영,블로그" data-category="블로그 운영,블로그" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%23B45309%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3EBlogger%20v3%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EB%B8%94%EB%A1%9C%EA%B7%B8%20%EC%9A%B4%EC%98%81%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%23B45309%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%23B45309%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[블로그 운영] 구글 블로거·네이버·티스토리·워드프레스 비교, 제가 블로거를 고른 이유" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="블로그 운영">블로그 운영</span><span class="tag-pill" data-full-label="블로그">블로그</span></div>
+    <h3 class="card-title"><a href="post.html">[블로그 운영] 구글 블로거·네이버·티스토리·워드프레스 비교, 제가 블로거를 고른 이유</a></h3>
+    <p class="card-excerpt">오래 기록을 쌓아둘 공간을 고르면서 유지 비용, 커스터마이징 자유도, SEO 구조를 직접 비교한 경험을 정리합니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-11-08">2026-11-08</time>
+      <span>6분 읽기</span>
+    </div>
+  </div>
+</article><article class="featured-card featured-compact" data-tilt="true" data-reveal="true" data-post-id="p-03" data-labels="공부-일본어-JLPT N5,공부-일본어-회화" data-category="공부-일본어-JLPT N5,공부-일본어-회화" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%234338CA%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%81%AF%E3%81%98%E3%82%81%E3%81%BE%E3%81%97%E3%81%A6%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3EJLPT%20N5%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%234338CA%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%234338CA%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[일본어 회화] 처음 만난 사람과 자기소개, 정중하게 말하는 법" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="공부-일본어-JLPT N5">JLPT N5</span><span class="tag-pill" data-full-label="공부-일본어-회화">회화</span></div>
+    <h3 class="card-title"><a href="post.html">[일본어 회화] 처음 만난 사람과 자기소개, 정중하게 말하는 법</a></h3>
+    <p class="card-excerpt">はじめまして부터 よろしく お願いします까지 초급자가 자연스럽게 첫인사를 건네는 핵심 패턴 5가지를 익힙니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-11-07">2026-11-07</time>
+      <span>4분 읽기</span>
+    </div>
+  </div>
+</article><article class="featured-card featured-compact" data-tilt="true" data-reveal="true" data-post-id="p-04" data-labels="개발-웹-CSS,개발-웹-디자인" data-category="개발-웹-CSS,개발-웹-디자인" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%233730A3%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3Epreserve-3d%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3ECSS%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%233730A3%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%233730A3%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[웹 CSS] 네온 없이 만드는 CSS 3D 카드 틸트와 깊이감 있는 라이트·다크 테마" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="개발-웹-CSS">CSS</span><span class="tag-pill" data-full-label="개발-웹-디자인">디자인</span></div>
+    <h3 class="card-title"><a href="post.html">[웹 CSS] 네온 없이 만드는 CSS 3D 카드 틸트와 깊이감 있는 라이트·다크 테마</a></h3>
+    <p class="card-excerpt">과한 네온 글로우 대신 중립적 다중 그림자와 preserve-3d, rAF 포인터 틸트로 차분한 입체감을 구현하는 방법을 다룹니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-11-06">2026-11-06</time>
+      <span>7분 읽기</span>
+    </div>
+  </div>
+</article></div>
+  </div>
+</section>
+<section class="section-block recent-section" id="recentPosts" data-reveal="true">
+  <div class="section-head">
+    <h2 class="section-title">최신 글</h2>
+    <p class="section-hint">주목할 만한 글과 중복되지 않는 최근 기록입니다.</p>
+  </div>
+  <div class="post-grid" id="latestPosts"><article class="post-card" data-tilt="true" data-reveal="true" data-post-id="p-05" data-labels="공부-일본어-JLPT N5,공부-일본어-회화" data-category="공부-일본어-JLPT N5,공부-일본어-회화" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%234338CA%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%81%8A%E3%81%AF%E3%82%88%E3%81%86%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3EJLPT%20N5%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%234338CA%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%234338CA%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[일본어 입문] 기본 인사말 10가지: おはよう·こんにちは·ありがとう 바로 쓰기" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="공부-일본어-JLPT N5">JLPT N5</span><span class="tag-pill" data-full-label="공부-일본어-회화">회화</span></div>
+    <h3 class="card-title"><a href="post.html">[일본어 입문] 기본 인사말 10가지: おはよう·こんにちは·ありがとう 바로 쓰기</a></h3>
+    <p class="card-excerpt">아침, 낮, 저녁 시간대별 인사와 감사를 표현할 때 존댓말을 붙이는 기준을 예문과 함께 정리했습니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-11-05">2026-11-05</time>
+      <span>4분 읽기</span>
+    </div>
+  </div>
+</article><article class="post-card" data-tilt="true" data-reveal="true" data-post-id="p-06" data-labels="개발-파이썬-자동화,블로그 운영" data-category="개발-파이썬-자동화,블로그 운영" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%23B45309%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3Ebuild.py%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EC%9E%90%EB%8F%99%ED%99%94%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%23B45309%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%23B45309%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[파이썬 자동화] Blogger XML 템플릿 빌드와 정적 검증을 표준 라이브러리로 자동화하기" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="개발-파이썬-자동화">자동화</span><span class="tag-pill" data-full-label="블로그 운영">블로그 운영</span></div>
+    <h3 class="card-title"><a href="post.html">[파이썬 자동화] Blogger XML 템플릿 빌드와 정적 검증을 표준 라이브러리로 자동화하기</a></h3>
+    <p class="card-excerpt">외부 패키지 없이 Python ElementTree와 정규식 검사기로 Blogger 테마 XML 오류를 사전에 차단하는 파이프라인 구축기입니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-11-04">2026-11-04</time>
+      <span>6분 읽기</span>
+    </div>
+  </div>
+</article><article class="post-card" data-tilt="true" data-reveal="true" data-post-id="p-07" data-labels="공부-일본어-문자,공부-일본어-입문" data-category="공부-일본어-문자,공부-일본어-입문" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%233730A3%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EB%AC%B8%EC%9E%90%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%233730A3%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%233730A3%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[일본어 입문] 히라가나·가타카나 처음 외우기: 50음도 읽는 법과 외우는 요령" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="공부-일본어-문자">문자</span><span class="tag-pill" data-full-label="공부-일본어-입문">입문</span></div>
+    <h3 class="card-title"><a href="post.html">[일본어 입문] 히라가나·가타카나 처음 외우기: 50음도 읽는 법과 외우는 요령</a></h3>
+    <p class="card-excerpt">비슷하게 생겨서 헷갈리기 쉬운 글자 쌍을 묶어 3일 만에 50음도를 읽는 실전 암기 순서를 소개합니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-11-02">2026-11-02</time>
+      <span>5분 읽기</span>
+    </div>
+  </div>
+</article><article class="post-card" data-tilt="true" data-reveal="true" data-post-id="p-08" data-labels="공부-일본어-JLPT N5,공부-일본어-회화" data-category="공부-일본어-JLPT N5,공부-일본어-회화" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%234338CA%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8B%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3EJLPT%20N5%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%234338CA%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%234338CA%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[일본어 회화] 편의점에서 바로 쓰는 일본어 표현 12가지" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="공부-일본어-JLPT N5">JLPT N5</span><span class="tag-pill" data-full-label="공부-일본어-회화">회화</span></div>
+    <h3 class="card-title"><a href="post.html">[일본어 회화] 편의점에서 바로 쓰는 일본어 표현 12가지</a></h3>
+    <p class="card-excerpt">봉투 필요 여부, 전자레인지 데우기, 교통카드 결제까지 일본 여행 편의점에서 꼭 듣는 질문과 대답을 모았습니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-10-29">2026-10-29</time>
+      <span>5분 읽기</span>
+    </div>
+  </div>
+</article><article class="post-card" data-tilt="true" data-reveal="true" data-post-id="p-09" data-labels="공부-일본어-JLPT N5,공부-일본어-어휘" data-category="공부-일본어-JLPT N5,공부-일본어-어휘" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%233730A3%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%81%A4%E3%81%84%E3%81%9F%E3%81%A1%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3EJLPT%20N5%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%233730A3%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%233730A3%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[JLPT N5 어휘] 날짜 읽기 완전 정리: ついたち부터 はつか까지" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="공부-일본어-JLPT N5">JLPT N5</span><span class="tag-pill" data-full-label="공부-일본어-어휘">어휘</span></div>
+    <h3 class="card-title"><a href="post.html">[JLPT N5 어휘] 날짜 읽기 완전 정리: ついたち부터 はつか까지</a></h3>
+    <p class="card-excerpt">불규칙 읽기가 많아 시험에 자주 출제되는 1일~10일, 14일, 20일, 24일 발음을 리듬표로 정리했습니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-10-25">2026-10-25</time>
+      <span>4분 읽기</span>
+    </div>
+  </div>
+</article><article class="post-card" data-tilt="true" data-reveal="true" data-post-id="p-10" data-labels="공부-CS-접근성,개발-웹-CSS,개발-웹-접근성" data-category="공부-CS-접근성,개발-웹-CSS,개발-웹-접근성" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%233730A3%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3EA11y%20%C2%B7%203D%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EC%A0%91%EA%B7%BC%EC%84%B1%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%233730A3%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%233730A3%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[웹 접근성] prefers-reduced-motion과 키보드 내비게이션으로 3D UI 안전하게 설계하기" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="공부-CS-접근성">접근성</span><span class="tag-pill" data-full-label="개발-웹-CSS">CSS</span><span class="tag-overflow" title="접근성">+1</span></div>
+    <h3 class="card-title"><a href="post.html">[웹 접근성] prefers-reduced-motion과 키보드 내비게이션으로 3D UI 안전하게 설계하기</a></h3>
+    <p class="card-excerpt">모션 민감 사용자를 위한 reduced-motion 폴백과 Enter/Space 키보드 카드 탐색 구현 체크리스트입니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-10-21">2026-10-21</time>
+      <span>5분 읽기</span>
+    </div>
+  </div>
+</article><article class="post-card" data-tilt="true" data-reveal="true" data-post-id="p-11" data-labels="공지,블로그 운영" data-category="공지,블로그 운영" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%23B45309%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3ENotice%202026%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EA%B3%B5%EC%A7%80%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%23B45309%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%23B45309%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[공지] PAshKite의 잡동사니 2026 테마 개편 및 학습 공간 오픈 안내" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="공지">공지</span><span class="tag-pill" data-full-label="블로그 운영">블로그 운영</span></div>
+    <h3 class="card-title"><a href="post.html">[공지] PAshKite의 잡동사니 2026 테마 개편 및 학습 공간 오픈 안내</a></h3>
+    <p class="card-excerpt">더 깔끔한 2단 편집 레이아웃과 일본어 3D 암기 플래시카드가 포함된 학습 공간을 새롭게 열었습니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-10-16">2026-10-16</time>
+      <span>3분 읽기</span>
+    </div>
+  </div>
+</article><article class="post-card" data-tilt="true" data-reveal="true" data-post-id="p-12" data-labels="독서-기록,회고" data-category="독서-기록,회고" tabindex="0">
+  <div class="card-sheen" aria-hidden="true"></div>
+  <a class="card-thumb" href="post.html">
+    <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%23B45309%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3EDaily%20Note%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EA%B8%B0%EB%A1%9D%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%23B45309%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%23B45309%27%20opacity%3D%270.28%27/%3E%3C/svg%3E" alt="[독서·기록] 매일 20분 기록이 쌓일 때 달라지는 것들 — 학습 노트 정리 회고" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <div class="tag-list" aria-label="태그"><span class="tag-pill" data-full-label="독서-기록">기록</span><span class="tag-pill" data-full-label="회고">회고</span></div>
+    <h3 class="card-title"><a href="post.html">[독서·기록] 매일 20분 기록이 쌓일 때 달라지는 것들 — 학습 노트 정리 회고</a></h3>
+    <p class="card-excerpt">완벽한 글보다 짧은 학습 노트를 꾸준히 남겼을 때 복습 효율이 어떻게 달라졌는지 6개월 기록을 돌아봅니다.</p>
+    <div class="card-meta">
+      <time datetime="2026-10-10">2026-10-10</time>
+      <span>5분 읽기</span>
+    </div>
+  </div>
+</article></div>
+</section>
+    </main>
+    <aside class="sidebar-column" aria-label="사이드바">
+  <section class="widget widget-profile" id="Profile1">
+    <h2 class="widget-title">블로그 소개</h2>
+    <div class="profile-head">
+      <div class="profile-avatar" aria-hidden="true">PK</div>
+      <div class="profile-identity">
+        <strong class="profile-name">PAshKite의 잡동사니</strong>
+        <span class="profile-url">pashkite.blogspot.com</span>
+      </div>
+    </div>
+    <p class="profile-bio">개발과 프로젝트, 게임, 기록과 리뷰 등 좋아하는 것을 기록하는 개인 블로그입니다. 작은 기록들이 모여, 조금 더 나은 하루가 되기를 바랍니다.</p>
+    <a class="sidebar-link" href="rss.html">블로그 소개 · 구독 보기 →</a>
+  </section>
+
+  <section class="widget widget-categories" id="Label1">
+    <h2 class="widget-title">카테고리</h2>
+    <ul class="category-tree" id="categoryTree">
+      <li class="tree-node is-expanded" data-tree-group="공부">
+        <div class="tree-row">
+          <button class="tree-toggle" type="button" aria-expanded="true" aria-label="공부 하위 카테고리 펼치기">▾</button>
+          <a class="tree-link" href="study.html">공부</a>
+          <span class="count-badge">7</span>
+        </div>
+        <ul class="tree-children">
+          <li class="tree-node"><div class="tree-row"><a class="tree-link" href="study.html#jlpt-n5">일본어 · JLPT N5</a><span class="count-badge">5</span></div></li>
+          <li class="tree-node"><div class="tree-row"><a class="tree-link" href="study.html#grammar">일본어 · 문법</a><span class="count-badge">2</span></div></li>
+          <li class="tree-node"><div class="tree-row"><a class="tree-link" href="study.html#vocab">일본어 · 어휘/회화</a><span class="count-badge">3</span></div></li>
+        </ul>
+      </li>
+      <li class="tree-node" data-tree-group="개발">
+        <div class="tree-row">
+          <button class="tree-toggle" type="button" aria-expanded="false" aria-label="개발 하위 카테고리 펼치기">▸</button>
+          <a class="tree-link" href="post.html">개발</a>
+          <span class="count-badge">3</span>
+        </div>
+        <ul class="tree-children" hidden="hidden">
+          <li class="tree-node"><div class="tree-row"><a class="tree-link" href="post.html">웹 · CSS</a><span class="count-badge">2</span></div></li>
+          <li class="tree-node"><div class="tree-row"><a class="tree-link" href="post.html">파이썬 · 자동화</a><span class="count-badge">1</span></div></li>
+        </ul>
+      </li>
+      <li class="tree-node"><div class="tree-row"><a class="tree-link" href="home.html#recentPosts">블로그 운영</a><span class="count-badge">2</span></div></li>
+      <li class="tree-node"><div class="tree-row"><a class="tree-link" href="home.html#recentPosts">독서·기록</a><span class="count-badge">1</span></div></li>
+    </ul>
+    <a class="sidebar-link" href="home.html#recentPosts">전체 글 보기 →</a>
+  </section>
+
+  <section class="widget widget-popular" id="PopularPosts1">
+    <h2 class="widget-title">인기 글</h2>
+    <ol class="popular-list" data-popular-list="true">
+      <li class="popular-item">
+          <span class="popular-rank">01</span>
+          <div class="popular-body">
+            <a class="popular-link" href="post.html">[일본어 입문] これ·それ·あれ·どれ: 이것·그것·저것 가리키는 말 처음 배우기</a>
+            <div class="popular-meta"><span class="tag-pill">JLPT N5</span><time datetime="2026-11-09">2026-11-09</time></div>
+          </div>
+        </li><li class="popular-item">
+          <span class="popular-rank">02</span>
+          <div class="popular-body">
+            <a class="popular-link" href="post.html">[블로그 운영] 구글 블로거·네이버·티스토리·워드프레스 비교, 제가 블로거를 고른 이유</a>
+            <div class="popular-meta"><span class="tag-pill">블로그 운영</span><time datetime="2026-11-08">2026-11-08</time></div>
+          </div>
+        </li><li class="popular-item">
+          <span class="popular-rank">03</span>
+          <div class="popular-body">
+            <a class="popular-link" href="post.html">[일본어 회화] 처음 만난 사람과 자기소개, 정중하게 말하는 법</a>
+            <div class="popular-meta"><span class="tag-pill">JLPT N5</span><time datetime="2026-11-07">2026-11-07</time></div>
+          </div>
+        </li><li class="popular-item">
+          <span class="popular-rank">04</span>
+          <div class="popular-body">
+            <a class="popular-link" href="post.html">[웹 CSS] 네온 없이 만드는 CSS 3D 카드 틸트와 깊이감 있는 라이트·다크 테마</a>
+            <div class="popular-meta"><span class="tag-pill">CSS</span><time datetime="2026-11-06">2026-11-06</time></div>
+          </div>
+        </li>
+    </ol>
+  </section>
+
+  <section class="widget widget-archive" id="BlogArchive1">
+    <h2 class="widget-title">월별 글 목록</h2>
+    <ul class="archive-tree">
+      <li class="archive-year">
+        <div class="archive-row"><span class="archive-label">2026년</span><span class="count-badge archive-count">12</span></div>
+        <ul class="archive-months">
+          <li class="archive-month"><div class="archive-row"><a class="archive-link" href="home.html#recentPosts">11월</a><span class="count-badge archive-count">7</span></div></li>
+          <li class="archive-month"><div class="archive-row"><a class="archive-link" href="home.html#recentPosts">10월</a><span class="count-badge archive-count">5</span></div></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+</aside>
+  </div>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <span>© 2026 PAshKite의 잡동사니. All rights reserved.</span>
+    <a href="rss.html">RSS 피드 구독</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="이미지 크게 보기" hidden="hidden">
+  <div class="lightbox-backdrop"></div>
+  <div class="lightbox-content">
+    <button class="lightbox-close" type="button" aria-label="이미지 닫기">×</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<div class="modal" id="shareModal" role="dialog" aria-labelledby="shareModalTitle" hidden="hidden">
+  <div class="modal-backdrop" data-share-backdrop="true"></div>
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <h2 class="modal-title" id="shareModalTitle">이 글 공유하기</h2>
+      <button class="icon-btn" type="button" data-share-close="true" aria-label="닫기">×</button>
+    </div>
+    <div class="share-url-row">
+      <label class="sr-only" for="shareUrlInput">글 주소</label>
+      <input class="rss-url-input" id="shareUrlInput" type="text" readonly="readonly" value="" />
+      <button class="btn btn-primary btn-sm" type="button" data-copy-share="true">링크 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastContainer" role="status" aria-live="polite"></div>
+  <script id="pk-preview-mock">
+(function () {
+  'use strict';
+  var MOCK_ENTRIES = [{"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-01"}, "published": {"$t": "2026-11-09T09:00:00+09:00"}, "updated": {"$t": "2026-11-09T09:00:00+09:00"}, "title": {"$t": "[일본어 입문] これ·それ·あれ·どれ: 이것·그것·저것 가리키는 말 처음 배우기"}, "summary": {"$t": "가게에서 진열대를 가리키거나 책상 위 물건을 말할 때 바로 쓰는 일본어 지시어 4가지를 화자와 청자의 거리감으로 정리했습니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "공부-일본어-JLPT N5"}, {"term": "공부-일본어-문법"}, {"term": "공부-일본어-입문"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%233730A3%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%81%93%E3%82%8C%20%C2%B7%20%E3%81%9D%E3%82%8C%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3EJLPT%20N5%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%233730A3%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%233730A3%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-02"}, "published": {"$t": "2026-11-08T14:20:00+09:00"}, "updated": {"$t": "2026-11-08T14:20:00+09:00"}, "title": {"$t": "[블로그 운영] 구글 블로거·네이버·티스토리·워드프레스 비교, 제가 블로거를 고른 이유"}, "summary": {"$t": "오래 기록을 쌓아둘 공간을 고르면서 유지 비용, 커스터마이징 자유도, SEO 구조를 직접 비교한 경험을 정리합니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "블로그 운영"}, {"term": "블로그"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%23B45309%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3EBlogger%20v3%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EB%B8%94%EB%A1%9C%EA%B7%B8%20%EC%9A%B4%EC%98%81%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%23B45309%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%23B45309%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-03"}, "published": {"$t": "2026-11-07T11:10:00+09:00"}, "updated": {"$t": "2026-11-07T11:10:00+09:00"}, "title": {"$t": "[일본어 회화] 처음 만난 사람과 자기소개, 정중하게 말하는 법"}, "summary": {"$t": "はじめまして부터 よろしく お願いします까지 초급자가 자연스럽게 첫인사를 건네는 핵심 패턴 5가지를 익힙니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "공부-일본어-JLPT N5"}, {"term": "공부-일본어-회화"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%234338CA%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%81%AF%E3%81%98%E3%82%81%E3%81%BE%E3%81%97%E3%81%A6%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3EJLPT%20N5%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%234338CA%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%234338CA%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-04"}, "published": {"$t": "2026-11-06T18:00:00+09:00"}, "updated": {"$t": "2026-11-06T18:00:00+09:00"}, "title": {"$t": "[웹 CSS] 네온 없이 만드는 CSS 3D 카드 틸트와 깊이감 있는 라이트·다크 테마"}, "summary": {"$t": "과한 네온 글로우 대신 중립적 다중 그림자와 preserve-3d, rAF 포인터 틸트로 차분한 입체감을 구현하는 방법을 다룹니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "개발-웹-CSS"}, {"term": "개발-웹-디자인"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%233730A3%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3Epreserve-3d%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3ECSS%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%233730A3%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%233730A3%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-05"}, "published": {"$t": "2026-11-05T08:30:00+09:00"}, "updated": {"$t": "2026-11-05T08:30:00+09:00"}, "title": {"$t": "[일본어 입문] 기본 인사말 10가지: おはよう·こんにちは·ありがとう 바로 쓰기"}, "summary": {"$t": "아침, 낮, 저녁 시간대별 인사와 감사를 표현할 때 존댓말을 붙이는 기준을 예문과 함께 정리했습니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "공부-일본어-JLPT N5"}, {"term": "공부-일본어-회화"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%234338CA%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%81%8A%E3%81%AF%E3%82%88%E3%81%86%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3EJLPT%20N5%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%234338CA%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%234338CA%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-06"}, "published": {"$t": "2026-11-04T20:15:00+09:00"}, "updated": {"$t": "2026-11-04T20:15:00+09:00"}, "title": {"$t": "[파이썬 자동화] Blogger XML 템플릿 빌드와 정적 검증을 표준 라이브러리로 자동화하기"}, "summary": {"$t": "외부 패키지 없이 Python ElementTree와 정규식 검사기로 Blogger 테마 XML 오류를 사전에 차단하는 파이프라인 구축기입니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "개발-파이썬-자동화"}, {"term": "블로그 운영"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%23B45309%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3Ebuild.py%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EC%9E%90%EB%8F%99%ED%99%94%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%23B45309%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%23B45309%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-07"}, "published": {"$t": "2026-11-02T10:00:00+09:00"}, "updated": {"$t": "2026-11-02T10:00:00+09:00"}, "title": {"$t": "[일본어 입문] 히라가나·가타카나 처음 외우기: 50음도 읽는 법과 외우는 요령"}, "summary": {"$t": "비슷하게 생겨서 헷갈리기 쉬운 글자 쌍을 묶어 3일 만에 50음도를 읽는 실전 암기 순서를 소개합니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "공부-일본어-문자"}, {"term": "공부-일본어-입문"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%233730A3%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EB%AC%B8%EC%9E%90%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%233730A3%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%233730A3%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-08"}, "published": {"$t": "2026-10-29T16:40:00+09:00"}, "updated": {"$t": "2026-10-29T16:40:00+09:00"}, "title": {"$t": "[일본어 회화] 편의점에서 바로 쓰는 일본어 표현 12가지"}, "summary": {"$t": "봉투 필요 여부, 전자레인지 데우기, 교통카드 결제까지 일본 여행 편의점에서 꼭 듣는 질문과 대답을 모았습니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "공부-일본어-JLPT N5"}, {"term": "공부-일본어-회화"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%234338CA%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8B%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3EJLPT%20N5%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%234338CA%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%234338CA%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-09"}, "published": {"$t": "2026-10-25T13:10:00+09:00"}, "updated": {"$t": "2026-10-25T13:10:00+09:00"}, "title": {"$t": "[JLPT N5 어휘] 날짜 읽기 완전 정리: ついたち부터 はつか까지"}, "summary": {"$t": "불규칙 읽기가 많아 시험에 자주 출제되는 1일~10일, 14일, 20일, 24일 발음을 리듬표로 정리했습니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "공부-일본어-JLPT N5"}, {"term": "공부-일본어-어휘"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%233730A3%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3E%E3%81%A4%E3%81%84%E3%81%9F%E3%81%A1%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3EJLPT%20N5%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%233730A3%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%233730A3%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-10"}, "published": {"$t": "2026-10-21T19:30:00+09:00"}, "updated": {"$t": "2026-10-21T19:30:00+09:00"}, "title": {"$t": "[웹 접근성] prefers-reduced-motion과 키보드 내비게이션으로 3D UI 안전하게 설계하기"}, "summary": {"$t": "모션 민감 사용자를 위한 reduced-motion 폴백과 Enter/Space 키보드 카드 탐색 구현 체크리스트입니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "공부-CS-접근성"}, {"term": "개발-웹-CSS"}, {"term": "개발-웹-접근성"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%233730A3%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3EA11y%20%C2%B7%203D%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EC%A0%91%EA%B7%BC%EC%84%B1%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%233730A3%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%233730A3%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-11"}, "published": {"$t": "2026-10-16T09:50:00+09:00"}, "updated": {"$t": "2026-10-16T09:50:00+09:00"}, "title": {"$t": "[공지] PAshKite의 잡동사니 2026 테마 개편 및 학습 공간 오픈 안내"}, "summary": {"$t": "더 깔끔한 2단 편집 레이아웃과 일본어 3D 암기 플래시카드가 포함된 학습 공간을 새롭게 열었습니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "공지"}, {"term": "블로그 운영"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%23B45309%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3ENotice%202026%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EA%B3%B5%EC%A7%80%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%23B45309%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%23B45309%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}, {"id": {"$t": "tag:blogger.com,1999:blog-pashkite.post-p-12"}, "published": {"$t": "2026-10-10T21:00:00+09:00"}, "updated": {"$t": "2026-10-10T21:00:00+09:00"}, "title": {"$t": "[독서·기록] 매일 20분 기록이 쌓일 때 달라지는 것들 — 학습 노트 정리 회고"}, "summary": {"$t": "완벽한 글보다 짧은 학습 노트를 꾸준히 남겼을 때 복습 효율이 어떻게 달라졌는지 6개월 기록을 돌아봅니다."}, "link": [{"rel": "alternate", "type": "text/html", "href": "post.html"}], "category": [{"term": "독서-기록"}, {"term": "회고"}], "media$thumbnail": {"url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20640%20400%27%20width%3D%27640%27%20height%3D%27400%27%3E%3Crect%20width%3D%27640%27%20height%3D%27400%27%20fill%3D%27%23EFECE6%27/%3E%3Crect%20x%3D%2736%27%20y%3D%2736%27%20width%3D%27568%27%20height%3D%27328%27%20rx%3D%2720%27%20fill%3D%27%23FFFFFF%27%20stroke%3D%27%23DDDCE8%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2768%27%20y%3D%2772%27%20width%3D%27120%27%20height%3D%2710%27%20rx%3D%275%27%20fill%3D%27%23B45309%27%20opacity%3D%270.85%27/%3E%3Ctext%20x%3D%2768%27%20y%3D%27198%27%20font-family%3D%27sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27800%27%20fill%3D%27%23161920%27%3EDaily%20Note%3C/text%3E%3Ctext%20x%3D%2768%27%20y%3D%27252%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27600%27%20fill%3D%27%234E5565%27%3E%EA%B8%B0%EB%A1%9D%3C/text%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2734%27%20fill%3D%27%23B45309%27%20opacity%3D%270.12%27/%3E%3Ccircle%20cx%3D%27530%27%20cy%3D%27112%27%20r%3D%2716%27%20fill%3D%27%23B45309%27%20opacity%3D%270.28%27/%3E%3C/svg%3E"}}];
+  var origFetch = window.fetch ? window.fetch.bind(window) : null;
+  window.fetch = function (input, init) {
+    var rawUrl = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    var match = rawUrl.match(/\/feeds\/posts\/(?:summary|default)(?:\/-\/([^?]+))?/);
+    if (!match) {
+      return origFetch ? origFetch(input, init) : Promise.reject(new Error('Fetch unavailable'));
+    }
+    var parsed;
+    try {
+      parsed = new URL(rawUrl, window.location.origin === 'null' ? 'https://pashkite.blogspot.com' : window.location.origin);
+    } catch (e) {
+      parsed = { searchParams: new URLSearchParams() };
+    }
+    var labelFilter = match[1] ? decodeURIComponent(match[1]) : '';
+    var q = (parsed.searchParams.get('q') || '').trim().toLowerCase();
+    var startIndex = Math.max(parseInt(parsed.searchParams.get('start-index') || '1', 10) || 1, 1);
+    var maxResults = Math.min(Math.max(parseInt(parsed.searchParams.get('max-results') || '25', 10) || 25, 1), 150);
+
+    var filtered = MOCK_ENTRIES.filter(function (entry) {
+      if (labelFilter) {
+        var hasLabel = (entry.category || []).some(function (c) {
+          return c.term === labelFilter || c.term.indexOf(labelFilter) === 0;
+        });
+        if (!hasLabel) return false;
+      }
+      if (q) {
+        var hay = (entry.title.$t + ' ' + entry.summary.$t + ' ' + (entry.category || []).map(function (c) { return c.term; }).join(' ')).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var slice = filtered.slice(startIndex - 1, startIndex - 1 + maxResults);
+    var feedObj = {
+      title: { $t: 'PAshKite의 잡동사니' },
+      openSearch$totalResults: { $t: String(filtered.length) },
+      openSearch$startIndex: { $t: String(startIndex) },
+      openSearch$itemsPerPage: { $t: String(maxResults) }
+    };
+    if (slice.length > 0) {
+      feedObj.entry = slice;
+    }
+    var body = JSON.stringify({ version: '1.0', encoding: 'UTF-8', feed: feedObj });
+    return Promise.resolve(new Response(body, {
+      status: 200,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    }));
+  };
+})();
+  </script>
+  <script id="pk-theme-scripts">
+/* === src/scripts/core.js === */
+/* ==========================================================================
+   PAshKite의 잡동사니 — Core JS (Theme, Nav, Search, DOMParser Sanitizer, Feed API)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var THEME_KEY = 'pk-theme';
+  var THEME_COLORS = {
+    light: '#F7F6FC',
+    dark: '#0F111A'
+  };
+
+  function createLookup(keys) {
+    var map = Object.create(null);
+    for (var i = 0; i < keys.length; i++) {
+      map[keys[i]] = true;
+    }
+    return map;
+  }
+
+  var ALLOWED_TAGS = createLookup([
+    'P', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'S',
+    'CODE', 'PRE', 'BLOCKQUOTE', 'UL', 'OL', 'LI', 'A', 'SPAN'
+  ]);
+
+  var BLOCKED_SUBTREES = createLookup([
+    'SCRIPT', 'STYLE', 'IFRAME', 'SVG', 'MATH', 'OBJECT', 'EMBED',
+    'APPLET', 'FORM', 'TEMPLATE', 'NOSCRIPT', 'TITLE', 'TEXTAREA',
+    'XMP', 'NOEMBED', 'NOFRAMES', 'AUDIO', 'VIDEO', 'CANVAS'
+  ]);
+
+  function setTheme(mode) {
+    var normalized = mode === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', normalized);
+    try {
+      global.localStorage.setItem(THEME_KEY, normalized);
+    } catch (e) {
+      // Ignore storage quota or private-mode errors
+    }
+    var meta = document.getElementById('metaThemeColor');
+    if (meta) {
+      meta.setAttribute('content', THEME_COLORS[normalized]);
+    }
+    var buttons = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', normalized === 'dark' ? 'true' : 'false');
+    }
+    return normalized;
+  }
+
+  function sanitizeUrl(rawUrl, allowMailto) {
+    if (!rawUrl || typeof rawUrl !== 'string') {
+      return null;
+    }
+    var cleaned = String(rawUrl).replace(/[\u0000-\u001f\u007f\ufffd]+/g, '').trim();
+    if (!cleaned || /^(\/\/|\/\\|\\)/.test(cleaned)) {
+      return null;
+    }
+    try {
+      var base = (global.location && global.location.origin && global.location.origin !== 'null')
+        ? global.location.origin
+        : 'https://pashkite.blogspot.com';
+      var baseOrigin = new URL(base).origin;
+      var parsed = new URL(cleaned, base);
+      var proto = parsed.protocol.toLowerCase();
+      var mailtoOk = allowMailto !== false;
+      if (proto === 'http:' || proto === 'https:' || (mailtoOk && proto === 'mailto:')) {
+        var isExternal = (proto === 'http:' || proto === 'https:') &&
+          (parsed.origin !== baseOrigin || /^https?:/i.test(cleaned));
+        return {
+          href: cleaned,
+          isExternal: isExternal
+        };
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
+  function sanitizeFeedUrl(rawUrl) {
+    var safe = sanitizeUrl(rawUrl, false);
+    return safe && safe.href ? safe.href : '#';
+  }
+
+  function sanitizeNode(node, outDoc) {
+    if (node.nodeType === 3) {
+      return outDoc.createTextNode(node.nodeValue || '');
+    }
+    if (node.nodeType !== 1) {
+      return null;
+    }
+    var tag = node.tagName.toUpperCase();
+    if (BLOCKED_SUBTREES[tag]) {
+      return null;
+    }
+    var frag = outDoc.createDocumentFragment();
+    if (!ALLOWED_TAGS[tag]) {
+      for (var c = 0; c < node.childNodes.length; c++) {
+        var childClean = sanitizeNode(node.childNodes[c], outDoc);
+        if (childClean) {
+          frag.appendChild(childClean);
+        }
+      }
+      return frag;
+    }
+    var el = outDoc.createElement(tag.toLowerCase());
+    if (tag === 'A') {
+      var urlResult = sanitizeUrl(node.getAttribute('href'));
+      if (urlResult && urlResult.href) {
+        el.setAttribute('href', urlResult.href);
+        var target = node.getAttribute('target');
+        if (target === '_blank' || target === '_self') {
+          el.setAttribute('target', target);
+        }
+        if (urlResult.isExternal) {
+          el.setAttribute('rel', 'noopener noreferrer nofollow');
+        } else if (target === '_blank') {
+          el.setAttribute('rel', 'noopener noreferrer');
+        }
+      }
+      var title = node.getAttribute('title');
+      if (title) {
+        el.setAttribute('title', title);
+      }
+    }
+    for (var i = 0; i < node.childNodes.length; i++) {
+      var sanitizedChild = sanitizeNode(node.childNodes[i], outDoc);
+      if (sanitizedChild) {
+        el.appendChild(sanitizedChild);
+      }
+    }
+    return el;
+  }
+
+  function sanitizeHtml(html) {
+    var input = String(html == null ? '' : html);
+    if (!input) {
+      return '';
+    }
+    var parser = new DOMParser();
+    var parsedDoc = parser.parseFromString(input, 'text/html');
+    var container = document.createElement('div');
+    var body = parsedDoc.body;
+    if (!body) {
+      return '';
+    }
+    for (var i = 0; i < body.childNodes.length; i++) {
+      var clean = sanitizeNode(body.childNodes[i], document);
+      if (clean) {
+        container.appendChild(clean);
+      }
+    }
+    return container.innerHTML;
+  }
+
+  function parseHierarchicalLabel(label) {
+    var full = String(label == null ? '' : label).trim();
+    if (!full) {
+      return { full: '', segments: [], leaf: '', parent: '' };
+    }
+    var rawSegments = full.split('-');
+    var segments = [];
+    for (var i = 0; i < rawSegments.length; i++) {
+      var part = rawSegments[i].trim();
+      if (part) {
+        segments.push(part);
+      }
+    }
+    var leaf = segments.length > 0 ? segments[segments.length - 1] : '';
+    var parent = segments.length > 1 ? segments[segments.length - 2] : '';
+    return {
+      full: full,
+      segments: segments,
+      leaf: leaf,
+      parent: parent
+    };
+  }
+
+  function normalizeFeedEntry(entry, fallbackIdx) {
+    var id = (entry && entry.id && entry.id.$t) ? String(entry.id.$t) : ('post-' + fallbackIdx);
+    var title = (entry && entry.title && entry.title.$t) ? String(entry.title.$t) : '';
+    var summary = (entry && entry.summary && entry.summary.$t) ? String(entry.summary.$t) : '';
+    var published = (entry && entry.published && entry.published.$t) ? String(entry.published.$t) : '';
+    var url = '#';
+    if (entry && Array.isArray(entry.link)) {
+      for (var i = 0; i < entry.link.length; i++) {
+        if (entry.link[i] && entry.link[i].rel === 'alternate' && entry.link[i].href) {
+          url = sanitizeFeedUrl(entry.link[i].href);
+          break;
+        }
+      }
+    }
+    var labels = [];
+    if (entry && Array.isArray(entry.category)) {
+      for (var j = 0; j < entry.category.length; j++) {
+        if (entry.category[j] && entry.category[j].term) {
+          labels.push(String(entry.category[j].term));
+        }
+      }
+    }
+    var thumbnail = (entry && entry.media$thumbnail && entry.media$thumbnail.url) ? String(entry.media$thumbnail.url) : '';
+    return {
+      id: id,
+      title: title,
+      summary: summary,
+      published: published,
+      url: url,
+      labels: labels,
+      thumbnail: thumbnail
+    };
+  }
+
+  function sanitizeCachedPost(item, fallbackIdx) {
+    if (!item || typeof item !== 'object') {
+      return null;
+    }
+    var rawLabels = Array.isArray(item.labels) ? item.labels : [];
+    var labels = [];
+    for (var i = 0; i < rawLabels.length; i++) {
+      if (rawLabels[i] != null) {
+        labels.push(String(rawLabels[i]));
+      }
+    }
+    return {
+      id: item.id != null ? String(item.id) : ('post-' + fallbackIdx),
+      title: item.title != null ? String(item.title) : '',
+      summary: item.summary != null ? String(item.summary) : '',
+      published: item.published != null ? String(item.published) : '',
+      url: sanitizeFeedUrl(item.url),
+      labels: labels,
+      thumbnail: item.thumbnail != null ? String(item.thumbnail) : ''
+    };
+  }
+
+  function fetchAllFeedPosts(options) {
+    var opts = options || {};
+    var label = opts.label ? String(opts.label).trim() : '';
+    var maxResults = Math.min(Math.max(parseInt(opts.maxResults || 150, 10) || 150, 1), 150);
+    var maxPages = Math.max(parseInt(opts.maxPages || 20, 10) || 20, 1);
+    var shouldReadCache = opts.useCache !== false && !opts.forceRefresh && !opts.bypassCache;
+    var shouldWriteCache = opts.useCache !== false && !opts.bypassCache;
+    var cacheTtlMs = typeof opts.cacheTtlMs === 'number' ? opts.cacheTtlMs : 300000;
+    var cacheKey = 'pk-feed-cache:' + (label || '__all__');
+
+    var hasExplicitMaxPages = opts.maxPages !== undefined;
+    var requestedLimit = hasExplicitMaxPages ? (maxResults * maxPages) : null;
+
+    if (shouldReadCache) {
+      try {
+        var cachedRaw = global.sessionStorage.getItem(cacheKey);
+        if (cachedRaw) {
+          var cached = JSON.parse(cachedRaw);
+          if (cached && cached.complete !== false && Array.isArray(cached.posts) &&
+              typeof cached.ts === 'number' && (Date.now() - cached.ts) < cacheTtlMs) {
+            var cleanedPosts = [];
+            for (var c = 0; c < cached.posts.length; c++) {
+              var safeItem = sanitizeCachedPost(cached.posts[c], c + 1);
+              if (safeItem) {
+                cleanedPosts.push(safeItem);
+              }
+            }
+            return Promise.resolve(requestedLimit !== null ? cleanedPosts.slice(0, requestedLimit) : cleanedPosts);
+          }
+        }
+      } catch (e) {
+        // Ignore storage read errors
+      }
+    }
+
+    var posts = [];
+    var seen = Object.create(null);
+    var startIndex = 1;
+    var page = 0;
+    var isComplete = false;
+
+    function fetchNextPage() {
+      if (page >= maxPages) {
+        return Promise.resolve();
+      }
+      page += 1;
+      var basePath = label
+        ? ('/feeds/posts/summary/-/' + encodeURIComponent(label))
+        : '/feeds/posts/summary';
+      var url = basePath + '?alt=json&redirect=false&max-results=' + maxResults + '&start-index=' + startIndex;
+
+      return global.fetch(url, { headers: { Accept: 'application/json' } }).then(function (res) {
+        if (!res.ok) {
+          throw new Error('Feed HTTP error: ' + res.status);
+        }
+        return res.json();
+      }).then(function (data) {
+        var feed = data && data.feed ? data.feed : {};
+        var entries = Array.isArray(feed.entry) ? feed.entry : [];
+        var rawTotal = parseInt((feed.openSearch$totalResults && feed.openSearch$totalResults.$t) || '0', 10);
+        var totalResults = (isNaN(rawTotal) || rawTotal < 0) ? 0 : rawTotal;
+
+        var addedThisPage = 0;
+        for (var i = 0; i < entries.length; i++) {
+          var normalized = normalizeFeedEntry(entries[i], startIndex + i);
+          if (!seen[normalized.id]) {
+            seen[normalized.id] = true;
+            posts.push(normalized);
+            addedThisPage += 1;
+          }
+        }
+
+        if (entries.length === 0 || addedThisPage === 0) {
+          isComplete = true;
+          return;
+        }
+        startIndex += entries.length;
+        if (totalResults > 0 && startIndex > totalResults) {
+          isComplete = true;
+          return;
+        }
+        if (totalResults === 0 && entries.length < maxResults) {
+          isComplete = true;
+          return;
+        }
+        return fetchNextPage();
+      });
+    }
+
+    return fetchNextPage().then(function () {
+      if (shouldWriteCache && isComplete) {
+        try {
+          global.sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), complete: true, posts: posts }));
+        } catch (e) {
+          // Ignore storage write errors
+        }
+      }
+      return posts;
+    });
+  }
+
+  function showToast(message) {
+    var toast = document.getElementById('toastContainer') || document.getElementById('toast');
+    if (!toast) {
+      return;
+    }
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toast._pkTimer);
+    toast._pkTimer = setTimeout(function () {
+      toast.classList.remove('is-visible');
+    }, 2400);
+  }
+
+  function syncActiveNavigation() {
+    var pageType = document.documentElement.getAttribute('data-page-type') || 'home';
+    var pathname = (global.location && global.location.pathname) ? global.location.pathname.toLowerCase() : '';
+    var activeKey = 'home';
+    if (pageType === 'study' || pathname.indexOf('study') !== -1) {
+      activeKey = 'study';
+    } else if (pageType === 'page' || pathname.indexOf('/p/') !== -1 || pathname.indexOf('rss') !== -1) {
+      activeKey = 'rss';
+    } else if (pageType === 'post' || pageType === 'archive' || pageType === 'search') {
+      activeKey = 'all';
+    }
+    var links = document.querySelectorAll('.nav-link[data-nav-key]');
+    for (var i = 0; i < links.length; i++) {
+      var key = links[i].getAttribute('data-nav-key');
+      if (key === activeKey) {
+        links[i].classList.add('is-active');
+        links[i].setAttribute('aria-current', 'page');
+      } else {
+        links[i].classList.remove('is-active');
+        links[i].removeAttribute('aria-current');
+      }
+    }
+  }
+
+  function buildHighlightedNode(text, query) {
+    var frag = document.createDocumentFragment();
+    if (!query) {
+      frag.appendChild(document.createTextNode(text));
+      return frag;
+    }
+    var lowerText = text.toLowerCase();
+    var lowerQuery = query.toLowerCase();
+    var pos = 0;
+    var idx = lowerText.indexOf(lowerQuery, pos);
+    while (idx !== -1) {
+      if (idx > pos) {
+        frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+      }
+      var mark = document.createElement('span');
+      mark.className = 'title-hl';
+      mark.textContent = text.slice(idx, idx + query.length);
+      frag.appendChild(mark);
+      pos = idx + query.length;
+      idx = lowerText.indexOf(lowerQuery, pos);
+    }
+    if (pos < text.length) {
+      frag.appendChild(document.createTextNode(text.slice(pos)));
+    }
+    return frag;
+  }
+
+  function initSearchPopover() {
+    var popover = document.getElementById('searchPopover');
+    var input = document.getElementById('searchInput');
+    var resultsEl = document.getElementById('searchResults');
+    var toggles = document.querySelectorAll('[data-search-toggle]');
+    if (!popover || !input || !resultsEl) {
+      return;
+    }
+
+    var cachedPosts = null;
+    var isFetching = false;
+
+    function openPopover() {
+      popover.hidden = false;
+      for (var i = 0; i < toggles.length; i++) {
+        toggles[i].setAttribute('aria-expanded', 'true');
+      }
+      input.focus();
+      if (!cachedPosts && !isFetching) {
+        isFetching = true;
+        fetchAllFeedPosts({ useCache: true }).then(function (posts) {
+          isFetching = false;
+          cachedPosts = posts;
+          if (input.value.trim()) {
+            renderResults(input.value.trim());
+          }
+        }).catch(function () {
+          isFetching = false;
+          cachedPosts = null;
+        });
+      }
+    }
+
+    function closePopover() {
+      popover.hidden = true;
+      for (var i = 0; i < toggles.length; i++) {
+        toggles[i].setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function renderResults(query) {
+      resultsEl.textContent = '';
+      if (!query) {
+        return;
+      }
+      var list = Array.isArray(cachedPosts) ? cachedPosts : [];
+      var qLower = query.toLowerCase();
+      var matches = [];
+      for (var i = 0; i < list.length; i++) {
+        var post = list[i];
+        if (!post || typeof post !== 'object') {
+          continue;
+        }
+        var postLabels = Array.isArray(post.labels) ? post.labels.join(' ') : '';
+        var hay = (String(post.title || '') + ' ' + String(post.summary || '') + ' ' + postLabels).toLowerCase();
+        if (hay.indexOf(qLower) !== -1) {
+          matches.push(post);
+        }
+        if (matches.length >= 6) {
+          break;
+        }
+      }
+      if (matches.length === 0) {
+        var empty = document.createElement('p');
+        empty.className = 'search-result-meta';
+        empty.textContent = '검색 결과가 없습니다.';
+        resultsEl.appendChild(empty);
+        return;
+      }
+      for (var j = 0; j < matches.length; j++) {
+        var item = matches[j];
+        var a = document.createElement('a');
+        a.className = 'search-result-item';
+        a.href = sanitizeFeedUrl(item.url);
+        a.setAttribute('role', 'option');
+
+        var titleSpan = document.createElement('span');
+        titleSpan.className = 'search-result-title';
+        titleSpan.appendChild(buildHighlightedNode(String(item.title || ''), query));
+
+        var metaSpan = document.createElement('span');
+        metaSpan.className = 'search-result-meta';
+        metaSpan.textContent = item.published ? String(item.published).slice(0, 10) : '';
+
+        a.appendChild(titleSpan);
+        a.appendChild(metaSpan);
+        resultsEl.appendChild(a);
+      }
+    }
+
+    for (var i = 0; i < toggles.length; i++) {
+      toggles[i].addEventListener('click', function () {
+        if (popover.hidden) {
+          openPopover();
+        } else {
+          closePopover();
+        }
+      });
+    }
+
+    input.addEventListener('input', function () {
+      renderResults(input.value.trim());
+    });
+
+    var quickTags = popover.querySelectorAll('[data-search-term]');
+    for (var q = 0; q < quickTags.length; q++) {
+      quickTags[q].addEventListener('click', function () {
+        var term = this.getAttribute('data-search-term') || '';
+        input.value = term;
+        renderResults(term);
+        input.focus();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      var activeTag = document.activeElement ? document.activeElement.tagName.toUpperCase() : '';
+      var isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT' ||
+        Boolean(document.activeElement && document.activeElement.isContentEditable);
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (popover.hidden) {
+          openPopover();
+        } else {
+          closePopover();
+        }
+      } else if (e.key === '/' && !isTyping && popover.hidden) {
+        e.preventDefault();
+        openPopover();
+      } else if (e.key === 'Escape' && !popover.hidden) {
+        closePopover();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (popover.hidden) {
+        return;
+      }
+      var target = e.target;
+      if (!popover.contains(target) && !target.closest('[data-search-toggle]')) {
+        closePopover();
+      }
+    });
+  }
+
+  function getCardLabelText(card) {
+    var parts = [
+      card.getAttribute('data-labels') || '',
+      card.getAttribute('data-category') || ''
+    ];
+    var allLabelsEl = card.querySelector('[data-all-labels]');
+    if (allLabelsEl) {
+      parts.push(allLabelsEl.textContent || '');
+    }
+    var pills = card.querySelectorAll('.tag-pill');
+    for (var p = 0; p < pills.length; p++) {
+      parts.push(pills[p].getAttribute('data-full-label') || '');
+      parts.push(pills[p].textContent || '');
+    }
+    return parts.join(' ').toLowerCase();
+  }
+
+  function initStudyFilters() {
+    var bar = document.querySelector('.study-filter-bar');
+    if (!bar) {
+      return;
+    }
+    var buttons = bar.querySelectorAll('[data-study-filter], [data-filter]');
+    var cards = document.querySelectorAll('.study-card');
+    if (cards.length === 0) {
+      cards = document.querySelectorAll('main.main-column .post-card');
+    }
+    var countEl = document.getElementById('studyResultCount');
+
+    function applyFilter(targetBtn) {
+      if (!targetBtn) {
+        return;
+      }
+      var filterVal = (targetBtn.getAttribute('data-study-filter') || targetBtn.getAttribute('data-filter') || 'all').toLowerCase();
+      for (var j = 0; j < buttons.length; j++) {
+        var active = buttons[j] === targetBtn;
+        buttons[j].classList.toggle('is-active', active);
+        buttons[j].setAttribute('aria-selected', active ? 'true' : 'false');
+      }
+      var visibleCount = 0;
+      for (var k = 0; k < cards.length; k++) {
+        var labels = getCardLabelText(cards[k]);
+        var show = filterVal === 'all' || labels.indexOf(filterVal) !== -1;
+        cards[k].hidden = !show;
+        if (show) {
+          visibleCount += 1;
+        }
+      }
+      if (countEl) {
+        countEl.textContent = '총 ' + visibleCount + '편의 학습 노트';
+      }
+    }
+
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        applyFilter(this);
+      });
+    }
+
+    function applyFilterFromHash(resetOnEmpty) {
+      var rawHash = (global.location && global.location.hash) ? global.location.hash.replace(/^#/, '') : '';
+      if (!rawHash) {
+        if (resetOnEmpty) {
+          var allBtn = bar.querySelector('[data-study-filter="all"], [data-filter="all"]') || buttons[0];
+          if (allBtn) {
+            applyFilter(allBtn);
+          }
+        }
+        return;
+      }
+      try {
+        rawHash = decodeURIComponent(rawHash);
+      } catch (e) {
+        // keep rawHash as-is
+      }
+      var hashKey = rawHash.trim().toLowerCase();
+      if (!hashKey) {
+        if (resetOnEmpty) {
+          var fallbackBtn = bar.querySelector('[data-study-filter="all"], [data-filter="all"]') || buttons[0];
+          if (fallbackBtn) {
+            applyFilter(fallbackBtn);
+          }
+        }
+        return;
+      }
+      var matched = null;
+      for (var m = 0; m < buttons.length; m++) {
+        if (buttons[m].id && buttons[m].id.toLowerCase() === hashKey) {
+          matched = buttons[m];
+          break;
+        }
+      }
+      if (!matched) {
+        for (var n = 0; n < buttons.length; n++) {
+          var val = (buttons[n].getAttribute('data-study-filter') || buttons[n].getAttribute('data-filter') || '').toLowerCase();
+          if (val && val === hashKey) {
+            matched = buttons[n];
+            break;
+          }
+        }
+      }
+      if (matched) {
+        applyFilter(matched);
+      }
+    }
+
+    applyFilterFromHash(false);
+    global.addEventListener('hashchange', function () {
+      applyFilterFromHash(true);
+    });
+  }
+
+  function initLeafTagLabels() {
+    var pills = document.querySelectorAll('.tag-pill[data-full-label]');
+    for (var i = 0; i < pills.length; i++) {
+      var full = pills[i].getAttribute('data-full-label');
+      if (!full) {
+        continue;
+      }
+      var parsed = parseHierarchicalLabel(full);
+      if (parsed.leaf && pills[i].textContent.trim() !== parsed.leaf) {
+        pills[i].textContent = parsed.leaf;
+      }
+      if (!pills[i].getAttribute('title')) {
+        pills[i].setAttribute('title', full);
+      }
+    }
+  }
+
+  function buildCategoryTreeFromFlatLabels(tree) {
+    if (!tree || tree.querySelector('.tree-toggle, .tree-children')) {
+      return null;
+    }
+    var groupMap = Object.create(null);
+    var groups = [];
+    var orderIndex = 0;
+    var items = tree.children;
+
+    for (var i = 0; i < items.length; i++) {
+      var li = items[i];
+      if (!li || !li.classList || !li.classList.contains('tree-node')) {
+        continue;
+      }
+      var rawName = li.getAttribute('data-label-name');
+      if (!rawName) {
+        continue;
+      }
+      var parsed = parseHierarchicalLabel(rawName);
+      var segments = parsed.segments || [];
+      if (segments.length === 0) {
+        continue;
+      }
+      var linkEl = li.querySelector('a.tree-link');
+      var rawHref = linkEl ? linkEl.getAttribute('href') : '';
+      var safeHrefObj = rawHref ? sanitizeUrl(rawHref) : null;
+      var href = safeHrefObj ? safeHrefObj.href : ('/search/label/' + encodeURIComponent(rawName));
+      var count = parseInt(li.getAttribute('data-label-count'), 10);
+      if (isNaN(count) || count < 0) {
+        count = 0;
+      }
+
+      var rootName = segments[0];
+      var group = groupMap[rootName];
+      if (!group) {
+        group = {
+          name: rootName,
+          href: '',
+          directCount: 0,
+          childrenCount: 0,
+          totalCount: 0,
+          order: orderIndex++,
+          children: []
+        };
+        groupMap[rootName] = group;
+        groups.push(group);
+      }
+
+      if (segments.length === 1) {
+        group.href = href;
+        group.directCount = count;
+      } else {
+        group.children.push({
+          full: rawName,
+          displayLabel: segments.slice(1).join(' · '),
+          leaf: parsed.leaf,
+          href: href,
+          count: count
+        });
+        group.childrenCount += count;
+      }
+    }
+
+    if (groups.length === 0) {
+      return [];
+    }
+
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      grp.totalCount = grp.directCount > 0 ? grp.directCount : grp.childrenCount;
+      if (!grp.href) {
+        grp.href = grp.children.length > 0
+          ? grp.children[0].href
+          : ('/search/label/' + encodeURIComponent(grp.name));
+      }
+    }
+
+    groups.sort(function (a, b) {
+      if (b.totalCount !== a.totalCount) {
+        return b.totalCount - a.totalCount;
+      }
+      return a.order - b.order;
+    });
+
+    var frag = document.createDocumentFragment();
+    var firstExpandableDone = false;
+
+    for (var k = 0; k < groups.length; k++) {
+      var item = groups[k];
+      var hasChildren = item.children.length > 0;
+      var expanded = false;
+      if (hasChildren && !firstExpandableDone) {
+        expanded = true;
+        firstExpandableDone = true;
+      }
+
+      var nodeLi = document.createElement('li');
+      nodeLi.className = expanded ? 'tree-node is-expanded' : 'tree-node';
+      if (hasChildren) {
+        nodeLi.setAttribute('data-tree-group', item.name);
+      }
+
+      var rowDiv = document.createElement('div');
+      rowDiv.className = 'tree-row';
+
+      if (hasChildren) {
+        var toggleBtn = document.createElement('button');
+        toggleBtn.className = 'tree-toggle';
+        toggleBtn.type = 'button';
+        toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', item.name + ' 하위 카테고리 펼치기');
+        toggleBtn.textContent = expanded ? '▾' : '▸';
+        rowDiv.appendChild(toggleBtn);
+      }
+
+      var groupLink = document.createElement('a');
+      groupLink.className = 'tree-link';
+      groupLink.setAttribute('href', item.href);
+      groupLink.textContent = item.name;
+      rowDiv.appendChild(groupLink);
+
+      var badge = document.createElement('span');
+      badge.className = 'count-badge';
+      badge.textContent = String(item.totalCount);
+      rowDiv.appendChild(badge);
+
+      nodeLi.appendChild(rowDiv);
+
+      if (hasChildren) {
+        var childrenUl = document.createElement('ul');
+        childrenUl.className = 'tree-children';
+        childrenUl.hidden = !expanded;
+
+        for (var c = 0; c < item.children.length; c++) {
+          var child = item.children[c];
+          var childLi = document.createElement('li');
+          childLi.className = 'tree-node';
+
+          var childRow = document.createElement('div');
+          childRow.className = 'tree-row';
+
+          var childLink = document.createElement('a');
+          childLink.className = 'tree-link';
+          childLink.setAttribute('href', child.href);
+          childLink.textContent = child.displayLabel;
+          childRow.appendChild(childLink);
+
+          var childBadge = document.createElement('span');
+          childBadge.className = 'count-badge';
+          childBadge.textContent = String(child.count);
+          childRow.appendChild(childBadge);
+
+          childLi.appendChild(childRow);
+          childrenUl.appendChild(childLi);
+        }
+
+        nodeLi.appendChild(childrenUl);
+      }
+
+      frag.appendChild(nodeLi);
+    }
+
+    while (tree.firstChild) {
+      tree.removeChild(tree.firstChild);
+    }
+    tree.appendChild(frag);
+    return groups;
+  }
+
+  function populateCategoryGrid(groups) {
+    var section = document.getElementById('categories');
+    var grid = section ? section.querySelector('.category-grid') : null;
+    if (!grid || grid.children.length > 0) {
+      return;
+    }
+    if (!groups || groups.length === 0) {
+      section.hidden = true;
+      return;
+    }
+
+    var descriptors = [];
+    if (groups.length === 1 && groups[0].children.length >= 2) {
+      var subList = groups[0].children.slice(0, 4);
+      for (var s = 0; s < subList.length; s++) {
+        descriptors.push({
+          title: subList[s].leaf || subList[s].displayLabel,
+          desc: groups[0].name + ' · ' + subList[s].displayLabel,
+          href: subList[s].href,
+          count: subList[s].count
+        });
+      }
+    } else {
+      var topList = groups.slice(0, 4);
+      for (var t = 0; t < topList.length; t++) {
+        var grp = topList[t];
+        var leafNames = [];
+        for (var m = 0; m < grp.children.length && leafNames.length < 3; m++) {
+          var leaf = grp.children[m].leaf || grp.children[m].displayLabel;
+          if (leaf && leafNames.indexOf(leaf) === -1) {
+            leafNames.push(leaf);
+          }
+        }
+        descriptors.push({
+          title: grp.name,
+          desc: leafNames.length > 0 ? leafNames.join(' · ') : (grp.name + ' 관련 기록 모음'),
+          href: grp.href,
+          count: grp.totalCount
+        });
+      }
+    }
+
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < descriptors.length; i++) {
+      var d = descriptors[i];
+      var card = document.createElement('article');
+      card.className = 'category-card';
+      card.setAttribute('data-tilt', 'true');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'link');
+      card.setAttribute('data-card-href', d.href);
+
+      var sheen = document.createElement('div');
+      sheen.className = 'card-sheen';
+      sheen.setAttribute('aria-hidden', 'true');
+      card.appendChild(sheen);
+
+      var heading = document.createElement('h3');
+      heading.className = 'category-name';
+      var anchor = document.createElement('a');
+      anchor.setAttribute('href', d.href);
+      anchor.textContent = d.title;
+      heading.appendChild(anchor);
+      card.appendChild(heading);
+
+      var desc = document.createElement('p');
+      desc.className = 'category-desc';
+      desc.textContent = d.desc;
+      card.appendChild(desc);
+
+      var countSpan = document.createElement('span');
+      countSpan.className = 'category-count';
+      countSpan.textContent = d.count + '편';
+      card.appendChild(countSpan);
+
+      frag.appendChild(card);
+    }
+
+    grid.appendChild(frag);
+  }
+
+  function initCategoryTree() {
+    var tree = document.getElementById('categoryTree');
+    var builtGroups = buildCategoryTreeFromFlatLabels(tree);
+    if (builtGroups !== null) {
+      populateCategoryGrid(builtGroups);
+    }
+
+    var toggles = document.querySelectorAll('.tree-toggle');
+    for (var i = 0; i < toggles.length; i++) {
+      toggles[i].addEventListener('click', function () {
+        var node = this.closest('.tree-node');
+        if (!node) {
+          return;
+        }
+        var children = node.querySelector('.tree-children');
+        if (!children) {
+          return;
+        }
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        var next = !expanded;
+        this.setAttribute('aria-expanded', next ? 'true' : 'false');
+        this.textContent = next ? '▾' : '▸';
+        node.classList.toggle('is-expanded', next);
+        children.hidden = !next;
+      });
+    }
+  }
+
+  function initMobileNav() {
+    var toggle = document.querySelector('[data-mobile-nav-toggle]');
+    var nav = document.getElementById('primaryNav');
+    if (!toggle || !nav) {
+      return;
+    }
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  function initPopularFallback() {
+    var fallback = document.querySelector('[data-popular-fallback]');
+    if (!fallback) {
+      return;
+    }
+    fetchAllFeedPosts({ maxResults: 4, maxPages: 1, useCache: true }).then(function (posts) {
+      if (!posts || posts.length === 0) {
+        return;
+      }
+      var ol = document.createElement('ol');
+      ol.className = 'popular-list';
+      var limit = Math.min(posts.length, 4);
+      for (var i = 0; i < limit; i++) {
+        var li = document.createElement('li');
+        li.className = 'popular-item';
+
+        var rank = document.createElement('span');
+        rank.className = 'popular-rank';
+        rank.textContent = '0' + (i + 1);
+
+        var body = document.createElement('div');
+        body.className = 'popular-body';
+
+        var link = document.createElement('a');
+        link.className = 'popular-link';
+        link.href = sanitizeFeedUrl(posts[i].url);
+        link.textContent = String(posts[i].title || '');
+
+        body.appendChild(link);
+        li.appendChild(rank);
+        li.appendChild(body);
+        ol.appendChild(li);
+      }
+      fallback.textContent = '';
+      fallback.appendChild(ol);
+    }).catch(function () {
+      // Keep graceful SSR fallback message
+    });
+  }
+
+  function initCore() {
+    var saved = 'light';
+    try {
+      var stored = global.localStorage.getItem(THEME_KEY);
+      if (stored === 'dark' || stored === 'light') {
+        saved = stored;
+      }
+    } catch (e) {
+      saved = document.documentElement.getAttribute('data-theme') || 'light';
+    }
+    setTheme(saved);
+
+    var themeButtons = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < themeButtons.length; i++) {
+      themeButtons[i].addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        setTheme(current === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    syncActiveNavigation();
+    initLeafTagLabels();
+    initSearchPopover();
+    initStudyFilters();
+    initCategoryTree();
+    initMobileNav();
+    initPopularFallback();
+  }
+
+  global.PKTheme = {
+    version: '1.0.0',
+    setTheme: setTheme,
+    sanitizeHtml: sanitizeHtml,
+    parseHierarchicalLabel: parseHierarchicalLabel,
+    fetchAllFeedPosts: fetchAllFeedPosts,
+    showToast: showToast
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCore);
+  } else {
+    initCore();
+  }
+})(window);
+
+/* === src/scripts/motion3d.js === */
+/* ==========================================================================
+   PAshKite의 잡동사니 — 3D Motion (Hero Parallax, Card Tilt, Flashcards, Scroll Reveal)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  function clamp(val, min, max) {
+    return val < min ? min : (val > max ? max : val);
+  }
+
+  function initFlashcards() {
+    var cards = document.querySelectorAll('button.flashcard-inner');
+    for (var i = 0; i < cards.length; i++) {
+      if (!cards[i].hasAttribute('aria-pressed')) {
+        cards[i].setAttribute('aria-pressed', cards[i].classList.contains('is-flipped') ? 'true' : 'false');
+      }
+      cards[i].addEventListener('click', function () {
+        var flipped = this.classList.toggle('is-flipped');
+        this.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      });
+    }
+  }
+
+  function initScrollReveal(prefersReducedMotion) {
+    var targets = document.querySelectorAll('[data-reveal]');
+    if (targets.length === 0) {
+      return;
+    }
+    if (prefersReducedMotion || typeof global.IntersectionObserver !== 'function') {
+      for (var i = 0; i < targets.length; i++) {
+        targets[i].classList.add('is-revealed');
+      }
+      return;
+    }
+
+    document.documentElement.classList.add('motion-ready');
+    var pending = [];
+    var scrollRaf = 0;
+    var observer = null;
+
+    function cleanup() {
+      if (scrollRaf) {
+        global.cancelAnimationFrame(scrollRaf);
+        scrollRaf = 0;
+      }
+      global.removeEventListener('scroll', onScroll);
+      if (observer) {
+        observer.disconnect();
+      }
+    }
+
+    function markRevealed(el) {
+      el.classList.add('is-revealed');
+      if (observer) {
+        observer.unobserve(el);
+      }
+      var idx = pending.indexOf(el);
+      if (idx !== -1) {
+        pending.splice(idx, 1);
+      }
+      if (pending.length === 0) {
+        cleanup();
+      }
+    }
+
+    function revealVisible() {
+      scrollRaf = 0;
+      var vh = global.innerHeight || 800;
+      for (var k = pending.length - 1; k >= 0; k--) {
+        var el = pending[k];
+        if (el.getBoundingClientRect().top < vh * 1.05) {
+          markRevealed(el);
+        }
+      }
+    }
+
+    function onScroll() {
+      if (!scrollRaf && pending.length > 0) {
+        scrollRaf = global.requestAnimationFrame(revealVisible);
+      }
+    }
+
+    observer = new global.IntersectionObserver(function (entries) {
+      var vh = global.innerHeight || 800;
+      for (var m = 0; m < entries.length; m++) {
+        if (entries[m].isIntersecting || entries[m].boundingClientRect.top < vh * 1.05) {
+          markRevealed(entries[m].target);
+        }
+      }
+    }, { threshold: 0.01 });
+
+    var initialVh = global.innerHeight || 800;
+    for (var j = 0; j < targets.length; j++) {
+      var rect = targets[j].getBoundingClientRect();
+      if (rect.top < initialVh * 0.95) {
+        targets[j].classList.add('is-revealed');
+      } else {
+        pending.push(targets[j]);
+        observer.observe(targets[j]);
+      }
+    }
+
+    if (pending.length > 0) {
+      global.addEventListener('scroll', onScroll, { passive: true });
+    } else {
+      observer.disconnect();
+    }
+  }
+
+  function initCardTilt() {
+    var cards = document.querySelectorAll('[data-tilt]');
+    var maxTilt = 5.5;
+
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        var rafId = 0;
+        var lastX = 0;
+        var lastY = 0;
+        var sheen = card.querySelector('.card-sheen');
+
+        function applyTilt() {
+          rafId = 0;
+          var rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) {
+            return;
+          }
+          var px = clamp((lastX - rect.left) / rect.width, 0, 1);
+          var py = clamp((lastY - rect.top) / rect.height, 0, 1);
+          var rx = (0.5 - py) * (maxTilt * 2);
+          var ry = (px - 0.5) * (maxTilt * 2);
+          card.classList.add('is-tilting');
+          card.style.transitionProperty = 'opacity';
+          card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(0)';
+          if (sheen) {
+            sheen.style.background = 'radial-gradient(circle at ' + (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%, var(--sheen-color), transparent 62%)';
+          }
+        }
+
+        function resetTilt() {
+          if (rafId) {
+            global.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          card.classList.remove('is-tilting');
+          card.style.transitionProperty = '';
+          card.style.transform = '';
+        }
+
+        card.addEventListener('pointermove', function (e) {
+          if (e.pointerType && e.pointerType !== 'mouse') {
+            return;
+          }
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (!rafId) {
+            rafId = global.requestAnimationFrame(applyTilt);
+          }
+        });
+
+        card.addEventListener('pointerleave', resetTilt);
+        card.addEventListener('pointercancel', resetTilt);
+      })(cards[i]);
+    }
+  }
+
+  function initHeroVisibility(prefersReducedMotion) {
+    if (prefersReducedMotion) {
+      return;
+    }
+    var stage = document.querySelector('.hero-stage');
+    if (!stage) {
+      return;
+    }
+    var isIntersecting = true;
+    function syncPaused() {
+      stage.classList.toggle('is-paused', !isIntersecting || Boolean(document.hidden));
+    }
+    if (typeof global.IntersectionObserver === 'function') {
+      var observer = new global.IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          isIntersecting = entries[i].isIntersecting;
+        }
+        syncPaused();
+      }, { threshold: 0 });
+      observer.observe(stage);
+    }
+    document.addEventListener('visibilitychange', syncPaused);
+    syncPaused();
+  }
+
+  function initHeroParallax() {
+    var hero = document.querySelector('.hero-section');
+    var scene = document.querySelector('.hero-scene');
+    if (!hero || !scene) {
+      return;
+    }
+    var rafId = 0;
+    var lastX = 0;
+    var lastY = 0;
+    var isVisible = true;
+
+    if (typeof global.IntersectionObserver === 'function') {
+      var stage = document.querySelector('.hero-stage') || hero;
+      var visObserver = new global.IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          isVisible = entries[i].isIntersecting;
+          if (!isVisible && rafId) {
+            global.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+      }, { threshold: 0 });
+      visObserver.observe(stage);
+    }
+
+    function applyParallax() {
+      rafId = 0;
+      if (!isVisible) {
+        return;
+      }
+      var rect = hero.getBoundingClientRect();
+      if (!rect.width || !rect.height) {
+        return;
+      }
+      var nx = clamp(((lastX - rect.left) / rect.width) - 0.5, -0.5, 0.5);
+      var ny = clamp(((lastY - rect.top) / rect.height) - 0.5, -0.5, 0.5);
+      var rx = 4 - (ny * 8);
+      var ry = -6 + (nx * 10);
+      scene.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    }
+
+    function resetParallax() {
+      if (rafId) {
+        global.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      scene.style.transform = 'rotateX(4deg) rotateY(-6deg)';
+    }
+
+    hero.addEventListener('pointermove', function (e) {
+      if (!isVisible || (e.pointerType && e.pointerType !== 'mouse')) {
+        return;
+      }
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!rafId) {
+        rafId = global.requestAnimationFrame(applyParallax);
+      }
+    });
+
+    hero.addEventListener('pointerleave', resetParallax);
+    hero.addEventListener('pointercancel', resetParallax);
+  }
+
+  function initMotion3D() {
+    var prefersReducedMotion = Boolean(
+      global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+    var isFinePointer = Boolean(
+      global.matchMedia && global.matchMedia('(hover: hover) and (pointer: fine)').matches
+    );
+
+    initFlashcards();
+    initScrollReveal(prefersReducedMotion);
+    initHeroVisibility(prefersReducedMotion);
+
+    if (!prefersReducedMotion && isFinePointer) {
+      initCardTilt();
+      initHeroParallax();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMotion3D);
+  } else {
+    initMotion3D();
+  }
+})(window);
+
+/* === src/scripts/post.js === */
+/* ==========================================================================
+   PAshKite의 잡동사니 — Single Post & Reader Utilities
+   Reading progress, Auto TOC, Code Copy, Lightbox, Share Modal, RSS Copy, Keyboard a11y
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  function notify(msg) {
+    if (global.PKTheme && typeof global.PKTheme.showToast === 'function') {
+      global.PKTheme.showToast(msg);
+    }
+  }
+
+  function fallbackCopyText(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = null;
+      try {
+        ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        if (ok === false) {
+          reject(new Error('execCommand copy failed'));
+        } else {
+          resolve();
+        }
+      } catch (e) {
+        reject(e);
+      } finally {
+        if (ta && ta.parentNode) {
+          ta.parentNode.removeChild(ta);
+        }
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (global.navigator && global.navigator.clipboard && typeof global.navigator.clipboard.writeText === 'function') {
+      return global.navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopyText(text);
+      });
+    }
+    return fallbackCopyText(text);
+  }
+
+  function initReadingProgress() {
+    var container = document.getElementById('readingProgress');
+    if (!container) {
+      return;
+    }
+    function updateProgress() {
+      var docHeight = document.documentElement.scrollHeight - global.innerHeight;
+      var ratio = docHeight > 0 ? Math.min(Math.max(global.scrollY / docHeight, 0), 1) : 0;
+      container.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      container.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+    }
+    global.addEventListener('scroll', updateProgress, { passive: true });
+    global.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  function initAutoToc() {
+    var toc = document.getElementById('postToc');
+    var body = document.querySelector('.post-body');
+    if (!toc || !body) {
+      return;
+    }
+    var headings = body.querySelectorAll('h2, h3');
+    if (headings.length === 0) {
+      toc.hidden = true;
+      return;
+    }
+    var list = toc.querySelector('.toc-list');
+    if (!list) {
+      var title = document.createElement('h2');
+      title.className = 'post-toc-title';
+      title.textContent = '목차';
+      list = document.createElement('ol');
+      list.className = 'toc-list';
+      toc.textContent = '';
+      toc.appendChild(title);
+      toc.appendChild(list);
+    } else {
+      list.textContent = '';
+    }
+
+    var usedIds = Object.create(null);
+    var validHeadings = [];
+    var linkById = Object.create(null);
+    var seq = 1;
+
+    function hasOtherElementWithId(targetId, selfEl) {
+      if (!targetId) {
+        return false;
+      }
+      var first = document.getElementById(targetId);
+      if (first && first !== selfEl) {
+        return true;
+      }
+      var nodes = document.querySelectorAll('[id]');
+      for (var idx = 0; idx < nodes.length; idx++) {
+        if (nodes[idx] !== selfEl && nodes[idx].id === targetId) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    for (var i = 0; i < headings.length; i++) {
+      var h = headings[i];
+      var text = (h.textContent || '').trim();
+      if (!text) {
+        continue;
+      }
+      var id = h.id ? h.id.trim() : '';
+      if (!id || usedIds[id] || hasOtherElementWithId(id, h)) {
+        var candidate = 'sec-' + seq;
+        seq += 1;
+        while (usedIds[candidate] || hasOtherElementWithId(candidate, h)) {
+          candidate = 'sec-' + seq;
+          seq += 1;
+        }
+        id = candidate;
+        h.id = id;
+      }
+      usedIds[id] = true;
+      validHeadings.push(h);
+
+      var li = document.createElement('li');
+      li.className = h.tagName.toLowerCase() === 'h3' ? 'toc-subitem' : 'toc-item';
+      var a = document.createElement('a');
+      a.href = '#' + id;
+      a.textContent = text;
+      (function (targetHeading, targetId) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var prefersReduced = Boolean(
+            global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches
+          );
+          targetHeading.scrollIntoView({
+            behavior: prefersReduced ? 'auto' : 'smooth',
+            block: 'start'
+          });
+          try {
+            global.history.replaceState(null, '', '#' + targetId);
+          } catch (err) {
+            // Ignore history state errors
+          }
+          setActiveTocLink(targetId);
+        });
+      })(h, id);
+      li.appendChild(a);
+      list.appendChild(li);
+      linkById[id] = a;
+    }
+
+    if (validHeadings.length === 0) {
+      toc.hidden = true;
+      return;
+    }
+
+    var activeId = '';
+    function setActiveTocLink(id) {
+      if (!id || id === activeId) {
+        return;
+      }
+      if (activeId && linkById[activeId]) {
+        linkById[activeId].classList.remove('is-active');
+        linkById[activeId].removeAttribute('aria-current');
+      }
+      activeId = id;
+      if (linkById[activeId]) {
+        linkById[activeId].classList.add('is-active');
+        linkById[activeId].setAttribute('aria-current', 'location');
+      }
+    }
+
+    setActiveTocLink(validHeadings[0].id);
+
+    if (typeof global.IntersectionObserver === 'function') {
+      var observer = new global.IntersectionObserver(function (entries) {
+        for (var m = 0; m < entries.length; m++) {
+          if (entries[m].isIntersecting) {
+            setActiveTocLink(entries[m].target.id);
+            break;
+          }
+        }
+      }, { rootMargin: '-10% 0px -75% 0px', threshold: 0 });
+      for (var k = 0; k < validHeadings.length; k++) {
+        observer.observe(validHeadings[k]);
+      }
+    } else {
+      global.addEventListener('scroll', function () {
+        var current = validHeadings[0].id;
+        for (var n = 0; n < validHeadings.length; n++) {
+          if (validHeadings[n].getBoundingClientRect().top <= 120) {
+            current = validHeadings[n].id;
+          }
+        }
+        setActiveTocLink(current);
+      }, { passive: true });
+    }
+  }
+
+  function initCodeCopy() {
+    var blocks = document.querySelectorAll('.post-body pre');
+    for (var i = 0; i < blocks.length; i++) {
+      (function (pre) {
+        if (pre.querySelector('.code-copy-btn')) {
+          return;
+        }
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = '복사';
+        btn.setAttribute('aria-label', '코드 복사');
+        btn.addEventListener('click', function () {
+          var codeEl = pre.querySelector('code');
+          var text = '';
+          if (codeEl) {
+            text = codeEl.textContent || '';
+          } else {
+            var clone = pre.cloneNode(true);
+            var copyBtns = clone.querySelectorAll('.code-copy-btn');
+            for (var c = 0; c < copyBtns.length; c++) {
+              if (copyBtns[c].parentNode) {
+                copyBtns[c].parentNode.removeChild(copyBtns[c]);
+              }
+            }
+            text = clone.textContent || '';
+          }
+          copyText(text).then(function () {
+            btn.textContent = '복사됨';
+            notify('코드를 클립보드에 복사했습니다.');
+            clearTimeout(btn._pkCopyTimer);
+            btn._pkCopyTimer = setTimeout(function () {
+              btn.textContent = '복사';
+            }, 1800);
+          }).catch(function () {
+            notify('코드 복사에 실패했습니다.');
+          });
+        });
+        pre.appendChild(btn);
+      })(blocks[i]);
+    }
+  }
+
+  function initImageFadeIn() {
+    var images = document.querySelectorAll('.post-body img');
+    for (var i = 0; i < images.length; i++) {
+      (function (img) {
+        if (img.complete) {
+          img.style.opacity = '1';
+        } else {
+          var reveal = function () {
+            img.style.opacity = '1';
+          };
+          img.addEventListener('load', reveal, { once: true });
+          img.addEventListener('error', reveal, { once: true });
+        }
+      })(images[i]);
+    }
+  }
+
+  function initLightbox() {
+    var lightbox = document.getElementById('lightbox');
+    if (!lightbox) {
+      return;
+    }
+    var lbImg = lightbox.querySelector('.lightbox-img');
+    var lbCaption = lightbox.querySelector('.lightbox-caption');
+    var closeBtn = lightbox.querySelector('.lightbox-close');
+    var backdrop = lightbox.querySelector('.lightbox-backdrop');
+    var lastFocused = null;
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+      lastFocused = null;
+    }
+
+    function openLightbox(src, alt, triggerEl) {
+      lastFocused = triggerEl || document.activeElement;
+      if (lbImg) {
+        lbImg.src = src;
+        lbImg.alt = alt || '';
+      }
+      if (lbCaption) {
+        lbCaption.textContent = alt || '';
+      }
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) {
+        closeBtn.focus();
+      }
+    }
+
+    var images = document.querySelectorAll('.post-body img');
+    for (var i = 0; i < images.length; i++) {
+      (function (img) {
+        if (!img.hasAttribute('tabindex')) {
+          img.tabIndex = 0;
+        }
+        if (!img.hasAttribute('role')) {
+          img.setAttribute('role', 'button');
+        }
+        function triggerOpen() {
+          var lbAttr = (img.getAttribute('data-lightbox-src') || '').trim();
+          var rawSrcAttr = (img.getAttribute('src') || '').trim();
+          var hasSrcset = Boolean((img.getAttribute('srcset') || '').trim());
+          var src = lbAttr || ((rawSrcAttr || hasSrcset) ? (img.currentSrc || img.src) : '');
+          if (src) {
+            openLightbox(src, img.alt || '', img);
+          }
+        }
+        img.addEventListener('click', triggerOpen);
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerOpen();
+          }
+        });
+      })(images[i]);
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeLightbox);
+    }
+    if (backdrop) {
+      backdrop.addEventListener('click', closeLightbox);
+    }
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hidden) {
+        closeLightbox();
+      }
+    });
+  }
+
+  function initShareModal() {
+    var modal = document.getElementById('shareModal');
+    if (!modal) {
+      return;
+    }
+    var urlInput = document.getElementById('shareUrlInput');
+    var openButtons = document.querySelectorAll('[data-share-open]');
+    var closeButtons = modal.querySelectorAll('[data-share-close], [data-share-backdrop], .modal-backdrop');
+    var copyBtn = modal.querySelector('[data-copy-share]');
+    var primaryCloseBtn = modal.querySelector('[data-share-close]');
+    var lastFocused = null;
+
+    function openModal(e) {
+      lastFocused = (e && e.currentTarget) ? e.currentTarget : document.activeElement;
+      if (urlInput) {
+        urlInput.value = global.location ? global.location.href : 'https://pashkite.blogspot.com/';
+      }
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var focusTarget = copyBtn || primaryCloseBtn;
+      if (focusTarget && typeof focusTarget.focus === 'function') {
+        focusTarget.focus();
+      }
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+      lastFocused = null;
+    }
+
+    for (var i = 0; i < openButtons.length; i++) {
+      openButtons[i].addEventListener('click', openModal);
+    }
+    for (var j = 0; j < closeButtons.length; j++) {
+      closeButtons[j].addEventListener('click', closeModal);
+    }
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+    if (copyBtn && urlInput) {
+      copyBtn.addEventListener('click', function () {
+        copyText(urlInput.value).then(function () {
+          notify('링크를 클립보드에 복사했습니다.');
+        }).catch(function () {
+          notify('링크 복사에 실패했습니다.');
+        });
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) {
+        closeModal();
+      }
+    });
+  }
+
+  function initRssCopy() {
+    var buttons = document.querySelectorAll('[data-rss-copy], [data-copy-rss]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        var targetSelector = this.getAttribute('data-copy-target') || '#rssFeedUrl';
+        var input = document.querySelector(targetSelector);
+        var value = input ? input.value : 'https://pashkite.blogspot.com/feeds/posts/default?alt=rss';
+        var btn = this;
+        var origLabel = btn.getAttribute('data-orig-label');
+        if (!origLabel) {
+          origLabel = (btn.textContent || '').trim() || '주소 복사';
+          btn.setAttribute('data-orig-label', origLabel);
+        }
+        copyText(value).then(function () {
+          btn.textContent = '복사됨';
+          notify('RSS 주소를 복사했습니다.');
+          clearTimeout(btn._pkRssTimer);
+          btn._pkRssTimer = setTimeout(function () {
+            btn.textContent = origLabel;
+          }, 1800);
+        }).catch(function () {
+          notify('RSS 주소 복사에 실패했습니다.');
+        });
+      });
+    }
+  }
+
+  function initKeyboardCards() {
+    var selector = '[data-href], [data-card-href], .post-card[tabindex="0"], .study-card[tabindex="0"], .category-card[tabindex="0"], .featured-card[tabindex="0"], [role="link"][tabindex="0"]';
+    var cards = document.querySelectorAll(selector);
+    var interactiveTags = { A: true, BUTTON: true, INPUT: true, TEXTAREA: true, SELECT: true };
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') {
+          return;
+        }
+        var targetTag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (interactiveTags[targetTag]) {
+          return;
+        }
+        var href = this.getAttribute('data-href') || this.getAttribute('data-card-href');
+        if (!href) {
+          var anchor = this.querySelector('a[href]');
+          href = anchor ? anchor.getAttribute('href') : '';
+        }
+        if (href) {
+          e.preventDefault();
+          global.location.href = href;
+        }
+      });
+    }
+  }
+
+  function getSafePostUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') {
+      return null;
+    }
+    var cleaned = String(rawUrl).replace(/[\u0000-\u001f\u007f\ufffd]+/g, '').trim();
+    if (!cleaned || /^(\/\/|\/\\|\\)/.test(cleaned)) {
+      return null;
+    }
+    try {
+      var base = (global.location && global.location.origin && global.location.origin !== 'null')
+        ? global.location.origin
+        : 'https://pashkite.blogspot.com';
+      var parsed = new URL(cleaned, base);
+      var proto = parsed.protocol.toLowerCase();
+      if (proto === 'http:' || proto === 'https:') {
+        return parsed.href;
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
+  function initReadingTimeEstimate() {
+    var el = document.getElementById('readingTimeEstimate');
+    if (!el || (el.textContent || '').trim() !== '') {
+      return;
+    }
+    var body = document.querySelector('.post-body');
+    if (!body) {
+      return;
+    }
+    var rawText = (body.textContent || '').trim();
+    if (!rawText) {
+      return;
+    }
+    var cjkMatches = rawText.match(/[\u1100-\u11FF\u3040-\u30FF\u3130-\u318F\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7A3]/g);
+    var cjkCount = cjkMatches ? cjkMatches.length : 0;
+    var nonCjk = rawText.replace(/[\u1100-\u11FF\u3040-\u30FF\u3130-\u318F\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7A3]/g, ' ').trim();
+    var wordCount = nonCjk ? nonCjk.split(/\s+/).filter(Boolean).length : 0;
+    var minutes = Math.max(1, Math.round((cjkCount / 450) + (wordCount / 200)));
+    el.textContent = minutes + '분 읽기';
+  }
+
+  function initRelatedPosts() {
+    var container = document.getElementById('relatedPosts');
+    if (!container || container.children.length > 0) {
+      return;
+    }
+    if (!global.PKTheme || typeof global.PKTheme.fetchAllFeedPosts !== 'function') {
+      return;
+    }
+
+    var article = document.querySelector('.post-article');
+    var currentId = article ? (article.getAttribute('data-post-id') || '').trim() : '';
+    var currentPath = (global.location && global.location.pathname)
+      ? global.location.pathname.replace(/\/+$/, '').toLowerCase()
+      : '';
+
+    var currentLabels = Object.create(null);
+    var currentRoots = Object.create(null);
+    var parseLabel = typeof global.PKTheme.parseHierarchicalLabel === 'function'
+      ? global.PKTheme.parseHierarchicalLabel
+      : function (lbl) {
+          var s = String(lbl || '').trim();
+          return { full: s, segments: s ? [s] : [], leaf: s, parent: '' };
+        };
+
+    var pillEls = document.querySelectorAll('.post-article .tag-pill');
+    for (var p = 0; p < pillEls.length; p++) {
+      var lbl = (pillEls[p].getAttribute('data-full-label') || pillEls[p].textContent || '').trim();
+      if (!lbl) {
+        continue;
+      }
+      currentLabels[lbl.toLowerCase()] = true;
+      var parsedCurr = parseLabel(lbl);
+      if (parsedCurr.segments && parsedCurr.segments.length > 0) {
+        currentRoots[parsedCurr.segments[0].toLowerCase()] = true;
+      }
+    }
+
+    global.PKTheme.fetchAllFeedPosts().then(function (posts) {
+      if (!posts || posts.length === 0) {
+        container.hidden = true;
+        return;
+      }
+
+      var candidates = [];
+      for (var i = 0; i < posts.length; i++) {
+        var post = posts[i];
+        if (!post) {
+          continue;
+        }
+        var safeHref = getSafePostUrl(post.url);
+        if (!safeHref) {
+          continue;
+        }
+
+        var postId = String(post.id || '').trim();
+        if (currentId && (
+          postId === currentId ||
+          (postId.length > currentId.length && (
+            postId.slice(-(currentId.length + 1)) === ('-' + currentId) ||
+            postId.slice(-(currentId.length + 1)) === ('.' + currentId)
+          ))
+        )) {
+          continue;
+        }
+        if (currentPath) {
+          try {
+            var postPath = new URL(safeHref).pathname.replace(/\/+$/, '').toLowerCase();
+            if (postPath && postPath === currentPath) {
+              continue;
+            }
+          } catch (e) {
+            // ignore URL pathname comparison error
+          }
+        }
+
+        var score = 0;
+        var postLabels = Array.isArray(post.labels) ? post.labels : [];
+        for (var l = 0; l < postLabels.length; l++) {
+          var pl = String(postLabels[l] || '').trim();
+          if (!pl) {
+            continue;
+          }
+          if (currentLabels[pl.toLowerCase()]) {
+            score += 3;
+          }
+          var parsedPost = parseLabel(pl);
+          if (parsedPost.segments && parsedPost.segments.length > 0 && currentRoots[parsedPost.segments[0].toLowerCase()]) {
+            score += 1;
+          }
+        }
+
+        candidates.push({
+          post: post,
+          safeHref: safeHref,
+          score: score,
+          index: i
+        });
+      }
+
+      if (candidates.length === 0) {
+        container.hidden = true;
+        return;
+      }
+
+      candidates.sort(function (a, b) {
+        if (b.score !== a.score) {
+          return b.score - a.score;
+        }
+        return a.index - b.index;
+      });
+
+      var top = candidates.slice(0, 3);
+      var head = document.createElement('div');
+      head.className = 'section-head';
+      var heading = document.createElement('h2');
+      heading.className = 'section-title';
+      heading.textContent = '관련 글';
+      head.appendChild(heading);
+
+      var grid = document.createElement('div');
+      grid.className = 'related-grid';
+
+      var interactiveTags = { A: true, BUTTON: true, INPUT: true, TEXTAREA: true, SELECT: true };
+
+      for (var t = 0; t < top.length; t++) {
+        var entry = top[t];
+        var item = entry.post;
+        var card = document.createElement('article');
+        card.className = 'post-card';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('data-card-href', entry.safeHref);
+
+        var thumbUrl = getSafePostUrl(item.thumbnail);
+        if (thumbUrl) {
+          var thumbLink = document.createElement('a');
+          thumbLink.className = 'card-thumb';
+          thumbLink.setAttribute('href', entry.safeHref);
+          var thumbImg = document.createElement('img');
+          thumbImg.setAttribute('src', thumbUrl);
+          thumbImg.setAttribute('alt', item.title || '');
+          thumbImg.setAttribute('loading', 'lazy');
+          thumbLink.appendChild(thumbImg);
+          card.appendChild(thumbLink);
+        }
+
+        var bodyDiv = document.createElement('div');
+        bodyDiv.className = 'card-body';
+
+        var labels = Array.isArray(item.labels) ? item.labels : [];
+        if (labels.length > 0) {
+          var tagList = document.createElement('div');
+          tagList.className = 'tag-list';
+          tagList.setAttribute('aria-label', '태그');
+          var visibleTags = labels.slice(0, 2);
+          for (var v = 0; v < visibleTags.length; v++) {
+            var fullTag = String(visibleTags[v] || '').trim();
+            if (!fullTag) {
+              continue;
+            }
+            var parsedTag = parseLabel(fullTag);
+            var pill = document.createElement('span');
+            pill.className = 'tag-pill';
+            pill.setAttribute('data-full-label', fullTag);
+            pill.setAttribute('title', fullTag);
+            pill.textContent = parsedTag.leaf || fullTag;
+            tagList.appendChild(pill);
+          }
+          if (labels.length > 2) {
+            var overflow = document.createElement('span');
+            overflow.className = 'tag-overflow';
+            overflow.textContent = '+' + (labels.length - 2);
+            tagList.appendChild(overflow);
+          }
+          bodyDiv.appendChild(tagList);
+        }
+
+        var titleH3 = document.createElement('h3');
+        titleH3.className = 'card-title';
+        var titleA = document.createElement('a');
+        titleA.setAttribute('href', entry.safeHref);
+        titleA.textContent = item.title || '제목 없음';
+        titleH3.appendChild(titleA);
+        bodyDiv.appendChild(titleH3);
+
+        if (item.summary) {
+          var excerpt = document.createElement('p');
+          excerpt.className = 'card-excerpt';
+          var summaryText = String(item.summary).trim();
+          excerpt.textContent = summaryText.length > 110 ? (summaryText.slice(0, 110) + '…') : summaryText;
+          bodyDiv.appendChild(excerpt);
+        }
+
+        if (item.published) {
+          var metaDiv = document.createElement('div');
+          metaDiv.className = 'card-meta';
+          var timeEl = document.createElement('time');
+          var dateStr = String(item.published).slice(0, 10);
+          timeEl.setAttribute('datetime', dateStr);
+          timeEl.textContent = dateStr;
+          metaDiv.appendChild(timeEl);
+          bodyDiv.appendChild(metaDiv);
+        }
+
+        card.appendChild(bodyDiv);
+
+        card.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ') {
+            return;
+          }
+          var targetTag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+          if (interactiveTags[targetTag]) {
+            return;
+          }
+          var href = this.getAttribute('data-card-href');
+          if (href) {
+            e.preventDefault();
+            global.location.href = href;
+          }
+        });
+
+        grid.appendChild(card);
+      }
+
+      container.appendChild(head);
+      container.appendChild(grid);
+    }).catch(function () {
+      container.hidden = true;
+    });
+  }
+
+  function initPostUtils() {
+    initReadingProgress();
+    initAutoToc();
+    initCodeCopy();
+    initImageFadeIn();
+    initLightbox();
+    initShareModal();
+    initRssCopy();
+    initKeyboardCards();
+    initReadingTimeEstimate();
+    initRelatedPosts();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPostUtils);
+  } else {
+    initPostUtils();
+  }
+})(window);
+
+  </script>
+</body>
+</html>
