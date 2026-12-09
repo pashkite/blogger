@@ -268,7 +268,7 @@ def render_tag_list(labels: list[str], max_visible: int = 2) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Build & 8 Mandatory Static Validation Checks
+# Build & 11 Mandatory Static Validation Checks
 # ---------------------------------------------------------------------------
 
 def read_text(path: Path) -> str:
@@ -410,6 +410,41 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
     for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
         if bjs_re.search(text):
             errors.append(f"[Check 8] Forbidden b:js='false' found in {label}.")
+
+    # Check 9: Forbidden Blogger v1 key data:post.snippet (without trailing 's') absent
+    # Allows v2 data:post.snippets.short while rejecting data:post.snippet / data:post.snippet.jsonEscaped
+    snippet_v1_re = re.compile(r"\bdata:post\.snippet\b")
+    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+        if snippet_v1_re.search(text):
+            errors.append(
+                f"[Check 9] Forbidden v1 key 'data:post.snippet' found in {label} "
+                "(use v2 'data:post.snippets.short' or 'data:view.description.jsonEscaped')."
+            )
+
+    # Check 10: Standalone '공부' label link absent (hierarchical 공부-* labels remain allowed)
+    study_label_re = re.compile(
+        r"""href\s*=\s*(['"])/search/label/%EA%B3%B5%EB%B6%80/?\1""",
+        re.IGNORECASE,
+    )
+    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+        if study_label_re.search(text):
+            errors.append(
+                f"[Check 10] Forbidden standalone study label link "
+                f"href='/search/label/%EA%B3%B5%EB%B6%80' found in {label}."
+            )
+
+    # Check 11: Required site verification meta tags and GA4 tracking ID present
+    required_head_tokens = (
+        "google-site-verification",
+        "naver-site-verification",
+        "G-NDTV5JMGWC",
+    )
+    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+        for token in required_head_tokens:
+            if token not in text:
+                errors.append(
+                    f"[Check 11] Missing required verification/analytics token '{token}' in {label}."
+                )
 
     # Check 2: XML well-formedness via temp file + atomic replace
     tmp_path: Path | None = None
@@ -698,7 +733,15 @@ def render_overlays_and_footer() -> str:
     return """<footer class="site-footer">
   <div class="footer-inner">
     <span>© 2026 PAshKite의 잡동사니. All rights reserved.</span>
-    <a href="rss.html">RSS 피드 구독</a>
+    <nav aria-label="블로그 안내 및 정책" class="footer-links">
+      <a href="https://pashkite.blogspot.com/p/blog-page_03.html">블로그 소개</a>
+      <span aria-hidden="true" class="footer-sep">·</span>
+      <a href="https://pashkite.blogspot.com/p/blog-page.html">개인정보처리방침</a>
+      <span aria-hidden="true" class="footer-sep">·</span>
+      <a href="https://pashkite.blogspot.com/p/blog-page_513.html">연락처</a>
+      <span aria-hidden="true" class="footer-sep">·</span>
+      <a href="rss.html">RSS 피드</a>
+    </nav>
   </div>
 </footer>
 
@@ -1183,10 +1226,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if args.check_only:
-        print(f"[BUILD OK] All 8 validation checks passed ({len(compiled):,} chars, check-only).")
+        print(f"[BUILD OK] All 11 validation checks passed ({len(compiled):,} chars, check-only).")
         return 0
 
-    print(f"[BUILD OK] Wrote {root / OUTPUT_THEME} ({len(compiled):,} chars) — all 8 validation checks passed.")
+    print(f"[BUILD OK] Wrote {root / OUTPUT_THEME} ({len(compiled):,} chars) — all 11 validation checks passed.")
 
     if not args.skip_preview:
         previews = generate_previews(root, css_bundle, js_bundle)

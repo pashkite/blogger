@@ -1271,6 +1271,31 @@ html[data-theme="dark"] .icon-moon { display: none; }
   color: var(--text-muted);
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--accent-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-sep {
+  color: var(--text-muted);
+  user-select: none;
+}
+
 .blog-pager {
   display: flex;
   justify-content: space-between;
@@ -1374,6 +1399,20 @@ html[data-theme="dark"] .icon-moon { display: none; }
   .featured-compact .card-thumb {
     width: 100%;
     aspect-ratio: 16 / 10;
+  }
+
+  .site-footer {
+    padding: 1.5rem 0.9rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .footer-links {
+    gap: 0.35rem 0.5rem;
   }
 }
 

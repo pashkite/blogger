@@ -29,6 +29,13 @@
 
   <b:include data='blog' name='all-head-content'/>
 
+  <meta content='m9nd8H_z7kpmaNJwtAXgfVI0_m_JCnc2wyoKvfsoovo' name='google-site-verification'/>
+  <meta content='31947c16d2363bc7c56b4b9387b61734a0423e77' name='naver-site-verification'/>
+  <script async='async' src='https://www.googletagmanager.com/gtag/js?id=G-NDTV5JMGWC'/>
+  <script>//<![CDATA[
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NDTV5JMGWC');
+  //]]></script>
+
   <title>
     <b:if cond='data:view.isHomepage'>
       <data:blog.title.escaped/>
@@ -736,7 +743,15 @@
   <footer class='site-footer'>
     <div class='footer-inner'>
       <span>© 2026 <data:blog.title/>. All rights reserved.</span>
-      <a href='/feeds/posts/default?alt=rss&amp;redirect=false'>RSS 피드</a>
+      <nav aria-label='블로그 안내 및 정책' class='footer-links'>
+        <a href='https://pashkite.blogspot.com/p/blog-page_03.html'>블로그 소개</a>
+        <span aria-hidden='true' class='footer-sep'>·</span>
+        <a href='https://pashkite.blogspot.com/p/blog-page.html'>개인정보처리방침</a>
+        <span aria-hidden='true' class='footer-sep'>·</span>
+        <a href='https://pashkite.blogspot.com/p/blog-page_513.html'>연락처</a>
+        <span aria-hidden='true' class='footer-sep'>·</span>
+        <a href='/feeds/posts/default?alt=rss&amp;redirect=false'>RSS 피드</a>
+      </nav>
     </div>
     <b:section class='footer-section' id='footer-section' showaddelement='yes'/>
   </footer>
