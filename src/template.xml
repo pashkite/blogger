@@ -84,7 +84,7 @@
     "@type": "WebSite",
     "name": "<data:blog.title.jsonEscaped/>",
     "url": "<data:blog.homepageUrl.canonical.jsonEscaped/>",
-    "description": "<data:blog.metaDescription.jsonEscaped/>",
+    "description": "PAshKite의 일본어 N5 공부 노트와 AI·앱 실사용 기록입니다.",
     "inLanguage": "ko",
     "potentialAction": {
       "@type": "SearchAction",
@@ -141,12 +141,12 @@
             <b:includable id='main'>
               <a class='nav-link' data-nav-key='home' expr:href='data:blog.homepageUrl'>홈</a>
               <div class='nav-dropdown' data-dropdown='study'>
-                <a aria-expanded='false' aria-haspopup='true' class='nav-link nav-dropdown-trigger' data-nav-key='study' href='/search/label/%EA%B3%B5%EB%B6%80'>
+                <a aria-expanded='false' aria-haspopup='true' class='nav-link nav-dropdown-trigger' data-nav-key='study' href='/2026/11/japanese-beginner-jlpt-n5-study-guide.html'>
                   <span>공부</span>
                   <svg aria-hidden='true' class='nav-caret' focusable='false' height='14' viewBox='0 0 24 24' width='14'><path d='M6 9l6 6 6-6' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>
                 </a>
                 <div class='nav-dropdown-menu' role='menu'>
-                  <a class='dropdown-item' href='/search/label/%EA%B3%B5%EB%B6%80' role='menuitem'>학습 공간 전체</a>
+                  <a class='dropdown-item' href='/2026/11/japanese-beginner-jlpt-n5-study-guide.html' role='menuitem'>학습 공간 전체</a>
                   <a class='dropdown-item' href='/search/label/%EA%B3%B5%EB%B6%80-%EC%9D%BC%EB%B3%B8%EC%96%B4-JLPT%20N5' role='menuitem'>JLPT N5</a>
                   <a class='dropdown-item' href='/search/label/%EA%B3%B5%EB%B6%80-%EC%9D%BC%EB%B3%B8%EC%96%B4-%EB%AC%B8%EB%B2%95' role='menuitem'>문법 · 입문</a>
                   <a class='dropdown-item' href='/search/label/%EA%B3%B5%EB%B6%80-%EC%9D%BC%EB%B3%B8%EC%96%B4-%ED%9A%8C%ED%99%94' role='menuitem'>회화 · 어휘</a>
@@ -178,7 +178,7 @@
           <option value='en'>English</option>
         </select>
 
-        <a class='btn btn-primary btn-sm header-study-cta' href='/search/label/%EA%B3%B5%EB%B6%80'>
+        <a class='btn btn-primary btn-sm header-study-cta' href='/2026/11/japanese-beginner-jlpt-n5-study-guide.html'>
           <span>학습 공간</span>
         </a>
 
@@ -225,7 +225,7 @@
           <h1 class='hero-title'>기록이 쌓이고,<br/>배움이 이어지는 공간.</h1>
           <p class='hero-desc'>개발·프로젝트, 공부, 게임, 기록, 리뷰를 남기는 개인 블로그이자, 외국어와 자격증 공부를 정리하는 작은 학습 공간입니다.</p>
           <div class='hero-actions'>
-            <a class='btn btn-primary' href='/search/label/%EA%B3%B5%EB%B6%80'>학습 공간 들어가기 →</a>
+            <a class='btn btn-primary' href='/2026/11/japanese-beginner-jlpt-n5-study-guide.html'>학습 공간 들어가기 →</a>
             <a class='btn btn-secondary' href='#recentPosts'>최신 글 보기</a>
           </div>
         </div>
@@ -440,7 +440,7 @@
               <h3 class='card-title'>
                 <a expr:href='data:post.url'><data:post.title/></a>
               </h3>
-              <p class='card-excerpt'><data:post.snippet/></p>
+              <p class='card-excerpt'><data:post.snippets.short/></p>
               <div class='card-meta'>
                 <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
               </div>
@@ -471,7 +471,7 @@
               "@context": "https://schema.org",
               "@type": "BlogPosting",
               "headline": "<data:post.title.jsonEscaped/>",
-              "description": "<data:post.snippet.jsonEscaped/>",
+              "description": "<data:view.description.jsonEscaped/>",
               "url": "<data:post.url.canonical.jsonEscaped/>",
               "mainEntityOfPage": {
                 "@type": "WebPage",

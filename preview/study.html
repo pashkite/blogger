@@ -1577,6 +1577,40 @@ html[data-theme="dark"] .icon-moon { display: none; }
   }
 }
 
+/* --------------------------------------------------------------------------
+   fix1 (2026-12-09): Blogger section/widget wrappers break header nav flex.
+   Blogger wraps nav links in div.nav-section > div.widget.PageList, so the
+   desktop menu must flex those wrappers too. Do not remove.
+   -------------------------------------------------------------------------- */
+.primary-nav > .nav-section,
+.primary-nav > .nav-section > .widget {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+@media (max-width: 768px) {
+  .primary-nav > .nav-section,
+  .primary-nav > .nav-section > .widget {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .primary-nav .nav-dropdown {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   fix1 (2026-12-09): dark-mode contrast (7.1:1) for inline gray image
+   captions (#666 / #666666) inside posts. Do not remove.
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .post-body [style*="color:#666"],
+html[data-theme="dark"] .post-body [style*="color: #666"] {
+  color: var(--text-secondary) !important;
+}
+
 /* === src/styles/motion3d.css === */
 /* ==========================================================================
    PAshKite의 잡동사니 — GPU-Composited 3D Motion & Reduced-Motion Guardrails
