@@ -75,12 +75,12 @@ def t4_01(h: E2EHarness) -> None:
         assert not sess.all_errors, f"Reader journey errors: {sess.all_errors}"
 
 
-@register_test(4, "T4", "T4_02", "Learner Journey: Home -> Hero Study CTA -> Filter -> 3D Flashcards -> Dark Mode Persistence")
+@register_test(4, "T4", "T4_02", "Learner Journey: Home -> 공부 Label Sticker -> Filter -> 3D Flashcards -> Dark Mode Persistence")
 def t4_02(h: E2EHarness) -> None:
     with h.open_context(viewport=(1280, 800)) as (_, create_page):
         sess = create_page("home.html")
-        # 1. Click Hero Study Space CTA
-        cta = sess.page.locator(".hero-copy a[href*='study']").first
+        # 1. Click the 공부 label sticker
+        cta = sess.page.locator("#categories a[href*='study']").first
         assert cta.count() >= 1
         cta.click()
         sess.page.wait_for_load_state("load")
@@ -156,7 +156,8 @@ def t4_04(h: E2EHarness) -> None:
                 card.scroll_into_view_if_needed()
                 box = card.bounding_box()
                 assert box is not None
-                sess.page.touchscreen.tap(box["x"] + box["width"] * 0.5, box["y"] + box["height"] * 0.5)
+                # Tap the paper margin: a tap on the photo or title rightly opens the post.
+                sess.page.touchscreen.tap(box["x"] + box["width"] * 0.5, box["y"] + box["height"] - 8)
                 wait_raf(sess.page, 2)
                 assert parse_transform_matrix(card.evaluate("el => getComputedStyle(el).transform"))["is_identity"]
             if fname == "study.html":
@@ -236,13 +237,12 @@ def t4_06(h: E2EHarness) -> None:
             assert not sess.all_errors, f"Deployment readiness error on {fname}: {sess.all_errors}"
 
 
-@register_test(4, "T4", "T4_07", "Visual Regression & Layout Geometry Journey: Hero Right Half, Study Filter Inside Main, Single-Line Tags")
+@register_test(4, "T4", "T4_07", "Visual Regression & Layout Geometry Journey: Collage Lead Photo, Study Filter Inside Main, Single-Line Tags")
 def t4_07(h: E2EHarness) -> None:
     with h.open_page("home.html", viewport=(1280, 800)) as sess:
-        copy = get_bbox(sess.page, ".hero-copy")
-        stage = get_bbox(sess.page, ".hero-stage")
-        assert stage["x"] >= copy["right"] - 20 and stage["width"] >= 250 and stage["height"] >= 200
-        assert sess.page.locator(".hero-stage .hero-layer").count() >= 3
+        first = get_bbox(sess.page, ".featured-primary")
+        second = get_bbox(sess.page, ".featured-compact")
+        assert first["width"] > second["width"] >= 300, f"Newest post should be the largest photo: {first} / {second}"
         assert sess.page.locator(".category-card").count() >= 2
         pop_count = sess.page.evaluate(
             r"""() => {
@@ -259,7 +259,7 @@ def t4_07(h: E2EHarness) -> None:
         aside_b = get_bbox(sess.page, "aside.sidebar-column")
         filt_b = get_bbox(sess.page, ".study-filter-bar")
         assert filt_b["right"] <= main_b["right"] + 2
-        assert abs(aside_b["y"] - main_b["y"]) <= 40
+        assert aside_b["y"] >= main_b["bottom"] - 2
         tl_box = get_bbox(sess.page, ".study-card .tag-list")
         assert tl_box["height"] <= 44
 

@@ -288,13 +288,12 @@ def t1_f3_05(h: E2EHarness) -> None:
 # ===========================================================================
 
 
-@register_test(1, "F4", "T1_F4_01", "Sticky .site-header stays pinned on scroll and shows brand name")
+@register_test(1, "F4", "T1_F4_01", "Sticky .site-header stays pinned on scroll; blog name lives in the tab title")
 def t1_f4_01(h: E2EHarness) -> None:
     with h.open_page("home.html") as sess:
         pos = sess.page.evaluate("getComputedStyle(document.querySelector('.site-header')).position")
         assert pos in ("sticky", "fixed"), f"Expected sticky/fixed header, got {pos!r}"
-        header_text = sess.page.locator(".site-header").inner_text()
-        assert "PAshKite의 잡동사니" in header_text, f"Brand missing from header: {header_text!r}"
+        assert "PAshKite의 잡동사니" in sess.page.title(), f"Blog name missing from tab title: {sess.page.title()!r}"
         sess.page.evaluate("window.scrollTo(0, 600)")
         box = get_bbox(sess.page, ".site-header")
         assert box["y"] <= 2, f"Header did not stay pinned on scroll: y={box['y']}"
@@ -345,91 +344,77 @@ def t1_f4_05(h: E2EHarness) -> None:
 
 
 # ===========================================================================
-# F5: Hero Banner with 3D Architectural Stage (5 tests)
+# F5: Scrapbook Cover & Collage (5 tests)
 # ===========================================================================
 
 
-@register_test(1, "F5", "T1_F5_01", "Hero 50/50 split geometry with populated right .hero-stage")
+@register_test(1, "F5", "T1_F5_01", "Home cover shows one centered h1 phrase")
 def t1_f5_01(h: E2EHarness) -> None:
     with h.open_page("home.html", viewport=(1280, 800)) as sess:
-        hero = get_bbox(sess.page, ".hero-section")
-        copy = get_bbox(sess.page, ".hero-copy")
-        stage = get_bbox(sess.page, ".hero-stage")
-        assert stage["width"] >= hero["width"] * 0.35, f"Hero stage too narrow: {stage['width']} vs hero {hero['width']}"
-        assert stage["height"] >= 180, f"Hero stage too short: {stage['height']}"
-        assert stage["x"] >= copy["right"] - 16, f"Hero stage not on right side: stage.x={stage['x']}, copy.right={copy['right']}"
+        assert sess.page.locator("h1").count() == 1, "Home must have exactly one h1"
+        title = get_bbox(sess.page, "h1.cover-title")
+        assert abs(title["x"] + title["width"] / 2 - 640) <= 4, f"Cover title not centered: {title}"
+        assert sess.page.locator("h1.cover-title").inner_text().strip(), "Cover phrase is empty"
 
 
-@register_test(1, "F5", "T1_F5_02", "Hero stage has perspective and .hero-scene has preserve-3d")
+@register_test(1, "F5", "T1_F5_02", "Cover scrolls away while the menu row stays pinned")
 def t1_f5_02(h: E2EHarness) -> None:
-    with h.open_page("home.html") as sess:
-        persp = sess.page.evaluate("getComputedStyle(document.querySelector('.hero-stage')).perspective")
-        assert persp and persp != "none", f"Expected positive perspective, got {persp!r}"
-        px = float(persp.replace("px", ""))
-        assert px >= 600, f"Expected perspective >= 600px, got {px}"
-        ts = sess.page.evaluate("getComputedStyle(document.querySelector('.hero-scene')).transformStyle")
-        assert ts == "preserve-3d", f"Expected transform-style: preserve-3d, got {ts!r}"
+    with h.open_page("home.html", viewport=(1280, 800)) as sess:
+        sess.page.evaluate("window.scrollTo({top: 1200, behavior: 'instant'})")
+        wait_raf(sess.page, 2)
+        title = get_bbox(sess.page, ".cover-title")
+        nav = get_bbox(sess.page, ".primary-nav")
+        assert title["bottom"] <= 0, f"Cover title still covers content: {title}"
+        assert 0 <= nav["y"] and nav["bottom"] <= 90, f"Menu row not pinned at top: {nav}"
 
 
-@register_test(1, "F5", "T1_F5_03", "Hero stage has >=3 .hero-layer[data-depth] with distinct translateZ")
+@register_test(1, "F5", "T1_F5_03", "Collage photos are pasted at >=3 different angles, all within 3deg")
 def t1_f5_03(h: E2EHarness) -> None:
     with h.open_page("home.html") as sess:
-        layers = sess.page.evaluate(
-            """() => Array.from(document.querySelectorAll('.hero-stage .hero-layer[data-depth]')).map(el => ({
-                depth: el.getAttribute('data-depth'),
-                tf: getComputedStyle(el).transform
-            }))"""
+        angles = sess.page.evaluate(
+            """() => Array.from(document.querySelectorAll('.featured-card, .post-card'))
+                .map(el => parseFloat(getComputedStyle(el).rotate))"""
         )
-        assert len(layers) >= 3, f"Expected >=3 .hero-layer[data-depth], found {len(layers)}"
-        depths = {item["depth"] for item in layers}
-        assert len(depths) >= 2, f"Expected >=2 distinct data-depth values, found {depths}"
-        z_vals = [round(parse_transform_matrix(item["tf"])["tz"], 1) for item in layers]
-        assert len(set(z_vals)) >= 2, f"Expected >=2 distinct translateZ planes, got {z_vals}"
+        assert len(angles) >= 5 and len(set(angles)) >= 3, f"Collage lacks variety: {angles}"
+        assert all(0 < abs(a) <= 3 for a in angles), f"Angle missing or too steep to read: {angles}"
 
 
-@register_test(1, "F5", "T1_F5_04", "Hero copy displays headline and >=2 valid CTA links")
+@register_test(1, "F5", "T1_F5_04", "Label stickers under the cover are >=2 valid links")
 def t1_f5_04(h: E2EHarness) -> None:
     with h.open_page("home.html") as sess:
-        copy = sess.page.locator(".hero-copy")
-        assert copy.inner_text().strip(), ".hero-copy is empty"
-        links = copy.locator("a[href]")
-        assert links.count() >= 2, f"Expected >=2 CTA links in .hero-copy, found {links.count()}"
+        links = sess.page.locator("#categories .category-name a[href]")
+        assert links.count() >= 2, f"Expected >=2 label links, found {links.count()}"
         for i in range(links.count()):
-            href = (links.nth(i).get_attribute("href") or "").strip()
-            assert href, f"Hero CTA #{i} has empty href"
+            assert (links.nth(i).get_attribute("href") or "").strip(), f"Label sticker #{i} has empty href"
+            assert links.nth(i).is_visible(), f"Label sticker #{i} is hidden"
 
 
-@register_test(1, "F5", "T1_F5_05", "Hero pointer parallax responds cleanly without NaN or JS errors")
+@register_test(1, "F5", "T1_F5_05", "오늘 외울 말 memo shows exactly one flashcard, and it flips")
 def t1_f5_05(h: E2EHarness) -> None:
     with h.open_page("home.html") as sess:
-        hero = get_bbox(sess.page, ".hero-section")
-        sess.page.mouse.move(hero["x"] + hero["width"] * 0.2, hero["y"] + hero["height"] * 0.2, steps=3)
-        wait_raf(sess.page, 2)
-        tf1 = sess.page.evaluate("getComputedStyle(document.querySelector('.hero-scene')).transform")
-        sess.page.mouse.move(hero["x"] + hero["width"] * 0.85, hero["y"] + hero["height"] * 0.8, steps=5)
-        wait_raf(sess.page, 2)
-        tf2 = sess.page.evaluate("getComputedStyle(document.querySelector('.hero-scene')).transform")
-        assert "NaN" not in tf2, f"NaN in hero transform: {tf2}"
-        assert tf1 != tf2 or parse_transform_matrix(tf2)["is_3d"], f"Hero parallax did not respond: {tf1} -> {tf2}"
-        assert not sess.all_errors, f"Console/page errors during hero parallax: {sess.all_errors}"
+        cards = sess.page.locator(".memo-card .flashcard-inner:visible")
+        assert cards.count() == 1, f"Expected one card of the day, found {cards.count()}"
+        cards.first.click()
+        assert cards.first.get_attribute("aria-pressed") == "true"
+        assert not sess.all_errors, f"Errors flipping memo card: {sess.all_errors}"
 
 
 # ===========================================================================
-# F6: 2-Column Layout & Sidebar Widgets — 10 UI Fixes (5 tests)
+# F6: Collage Layout & Blog Note Widgets — 10 UI Fixes (5 tests)
 # ===========================================================================
 
 
-@register_test(1, "F6", "T1_F6_01", ".page-shell 2-column layout (main.main-column + aside.sidebar-column)")
+@register_test(1, "F6", "T1_F6_01", "Blog notes sit below the full-width collage, side by side on desktop")
 def t1_f6_01(h: E2EHarness) -> None:
     with h.open_page("home.html", viewport=(1280, 800)) as sess:
         main_b = get_bbox(sess.page, "main.main-column")
         aside_b = get_bbox(sess.page, "aside.sidebar-column")
-        assert aside_b["x"] >= main_b["right"] - 16, (
-            f"Sidebar should sit to right of main: main.right={main_b['right']}, aside.x={aside_b['x']}"
+        assert main_b["width"] >= 1000, f"Collage should use the full page width: {main_b}"
+        assert aside_b["y"] >= main_b["bottom"] - 2, f"Notes overlap collage: {main_b} / {aside_b}"
+        xs = sess.page.evaluate(
+            "() => Array.from(document.querySelectorAll('.sidebar-section > *')).map(e => Math.round(e.getBoundingClientRect().x))"
         )
-        total_w = main_b["width"] + aside_b["width"]
-        ratio = main_b["width"] / total_w
-        assert 0.58 <= ratio <= 0.80, f"Unexpected main/total width ratio: {ratio:.2f}"
+        assert len(xs) == 4 and len(set(xs)) == 4, f"Notes should share one row: {xs}"
 
 
 @register_test(1, "F6", "T1_F6_02", "주요 카테고리 section renders >=2 .category-card items")
@@ -490,7 +475,7 @@ def t1_f6_05(h: E2EHarness) -> None:
 # ===========================================================================
 
 
-@register_test(1, "F7", "T1_F7_01", ".study-filter-bar stays inside main.main-column with sidebar top-aligned")
+@register_test(1, "F7", "T1_F7_01", ".study-filter-bar stays inside main.main-column with notes below")
 def t1_f7_01(h: E2EHarness) -> None:
     with h.open_page("study.html", viewport=(1280, 800)) as sess:
         assert sess.page.locator("main.main-column .study-filter-bar").count() >= 1, (
@@ -502,8 +487,8 @@ def t1_f7_01(h: E2EHarness) -> None:
         assert filt_b["x"] >= main_b["x"] - 2 and filt_b["right"] <= main_b["right"] + 2, (
             f".study-filter-bar escapes main-column: {filt_b} vs {main_b}"
         )
-        assert abs(aside_b["y"] - main_b["y"]) <= 24, (
-            f"Sidebar pushed down: aside.y={aside_b['y']}, main.y={main_b['y']}"
+        assert aside_b["y"] >= main_b["bottom"] - 2, (
+            f"Notes overlap main: aside.y={aside_b['y']}, main.bottom={main_b['bottom']}"
         )
 
 

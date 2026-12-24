@@ -291,77 +291,88 @@ def t2_f4_05(h: E2EHarness) -> None:
 
 
 # ===========================================================================
-# F5: Hero 3D Stage Boundaries (5 tests)
+# F5: Scrapbook Cover & Collage Boundaries (5 tests)
 # ===========================================================================
 
 
-@register_test(2, "F5", "T2_F5_01", "Hero parallax rotation stays clamped at extreme viewport corners")
+@register_test(2, "F5", "T2_F5_01", "Other pages show only the menu row: no cover phrase or stickers")
 def t2_f5_01(h: E2EHarness) -> None:
-    with h.open_page("home.html", viewport=(1280, 800)) as sess:
-        hero = get_bbox(sess.page, ".hero-section")
-        for x, y in ((hero["x"] + 2, hero["y"] + 2), (hero["right"] - 2, hero["bottom"] - 2)):
-            sess.page.mouse.move(x, y, steps=3)
-            wait_raf(sess.page, 2)
-            tf = sess.page.evaluate("getComputedStyle(document.querySelector('.hero-scene')).transform")
-            mat = parse_transform_matrix(tf)
-            assert abs(mat["m8"]) <= 0.30 and abs(mat["m9"]) <= 0.30, f"Hero rotation out of bounds: {tf}"
+    for fname in ("study.html", "post.html", "rss.html"):
+        with h.open_page(fname, viewport=(1280, 800)) as sess:
+            assert sess.page.locator(".site-header h1").count() == 0, f"Cover phrase shown on {fname}"
+            assert not sess.page.locator(".sticker-star").is_visible(), f"Stickers shown on {fname}"
+            assert get_bbox(sess.page, ".site-header")["height"] <= 80, f"Header too tall on {fname}"
 
 
-@register_test(2, "F5", "T2_F5_02", "Hero parallax settles cleanly on pointerleave")
+@register_test(2, "F5", "T2_F5_02", "Card of the day changes on consecutive dates")
 def t2_f5_02(h: E2EHarness) -> None:
-    with h.open_page("home.html", viewport=(1280, 800)) as sess:
-        hero = get_bbox(sess.page, ".hero-section")
-        sess.page.mouse.move(hero["x"] + hero["width"] * 0.8, hero["y"] + hero["height"] * 0.2, steps=3)
-        wait_raf(sess.page, 2)
-        sess.page.mouse.move(0, 0)
-        sess.page.wait_for_timeout(300)
-        tf = sess.page.evaluate("getComputedStyle(document.querySelector('.hero-scene')).transform")
-        assert "NaN" not in tf
-        assert not sess.all_errors
-
-
-@register_test(2, "F5", "T2_F5_03", "Hero stage remains error-free after scrolling off-screen and back")
-def t2_f5_03(h: E2EHarness) -> None:
     with h.open_page("home.html") as sess:
-        sess.page.evaluate("window.scrollTo(0, 1200)")
-        sess.page.wait_for_timeout(120)
-        sess.page.evaluate("window.scrollTo(0, 0)")
-        sess.page.wait_for_timeout(120)
-        assert sess.page.locator(".hero-stage").is_visible()
+        seen = []
+        for day in ("2026-12-24T09:00:00", "2026-12-25T09:00:00", "2027-01-01T09:00:00"):
+            sess.page.clock.set_fixed_time(day)
+            sess.page.reload(wait_until="load")
+            cards = sess.page.locator(".memo-card .flashcard-term:visible")
+            assert cards.count() == 1, f"Expected one card on {day}, found {cards.count()}"
+            seen.append(cards.first.inner_text())
+        assert seen[0] != seen[1], f"Card did not change overnight: {seen}"
         assert not sess.all_errors
 
 
-@register_test(2, "F5", "T2_F5_04", "Hero section & 3D stage cause zero horizontal overflow at 375x812")
+@register_test(2, "F5", "T2_F5_03", "Without JavaScript the memo still shows a single flashcard")
+def t2_f5_03(h: E2EHarness) -> None:
+    with h.open_page("home.html", java_script_enabled=False) as sess:
+        assert sess.page.locator(".memo-card .flashcard-scene:visible").count() == 1
+
+
+@register_test(2, "F5", "T2_F5_04", "Cover and tilted collage cause zero horizontal overflow at 375x812")
 def t2_f5_04(h: E2EHarness) -> None:
     with h.open_page("home.html", viewport=(375, 812), has_touch=True, is_mobile=True) as sess:
-        assert_no_horizontal_overflow(sess.page, "hero@375x812")
+        assert_no_horizontal_overflow(sess.page, "collage@375x812")
 
 
-@register_test(2, "F5", "T2_F5_05", "Hero stage under reduced-motion stays static with visible layers")
+@register_test(2, "F5", "T2_F5_05", "A post without a photo becomes a coloured memo instead of an empty frame")
 def t2_f5_05(h: E2EHarness) -> None:
-    with h.open_page("home.html", reduced_motion="reduce") as sess:
-        hero = get_bbox(sess.page, ".hero-section")
-        sess.page.mouse.move(hero["x"] + hero["width"] * 0.85, hero["y"] + hero["height"] * 0.2, steps=3)
-        wait_raf(sess.page, 2)
-        tf = sess.page.evaluate("getComputedStyle(document.querySelector('.hero-scene')).transform")
-        assert parse_transform_matrix(tf)["is_identity"], f"Hero scene moved under reduced-motion: {tf}"
-        ops = sess.page.evaluate(
-            "() => Array.from(document.querySelectorAll('.hero-layer')).map(el => parseFloat(getComputedStyle(el).opacity))"
+    with h.open_page("home.html") as sess:
+        photo_bg, memo_bg, title = sess.page.evaluate(
+            """() => {
+                const card = document.querySelector('.post-card');
+                const before = getComputedStyle(card).backgroundColor;
+                card.querySelector('.card-thumb').remove();
+                return [before, getComputedStyle(card).backgroundColor, card.querySelector('.card-title').textContent.trim()];
+            }"""
         )
-        assert ops and all(op > 0.5 for op in ops)
+        assert title and photo_bg != memo_bg, f"Photo-less card is unstyled: {photo_bg} / {memo_bg}"
 
 
 # ===========================================================================
-# F6: 2-Column Layout & Sidebar Boundaries (5 tests)
+# F6: Collage Layout & Blog Note Boundaries (5 tests)
 # ===========================================================================
 
 
-@register_test(2, "F6", "T2_F6_01", "Sidebar top-aligned with main column on home.html (abs delta <= 24px)")
+@register_test(2, "F6", "T2_F6_01", "Pasted cards never cover a neighbour's title at 1280, 768 and 375px")
 def t2_f6_01(h: E2EHarness) -> None:
-    with h.open_page("home.html", viewport=(1280, 800)) as sess:
-        main_b = get_bbox(sess.page, "main.main-column")
-        aside_b = get_bbox(sess.page, "aside.sidebar-column")
-        assert abs(aside_b["y"] - main_b["y"]) <= 24, f"Sidebar misaligned: aside.y={aside_b['y']}, main.y={main_b['y']}"
+    for vp in ((1280, 800), (768, 1024), (375, 812)):
+        with h.open_page("home.html", viewport=vp) as sess:
+            hits = sess.page.evaluate(
+                """() => {
+                    const cards = [...document.querySelectorAll('.featured-card, .post-card, .memo-card')];
+                    const bad = [];
+                    for (const c of cards) {
+                        const t = c.querySelector('.card-title');
+                        if (!t) continue;
+                        const a = t.getBoundingClientRect();
+                        for (const o of cards) {
+                            if (o === c) continue;
+                            const b = o.getBoundingClientRect();
+                            const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                            const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                            if (ox > 4 && oy > 4) bad.push(t.textContent.trim().slice(0, 24));
+                        }
+                    }
+                    return bad;
+                }"""
+            )
+            assert not hits, f"Covered titles at {vp}: {hits}"
 
 
 @register_test(2, "F6", "T2_F6_02", "Sidebar category tree toggle responds to keyboard Enter and Space")
@@ -516,7 +527,8 @@ def t2_f8_02(h: E2EHarness) -> None:
         card.scroll_into_view_if_needed()
         box = card.bounding_box()
         assert box is not None
-        sess.page.touchscreen.tap(box["x"] + box["width"] * 0.5, box["y"] + box["height"] * 0.5)
+        # Tap the paper margin: a tap on the photo or title rightly opens the post.
+        sess.page.touchscreen.tap(box["x"] + box["width"] * 0.5, box["y"] + box["height"] - 8)
         wait_raf(sess.page, 2)
         tf = card.evaluate("el => getComputedStyle(el).transform")
         assert parse_transform_matrix(tf)["is_identity"], f"Card stuck tilted on touch device: {tf!r}"

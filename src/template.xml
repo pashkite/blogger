@@ -15,7 +15,7 @@
 <head>
   <meta charset='UTF-8'/>
   <meta content='width=device-width, initial-scale=1, maximum-scale=5' name='viewport'/>
-  <meta content='#FFFFFF' id='metaThemeColor' name='theme-color'/>
+  <meta content='#EAF0FB' id='metaThemeColor' name='theme-color'/>
   <meta content='light dark' name='color-scheme'/>
   <meta content='strict-origin-when-cross-origin' name='referrer'/>
   <meta content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' name='robots'/>
@@ -27,7 +27,7 @@
   <link crossorigin='anonymous' href='https://www.blogger.com' rel='preconnect'/>
   <link href='https://fonts.googleapis.com' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
-  <link href='https://fonts.googleapis.com/css2?family=Do+Hyeon&amp;family=IBM+Plex+Sans+JP:wght@400;600;700&amp;family=IBM+Plex+Sans+KR:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
+  <link href='https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=IBM+Plex+Sans+JP:wght@400;600;700&amp;family=IBM+Plex+Sans+KR:wght@400;600;700&amp;family=Yomogi&amp;display=swap' rel='stylesheet'/>
   <link href='/sitemap.xml' rel='sitemap' type='application/xml'/>
 
   <b:include data='blog' name='all-head-content'/>
@@ -105,20 +105,20 @@
   </script>
 
   <script>//<![CDATA[
-  (function(){try{var t=localStorage.getItem('pk-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#16241E');}}catch(e){}})();
+  (function(){try{var t=localStorage.getItem('pk-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#1E2136');}}catch(e){}})();
   //]]></script>
 
   <b:skin><![CDATA[/*__INLINE_CSS__*/]]></b:skin>
   <b:template-skin><![CDATA[
     body#layout { background: #FFFFFF; padding: 16px; font-family: sans-serif; }
-    body#layout .page-shell { display: grid; grid-template-columns: 7fr 3fr; gap: 16px; }
+    body#layout .page-shell { display: block; }
     body#layout #header-section, body#layout #nav-section, body#layout #footer-section {
-      background: #FFFFFF; border: 1px solid #D5DFD9; border-radius: 8px; padding: 10px; margin-bottom: 12px;
+      background: #FFFFFF; border: 1px solid #C3CFE8; border-radius: 8px; padding: 10px; margin-bottom: 12px;
     }
     body#layout #main-section, body#layout #sidebar-section {
-      background: #FFFFFF; border: 1px solid #D5DFD9; border-radius: 8px; padding: 12px;
+      background: #FFFFFF; border: 1px solid #C3CFE8; border-radius: 8px; padding: 12px;
     }
-    body#layout .hero-section, body#layout .lightbox, body#layout .modal { display: none; }
+    body#layout .header-stickers, body#layout .lightbox, body#layout .modal { display: none; }
   ]]></b:template-skin>
 </head>
 
@@ -136,12 +136,19 @@
         <b:section class='header-section' id='header-section' maxwidgets='1' showaddelement='no'>
           <b:widget id='Header1' locked='true' title='PAshKite의 잡동사니 (Header)' type='Header' version='2' visible='true'>
             <b:includable id='main'>
-              <a class='brand-link' expr:href='data:blog.homepageUrl'>
-                <span class='brand-title'><data:title/></span>
-              </a>
+              <!-- 블로그 이름은 탭 제목과 블로그 소개 메모에 나온다. 표지에는 이 문구만 쓴다. -->
+              <b:if cond='data:view.isHomepage'>
+                <h1 class='cover-title'><span>기록이 쌓이고,</span> <span>배움이 이어지는 공간</span></h1>
+              </b:if>
             </b:includable>
           </b:widget>
         </b:section>
+        <!-- stickers:start -->
+        <div aria-hidden='true' class='header-stickers'>
+          <svg class='sticker sticker-star' focusable='false' viewBox='0 0 90 90'><path d='M45 8l11 24 26 3-19 18 5 26-23-13-23 13 5-26L8 35l26-3z' fill='#FFD04F' stroke='#FFFFFF' stroke-linejoin='round' stroke-width='6'/><path d='M37 43v5M53 43v5M39 55q6 6 12 0' fill='none' stroke='#33304A' stroke-linecap='round' stroke-width='3'/></svg>
+          <svg class='sticker sticker-cup' focusable='false' viewBox='0 0 90 90'><path d='M16 34h48v26a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16zM64 40h6a9 9 0 0 1 0 20h-6' fill='#F68FA8' stroke='#FFFFFF' stroke-linejoin='round' stroke-width='6'/><path d='M30 25q-5-6 0-13M45 25q-5-6 0-13' fill='none' stroke='#8A86A5' stroke-linecap='round' stroke-width='4'/></svg>
+        </div>
+        <!-- stickers:end -->
       </div>
 
       <nav aria-label='주 메뉴' class='primary-nav' id='primaryNav'>
@@ -180,10 +187,6 @@
       </nav>
 
       <div class='header-actions'>
-        <a class='btn btn-primary btn-sm header-study-cta' href='/2026/11/japanese-beginner-jlpt-n5-study-guide.html'>
-          <span>학습 공간</span>
-        </a>
-
         <button aria-label='다크 모드 전환' aria-pressed='false' class='icon-btn' data-theme-toggle='true' id='themeToggleBtn' type='button'>
           <svg aria-hidden='true' class='icon-sun' focusable='false' height='18' viewBox='0 0 24 24' width='18'><circle cx='12' cy='12' fill='none' r='5' stroke='currentColor' stroke-width='2'/><path d='M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42' stroke='currentColor' stroke-linecap='round' stroke-width='2'/></svg>
           <svg aria-hidden='true' class='icon-moon' focusable='false' height='18' viewBox='0 0 24 24' width='18'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>
@@ -218,103 +221,7 @@
     </div>
   </header>
 
-  <!-- Homepage 50/50 Hero with 3D Architectural Stage -->
-  <b:if cond='data:view.isHomepage'>
-    <section aria-label='블로그 소개 배너' class='hero-section' id='heroSection'>
-      <div class='hero-inner'>
-        <div class='hero-copy'>
-          <h1 class='hero-title'>기록이 쌓이고,<br/>배움이 이어지는 공간.</h1>
-          <p class='hero-desc'>개발·프로젝트, 공부, 게임, 기록, 리뷰를 남기는 개인 블로그이자, 외국어와 자격증 공부를 정리하는 작은 학습 공간입니다.</p>
-          <div class='hero-actions'>
-            <a class='btn btn-primary' href='/2026/11/japanese-beginner-jlpt-n5-study-guide.html'>학습 공간 들어가기</a>
-            <a class='btn btn-secondary' href='#recentPosts'>최신 글 보기</a>
-          </div>
-        </div>
-        <!-- hero-stage:start (scripts/build.py reuses this block in the previews) -->
-        <div aria-label='공부, 게임, 개발, 기록 칸으로 나뉜 서랍 그림' class='hero-stage' role='img'>
-          <div class='hero-scene' data-hero-scene='true'>
-            <div class='hero-layer drawer-tray' data-depth='1'>
-              <svg aria-hidden='true' focusable='false' viewBox='0 0 520 340'>
-                <rect class='tray-wall' height='340' rx='16' width='520'/>
-                <g class='tray-floor'>
-                  <rect height='206' rx='6' width='288' x='12' y='12'/>
-                  <rect height='140' rx='6' width='200' x='308' y='12'/>
-                  <rect height='168' rx='6' width='200' x='308' y='160'/>
-                  <rect height='102' rx='6' width='288' x='12' y='226'/>
-                </g>
-                <g class='tray-shade'>
-                  <rect height='9' rx='4' width='288' x='12' y='12'/>
-                  <rect height='9' rx='4' width='200' x='308' y='12'/>
-                  <rect height='9' rx='4' width='200' x='308' y='160'/>
-                  <rect height='9' rx='4' width='288' x='12' y='226'/>
-                </g>
-                <g class='tray-label'>
-                  <text x='26' y='206'>공부</text>
-                  <text x='322' y='140'>게임</text>
-                  <text x='322' y='316'>개발</text>
-                  <text x='26' y='316'>기록</text>
-                </g>
-                <g transform='rotate(-7 440 240)'>
-                  <rect class='obj-shadow' height='112' rx='5' width='84' x='404' y='188'/>
-                  <rect class='obj-blue' height='112' rx='5' width='84' x='398' y='182'/>
-                  <rect class='obj-paper' height='30' rx='2' width='52' x='416' y='200'/>
-                  <path class='obj-line' d='M426 211h32M426 219h20'/>
-                  <path class='obj-spine' d='M408 182v112'/>
-                </g>
-                <g class='obj-key'>
-                  <rect class='obj-shadow' height='42' rx='8' width='42' x='329' y='183'/>
-                  <rect class='obj-ink' height='42' rx='8' width='42' x='326' y='178'/>
-                  <rect class='obj-paper' height='31' rx='6' width='32' x='331' y='181'/>
-                  <text x='347' y='203'>{ }</text>
-                  <rect class='obj-shadow' height='42' rx='8' width='42' x='337' y='237'/>
-                  <rect class='obj-ink' height='42' rx='8' width='42' x='334' y='232'/>
-                  <rect class='obj-pink' height='31' rx='6' width='32' x='339' y='235'/>
-                  <text x='355' y='257'>/</text>
-                </g>
-              </svg>
-            </div>
-            <div class='hero-layer drawer-cards' data-depth='2'>
-              <div class='index-card index-card-back'></div>
-              <div class='index-card index-card-front'>
-                <strong class='stage-heading' lang='ja'>これ</strong>
-                <span class='stage-sub'>이것</span>
-              </div>
-            </div>
-            <div class='hero-layer drawer-pencil' data-depth='3'>
-              <svg aria-hidden='true' focusable='false' viewBox='0 0 230 70'>
-                <g transform='rotate(-5 110 30)'>
-                  <path class='obj-shadow' d='M12 24h158l30 13-30 13H12z'/>
-                  <rect class='obj-pink' height='26' rx='5' width='22' x='6' y='18'/>
-                  <rect class='obj-metal' height='26' width='14' x='24' y='18'/>
-                  <rect class='obj-yellow' height='26' width='132' x='38' y='18'/>
-                  <path class='obj-stripe' d='M38 27h132M38 36h132'/>
-                  <path class='obj-wood' d='M170 18l30 13-30 13z'/>
-                  <path class='obj-ink' d='M190 26.7l10 4.3-10 4.3z'/>
-                </g>
-              </svg>
-            </div>
-            <div class='hero-layer drawer-game' data-depth='4'>
-              <svg aria-hidden='true' focusable='false' viewBox='0 0 160 104'>
-                <g transform='rotate(6 80 50)'>
-                  <rect class='obj-shadow' height='78' rx='16' width='142' x='12' y='18'/>
-                  <rect class='obj-yellow' height='78' rx='16' width='142' x='8' y='11'/>
-                  <rect class='obj-ink' height='54' rx='5' width='62' x='48' y='22'/>
-                  <rect class='obj-screen' height='42' rx='2' width='50' x='54' y='28'/>
-                  <path class='obj-ink' d='M62 58h6v-6h6v-6h6v6h6v6h6v6H62z'/>
-                  <path class='obj-ink' d='M24 38h8v8h8v8h-8v8h-8v-8h-8v-8h8z'/>
-                  <circle class='obj-red' cx='132' cy='40' r='7'/>
-                  <circle class='obj-red' cx='122' cy='58' r='7'/>
-                </g>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <!-- hero-stage:end -->
-      </div>
-    </section>
-  </b:if>
-
-  <!-- 2-Column Main + Sidebar Layout -->
+  <!-- Content, then the note widgets -->
   <div class='page-shell'>
     <main class='main-column' id='mainContent'>
       <b:section class='main-section' id='main-section' maxwidgets='1' showaddelement='no'>
@@ -372,7 +279,78 @@
                     <h2 class='section-title'>암기 카드</h2>
                     <p class='section-hint'>카드를 누르면 뜻이 보입니다.</p>
                   </div>
-                  <!-- flashcards:start -->
+                  <b:include name='flashcardDeck'/>
+                </section>
+              <b:elseif cond='data:view.isSearch or data:view.isArchive'/>
+                <div class='study-filter-bar'>
+                  <div class='study-filter-head'>
+                    <h1 class='section-title'><data:view.title.escaped/></h1>
+                  </div>
+                </div>
+              <b:elseif cond='data:view.isHomepage'/>
+                <section class='section-block categories-section' data-reveal='true' id='categories'>
+                  <div class='section-head'>
+                    <h2 class='section-title'>주요 카테고리</h2>
+                  </div>
+                  <div class='category-grid'/>
+                </section>
+
+                <b:if cond='data:posts.size gte 3'>
+                  <section class='section-block featured-section' data-reveal='true' id='featuredPosts'>
+                    <h2 class='sr-only'>새로 붙인 글</h2>
+                    <div class='featured-bento'>
+                      <b:loop index='idx' values='data:posts' var='post'>
+                        <b:if cond='data:idx == 0'>
+                          <b:include data='post' name='featuredPrimaryCard'/>
+                        <b:elseif cond='data:idx == 1'/>
+                          <b:include data='post' name='featuredCompactCard'/>
+                        </b:if>
+                      </b:loop>
+                    </div>
+                  </section>
+                </b:if>
+              </b:if>
+
+              <section class='section-block recent-section' data-reveal='true' id='recentPosts'>
+                <div class='section-head'>
+                  <h2 class='section-title'>
+                    <b:if cond='data:view.isHomepage'>최신 글<b:else/><data:view.title.escaped/></b:if>
+                  </h2>
+                </div>
+                <b:if cond='data:posts.empty'>
+                  <div class='static-page'>
+                    <p>표시할 게시물이 아직 없습니다.</p>
+                  </div>
+                <b:else/>
+                  <div expr:class='(data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot;) ? &quot;study-grid&quot; : &quot;post-grid&quot;' id='latestPosts'>
+                    <b:if cond='data:view.isHomepage'>
+                      <div class='memo-card'>
+                        <h3 class='memo-title'>오늘 외울 말</h3>
+                        <b:include name='flashcardDeck'/>
+                      </div>
+                    </b:if>
+                    <b:loop index='idx' values='data:posts' var='post'>
+                      <b:if cond='data:view.isHomepage and data:posts.size gte 3'>
+                        <b:if cond='data:idx gte 2'>
+                          <b:include data='post' name='postCard'/>
+                        </b:if>
+                      <b:elseif cond='data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot;'/>
+                        <b:include data='post' name='studyCard'/>
+                      <b:else/>
+                        <b:include data='post' name='postCard'/>
+                      </b:if>
+                    </b:loop>
+                  </div>
+                </b:if>
+              </section>
+
+              <b:include name='postPagination'/>
+              </b:if>
+            </b:if>
+          </b:includable>
+
+          <b:includable id='flashcardDeck'>
+            <!-- flashcards:start -->
                   <div class='flashcard-grid' id='studyFlashcardGrid'>
                     <div class='flashcard-scene'>
                       <button aria-label='암기 카드 뒤집기: これ · それ · あれ' aria-pressed='false' class='flashcard-inner' type='button'>
@@ -460,88 +438,6 @@
                     </div>
                   </div>
                   <!-- flashcards:end -->
-                </section>
-              <b:elseif cond='data:view.isSearch or data:view.isArchive'/>
-                <div class='study-filter-bar'>
-                  <div class='study-filter-head'>
-                    <h1 class='section-title'><data:view.title.escaped/></h1>
-                  </div>
-                </div>
-              <b:elseif cond='data:view.isHomepage'/>
-                <section class='section-block categories-section' data-reveal='true' id='categories'>
-                  <div class='section-head'>
-                    <h2 class='section-title'>주요 카테고리</h2>
-                  </div>
-                  <div class='category-grid'/>
-                </section>
-
-                <b:if cond='data:posts.size gte 2'>
-                  <section class='section-block featured-section' data-reveal='true' id='featuredPosts'>
-                    <div class='section-head'>
-                      <h2 class='section-title'>주목할 만한 글</h2>
-                    </div>
-                    <div class='featured-bento'>
-                      <b:loop index='idx' values='data:posts' var='post'>
-                        <b:if cond='data:idx == 0'>
-                          <b:include data='post' name='featuredPrimaryCard'/>
-                        </b:if>
-                      </b:loop>
-                      <b:if cond='data:posts.size gte 3'>
-                        <div class='featured-stack'>
-                          <b:loop index='idx' values='data:posts' var='post'>
-                            <b:if cond='data:posts.size gte 5'>
-                              <b:if cond='data:idx gte 1 and data:idx lt 4'>
-                                <b:include data='post' name='featuredCompactCard'/>
-                              </b:if>
-                            <b:elseif cond='data:idx == 1'/>
-                              <b:include data='post' name='featuredCompactCard'/>
-                            </b:if>
-                          </b:loop>
-                        </div>
-                      </b:if>
-                    </div>
-                  </section>
-                </b:if>
-              </b:if>
-
-              <section class='section-block recent-section' data-reveal='true' id='recentPosts'>
-                <div class='section-head'>
-                  <h2 class='section-title'>
-                    <b:if cond='data:view.isHomepage'>최신 글<b:else/><data:view.title.escaped/></b:if>
-                  </h2>
-                </div>
-                <b:if cond='data:posts.empty'>
-                  <div class='static-page'>
-                    <p>표시할 게시물이 아직 없습니다.</p>
-                  </div>
-                <b:else/>
-                  <div expr:class='(data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot;) ? &quot;study-grid&quot; : &quot;post-grid&quot;' id='latestPosts'>
-                    <b:loop index='idx' values='data:posts' var='post'>
-                      <b:if cond='data:view.isHomepage and data:posts.size gte 5'>
-                        <b:if cond='data:idx gte 4'>
-                          <b:include data='post' name='postCard'/>
-                        </b:if>
-                      <b:elseif cond='data:view.isHomepage and data:posts.size gte 3'/>
-                        <b:if cond='data:idx gte 2'>
-                          <b:include data='post' name='postCard'/>
-                        </b:if>
-                      <b:elseif cond='data:view.isHomepage and data:posts.size gte 2'/>
-                        <b:if cond='data:idx gte 1'>
-                          <b:include data='post' name='postCard'/>
-                        </b:if>
-                      <b:elseif cond='data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot;'/>
-                        <b:include data='post' name='studyCard'/>
-                      <b:else/>
-                        <b:include data='post' name='postCard'/>
-                      </b:if>
-                    </b:loop>
-                  </div>
-                </b:if>
-              </section>
-
-              <b:include name='postPagination'/>
-              </b:if>
-            </b:if>
           </b:includable>
 
           <b:includable id='postCardBody' var='post'>
@@ -576,7 +472,7 @@
           </b:includable>
 
           <b:includable id='postCard' var='post'>
-            <article class='post-card' data-reveal='true' expr:data-post-id='data:post.id' tabindex='0'>
+            <article class='post-card' data-reveal='true' data-tilt='true' expr:data-post-id='data:post.id' tabindex='0'>
               <b:include data='post' name='postCardBody'/>
             </article>
           </b:includable>
@@ -778,7 +674,7 @@
     </main>
 
     <!-- Sidebar Column -->
-    <aside aria-label='사이드바' class='sidebar-column'>
+    <aside aria-label='블로그 정보' class='sidebar-column'>
       <b:section class='sidebar-section' id='sidebar-section' showaddelement='yes'>
         <b:widget id='Profile1' locked='false' title='블로그 소개' type='Profile' version='2' visible='true'>
           <b:includable id='main'>

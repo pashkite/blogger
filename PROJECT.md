@@ -6,11 +6,15 @@ Complete SSR-first Blogger Layouts v3 / Widget v2 XML theme redesign for **"PAsh
 ## Architecture
 - **SSR-First + Progressive Enhancement**: Blogger `<b:widget type='Blog' id='Blog1'>` renders full semantic HTML (`<article>`, headings, metadata, links, post body, pagination, native threaded comments, and `.jsonEscaped` `BlogPosting` JSON-LD) so crawlers and no-JS visitors receive complete content. Client-side JS progressively enhances 3D interactions, search popover, hierarchical category filtering, Study Space flashcards, paginated feed indexing, TOC, code copy, lightbox, and theme switching.
 - **Modular Source → Single Compiled Blogger XML**: Modular source files under `src/` are compiled by a zero-dependency Python 3.12 build script (`scripts/build.py`) into the single ready-to-paste Blogger XML theme at `/home/antigravity/pashkite/blogger/bloggerTheme`, validated for XML well-formedness and Blogger v3 rules, and rendered into static local preview HTML pages (`preview/`) for real-browser Playwright testing.
-- **Non-Neon Editorial Depth & Architectural 3D Aesthetic**:
-  - **Light Mode (Alabaster Editorial)**: Canvas `#F7F6FC`, elevated cards `#FFFFFF`, recessed surface `#EFECE6`, refined indigo-sapphire primary `#3730A3` / `#4338CA`, warm amber/terracotta secondary micro-accent `#B45309`, soft neutral multi-layer elevation shadows.
-  - **Dark Mode (Obsidian Architectural)**: Canvas `#0F111A`, elevated surface `#171A26`, card `#1E2231`, hairline border `rgba(255,255,255,0.08)`, soft slate-periwinkle `#818CF8` and warm sand/gold `#C8A96B`.
-  - **Strictly Zero Neon**: No saturated cyan/magenta/purple neon `box-shadow` glows, no cyberpunk grids, no glowing borders.
-  - **GPU-Composited 3D Motion**: Only `transform` and `opacity` animated; Hero 3D architectural floating stage (`perspective: 1200px`, `preserve-3d`, distinct `translateZ` planes), `rAF`-throttled pointer-tracked 3D card tilt (`±5–6deg`) + subtle matte specular sheen, 3D Study Space flashcard flip (`rotateY(180deg)`, `backface-visibility: hidden`), `.motion-ready` 3D scroll reveals, strictly gated by `@media (prefers-reduced-motion: reduce)` and `(hover: hover) and (pointer: fine)`.
+- **Design: 다꾸 노트 (scrapbook)** — supersedes the earlier editorial/3D-hero design:
+  - Grid-paper canvas; posts are photos pasted with masking tape at small angles. Angles use the CSS `rotate` property because `transform` belongs to the pointer tilt in `motion3d.js`.
+  - Handwriting (Gaegu + Yomogi for kana) for titles and labels; IBM Plex Sans KR/JP for post bodies.
+  - Home: cover phrase (no blog name), label stickers, collage, one flashcard of the day. Other pages show only the menu row. The blog name stays in `<title>`, JSON-LD, the 블로그 소개 note and the footer.
+  - Sidebar widgets are notes below the content, not a side column. A post without an image becomes a yellow memo.
+  - Light is pale-blue paper, dark is a navy notebook. No neon glows. `prefers-reduced-motion` disables tilt and flips.
+- **Single source for shared markup**: `scripts/build.py` copies the `<!-- stickers -->` and `<!-- flashcards -->` blocks of `src/template.xml` into the previews.
+
+> F5 (3D hero) and the two-column part of F6 in the inventory and contracts below are historical; the current behaviour is what the F5/F6 tests describe.
 
 ## Code Layout
 ```

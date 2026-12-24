@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PAshKite의 잡동사니 — 3D Motion (Hero Parallax, Card Tilt, Flashcards, Scroll Reveal)
+   PAshKite의 잡동사니 — 3D Motion (Card Tilt, Flashcards, Scroll Reveal)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -163,93 +163,16 @@
     }
   }
 
-  function initHeroVisibility(prefersReducedMotion) {
-    if (prefersReducedMotion) {
+  /* 홈의 '오늘 외울 말'은 날짜마다 다른 카드를 보여 준다. */
+  function initDailyCard() {
+    var deck = document.querySelector('.memo-card .flashcard-grid');
+    if (!deck || deck.children.length === 0) {
       return;
     }
-    var stage = document.querySelector('.hero-stage');
-    if (!stage) {
-      return;
-    }
-    var isIntersecting = true;
-    function syncPaused() {
-      stage.classList.toggle('is-paused', !isIntersecting || Boolean(document.hidden));
-    }
-    if (typeof global.IntersectionObserver === 'function') {
-      var observer = new global.IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          isIntersecting = entries[i].isIntersecting;
-        }
-        syncPaused();
-      }, { threshold: 0 });
-      observer.observe(stage);
-    }
-    document.addEventListener('visibilitychange', syncPaused);
-    syncPaused();
-  }
-
-  function initHeroParallax() {
-    var hero = document.querySelector('.hero-section');
-    var scene = document.querySelector('.hero-scene');
-    if (!hero || !scene) {
-      return;
-    }
-    var rafId = 0;
-    var lastX = 0;
-    var lastY = 0;
-    var isVisible = true;
-
-    if (typeof global.IntersectionObserver === 'function') {
-      var stage = document.querySelector('.hero-stage') || hero;
-      var visObserver = new global.IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          isVisible = entries[i].isIntersecting;
-          if (!isVisible && rafId) {
-            global.cancelAnimationFrame(rafId);
-            rafId = 0;
-          }
-        }
-      }, { threshold: 0 });
-      visObserver.observe(stage);
-    }
-
-    function applyParallax() {
-      rafId = 0;
-      if (!isVisible) {
-        return;
-      }
-      var rect = hero.getBoundingClientRect();
-      if (!rect.width || !rect.height) {
-        return;
-      }
-      var nx = clamp(((lastX - rect.left) / rect.width) - 0.5, -0.5, 0.5);
-      var ny = clamp(((lastY - rect.top) / rect.height) - 0.5, -0.5, 0.5);
-      var rx = 10 - (ny * 8);
-      var ry = -8 + (nx * 10);
-      scene.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-    }
-
-    function resetParallax() {
-      if (rafId) {
-        global.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      scene.style.transform = 'rotateX(10deg) rotateY(-8deg)';
-    }
-
-    hero.addEventListener('pointermove', function (e) {
-      if (!isVisible || (e.pointerType && e.pointerType !== 'mouse')) {
-        return;
-      }
-      lastX = e.clientX;
-      lastY = e.clientY;
-      if (!rafId) {
-        rafId = global.requestAnimationFrame(applyParallax);
-      }
-    });
-
-    hero.addEventListener('pointerleave', resetParallax);
-    hero.addEventListener('pointercancel', resetParallax);
+    var now = new Date();
+    var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    deck.classList.add('is-daily');
+    deck.children[day % deck.children.length].classList.add('is-today');
   }
 
   function initMotion3D() {
@@ -262,11 +185,10 @@
 
     initFlashcards();
     initScrollReveal(prefersReducedMotion);
-    initHeroVisibility(prefersReducedMotion);
+    initDailyCard();
 
     if (!prefersReducedMotion && isFinePointer) {
       initCardTilt();
-      initHeroParallax();
     }
   }
 

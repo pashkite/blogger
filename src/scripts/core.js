@@ -6,8 +6,8 @@
 
   var THEME_KEY = 'pk-theme';
   var THEME_COLORS = {
-    light: '#FFFFFF',
-    dark: '#16241E'
+    light: '#EAF0FB',
+    dark: '#1E2136'
   };
 
   function createLookup(keys) {
@@ -887,15 +887,9 @@
       var d = descriptors[i];
       var card = document.createElement('article');
       card.className = 'category-card';
-      card.setAttribute('data-tilt', 'true');
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'link');
       card.setAttribute('data-card-href', d.href);
-
-      var sheen = document.createElement('div');
-      sheen.className = 'card-sheen';
-      sheen.setAttribute('aria-hidden', 'true');
-      card.appendChild(sheen);
 
       var heading = document.createElement('h3');
       heading.className = 'category-name';

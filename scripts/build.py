@@ -526,7 +526,11 @@ def build_mock_feed_script() -> str:
 }})();"""
 
 
-def render_header(active_key: str) -> str:
+def render_header(active_key: str, stickers: str) -> str:
+    cover_html = ""
+    if active_key == "home":
+        cover_html = '<h1 class="cover-title"><span>기록이 쌓이고,</span> <span>배움이 이어지는 공간</span></h1>'
+
     def nav_cls(key: str) -> str:
         return "nav-link is-active" if key == active_key else "nav-link"
 
@@ -536,9 +540,8 @@ def render_header(active_key: str) -> str:
     return f"""<header class="site-header" id="siteHeader">
   <div class="header-inner">
     <div class="header-brand">
-      <a class="brand-link" href="home.html">
-        <span class="brand-title">PAshKite의 잡동사니</span>
-      </a>
+      {cover_html}
+      {stickers}
     </div>
 
     <nav class="primary-nav" id="primaryNav" aria-label="주 메뉴">
@@ -571,7 +574,6 @@ def render_header(active_key: str) -> str:
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-primary btn-sm header-study-cta" href="study.html"><span>학습 공간</span></a>
       <button class="icon-btn" type="button" id="themeToggleBtn" data-theme-toggle="true" aria-label="다크 모드 전환" aria-pressed="false">
         <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -618,7 +620,7 @@ def render_sidebar() -> str:
         </li>"""
         )
 
-    return f"""<aside class="sidebar-column" aria-label="사이드바">
+    return f"""<aside class="sidebar-column" aria-label="블로그 정보"><div class="sidebar-section section">
   <section class="widget widget-profile" id="Profile1">
     <h2 class="widget-title">블로그 소개</h2>
     <div class="profile-head">
@@ -683,7 +685,7 @@ def render_sidebar() -> str:
       </li>
     </ul>
   </section>
-</aside>"""
+</div></aside>"""
 
 
 def render_overlays_and_footer() -> str:
@@ -732,8 +734,7 @@ def render_overlays_and_footer() -> str:
 def render_post_card(post: dict[str, Any], card_class: str = "post-card") -> str:
     thumb = make_svg_thumb(post["motif"], post["accent"], parse_leaf_label(post["labels"][0]))
     labels_attr = html.escape(",".join(post["labels"]))
-    tilt = "" if card_class == "post-card" else ' data-tilt="true"'
-    return f"""<article class="{card_class}"{tilt} data-reveal="true" data-post-id="{post['id']}" data-labels="{labels_attr}" data-category="{labels_attr}" tabindex="0">
+    return f"""<article class="{card_class}" data-tilt="true" data-reveal="true" data-post-id="{post['id']}" data-labels="{labels_attr}" data-category="{labels_attr}" tabindex="0">
   <div class="card-sheen" aria-hidden="true"></div>
   <a class="card-thumb" href="{post['url']}">
     <img src="{thumb}" alt="{html.escape(post['title'])}" loading="lazy" />
@@ -759,7 +760,7 @@ def wrap_preview_page(
     js_bundle: str,
     mock_script: str,
     main_html: str,
-    hero_html: str = "",
+    stickers: str = "",
     top_bar_html: str = "",
     extra_jsonld: str = "",
 ) -> str:
@@ -777,16 +778,16 @@ def wrap_preview_page(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <meta id="metaThemeColor" name="theme-color" content="#FFFFFF" />
+  <meta id="metaThemeColor" name="theme-color" content="#EAF0FB" />
   <title>{html.escape(title)}</title>
   <script type="application/ld+json">{website_ld}</script>
   {extra_jsonld}
   <script>
-  (function(){{try{{var t=localStorage.getItem('pk-theme');if(t==='dark'){{document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#16241E');}}}}catch(e){{}}}})();
+  (function(){{try{{var t=localStorage.getItem('pk-theme');if(t==='dark'){{document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#1E2136');}}}}catch(e){{}}}})();
   </script>
   <script>
   /* Web fonts only when a person opens the file directly; the E2E server stays offline. */
-  if(location.protocol==='file:'){{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+JP:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap';document.head.appendChild(l);}}
+  if(location.protocol==='file:'){{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=IBM+Plex+Sans+JP:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Yomogi&display=swap';document.head.appendChild(l);}}
   </script>
   <style id="pk-theme-styles">
 {css_bundle}
@@ -794,8 +795,7 @@ def wrap_preview_page(
 </head>
 <body>
   {top_bar_html}
-  {render_header(active_key)}
-  {hero_html}
+  {render_header(active_key, stickers)}
   <div class="page-shell">
     <main class="main-column" id="mainContent">
       {main_html}
@@ -821,45 +821,27 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
     generated: list[Path] = []
 
     # 1. preview/home.html
-    hero_html = """<section class="hero-section" id="heroSection" aria-label="블로그 소개 배너">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <h1 class="hero-title">기록이 쌓이고,<br />배움이 이어지는 공간.</h1>
-      <p class="hero-desc">개발·프로젝트, 공부, 게임, 기록, 리뷰를 남기는 개인 블로그이자, 그림·외국어·자격증 공부를 정리하는 작은 학습 공간입니다.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="study.html">학습 공간 들어가기</a>
-        <a class="btn btn-secondary" href="#recentPosts">최신 글 보기</a>
-      </div>
-    </div>
-    __HERO_STAGE__
-  </div>
-</section>""".replace("__HERO_STAGE__", template_block(root, "hero-stage"))
-
     categories_html = """<section class="section-block categories-section" id="categories" data-reveal="true">
   <div class="section-head">
     <h2 class="section-title">주요 카테고리</h2>
   </div>
   <div class="category-grid">
-    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="study.html">
-      <div class="card-sheen" aria-hidden="true"></div>
+    <article class="category-card" tabindex="0" role="link" data-card-href="study.html">
       <h3 class="category-name"><a href="study.html">공부</a></h3>
       <p class="category-desc">JLPT N5 일본어 문법·회화·어휘 노트</p>
       <span class="category-count">7편</span>
     </article>
-    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="post.html">
-      <div class="card-sheen" aria-hidden="true"></div>
+    <article class="category-card" tabindex="0" role="link" data-card-href="post.html">
       <h3 class="category-name"><a href="post.html">개발</a></h3>
       <p class="category-desc">웹 CSS 3D, 접근성, 파이썬 자동화</p>
       <span class="category-count">3편</span>
     </article>
-    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="home.html#recentPosts">
-      <div class="card-sheen" aria-hidden="true"></div>
+    <article class="category-card" tabindex="0" role="link" data-card-href="home.html#recentPosts">
       <h3 class="category-name"><a href="home.html#recentPosts">블로그 운영</a></h3>
       <p class="category-desc">Blogger 테마 설계와 운영 기록</p>
       <span class="category-count">2편</span>
     </article>
-    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="home.html#recentPosts">
-      <div class="card-sheen" aria-hidden="true"></div>
+    <article class="category-card" tabindex="0" role="link" data-card-href="home.html#recentPosts">
       <h3 class="category-name"><a href="home.html#recentPosts">독서·기록</a></h3>
       <p class="category-desc">매일의 학습 회고와 정리 습관</p>
       <span class="category-count">1편</span>
@@ -868,24 +850,25 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
 </section>"""
 
     featured_primary = render_post_card(MOCK_POSTS[0], "featured-card featured-primary")
-    featured_stack = "".join(render_post_card(p, "featured-card featured-compact") for p in MOCK_POSTS[1:4])
-    recent_cards = "".join(render_post_card(p, "post-card") for p in MOCK_POSTS[4:])
+    featured_second = render_post_card(MOCK_POSTS[1], "featured-card featured-compact")
+    recent_cards = "".join(render_post_card(p, "post-card") for p in MOCK_POSTS[2:])
+    memo_card = f'''<div class="memo-card"><h3 class="memo-title">오늘 외울 말</h3>{template_block(root, "flashcards")}</div>'''
 
     home_main = f"""{categories_html}
 <section class="section-block featured-section" id="featuredPosts" data-reveal="true">
   <div class="section-head">
-    <h2 class="section-title">주목할 만한 글</h2>
+    <h2 class="sr-only">새로 붙인 글</h2>
   </div>
   <div class="featured-bento">
     {featured_primary}
-    <div class="featured-stack">{featured_stack}</div>
+    {featured_second}
   </div>
 </section>
 <section class="section-block recent-section" id="recentPosts" data-reveal="true">
   <div class="section-head">
     <h2 class="section-title">최신 글</h2>
   </div>
-  <div class="post-grid" id="latestPosts">{recent_cards}</div>
+  <div class="post-grid" id="latestPosts">{memo_card}{recent_cards}</div>
 </section>"""
 
     home_path = preview_dir / "home.html"
@@ -897,7 +880,7 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
-            hero_html=hero_html,
+            stickers=template_block(root, "stickers"),
             main_html=home_main,
         ),
         encoding="utf-8",
@@ -952,6 +935,7 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
+            stickers=template_block(root, "stickers"),
             main_html=study_main,
         ),
         encoding="utf-8",
@@ -1070,6 +1054,7 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
+            stickers=template_block(root, "stickers"),
             top_bar_html=reading_progress_html,
             main_html=post_main,
             extra_jsonld=f'<script type="application/ld+json">{blog_posting_ld}</script>',
@@ -1114,6 +1099,7 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
+            stickers=template_block(root, "stickers"),
             main_html=rss_main,
         ),
         encoding="utf-8",

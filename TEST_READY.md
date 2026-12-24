@@ -27,8 +27,8 @@
 | F2 — Scope-Correct SEO & SSR Architecture | 5+ | 5+ | ✓ | ✓ |
 | F3 — Non-Neon Editorial Light & Dark Theme | 5+ | 5+ | ✓ | ✓ |
 | F4 — Sticky Header, Nav & Search Popover | 5+ | 5+ | ✓ | ✓ |
-| F5 — Hero Banner with 3D Architectural Stage | 5+ | 5+ | ✓ | ✓ |
-| F6 — 2-Column Layout & Sidebar Widgets (10 UI Fixes) | 5+ | 5+ | ✓ | ✓ |
+| F5 — Scrapbook Cover & Collage | 5+ | 5+ | ✓ | ✓ |
+| F6 — Collage Layout & Blog Notes | 5+ | 5+ | ✓ | ✓ |
 | F7 — Study Space (`공부`) & 3D Flashcards | 5+ | 5+ | ✓ | ✓ |
 | F8 — 3D Card Tilt, Matte Sheen & Scroll Reveals | 5+ | 5+ | ✓ | ✓ |
 | F9 — Single Post View & Reader Utilities | 5+ | 5+ | ✓ | ✓ |

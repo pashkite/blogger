@@ -1,67 +1,58 @@
 /* ==========================================================================
    PAshKite의 잡동사니 — Design Tokens
-   잡동사니 서랍: 칠판 초록 · 연필 노랑 · 지우개 분홍. 다크 모드는 칠판.
+   다꾸 노트: 모눈종이에 사진과 메모를 테이프로 붙인다. 다크 모드는 밤색 노트.
    ========================================================================== */
 
 :root,
 html[data-theme="light"] {
   color-scheme: light;
 
-  /* Surfaces */
-  --bg-canvas: #FFFFFF;
+  /* 모눈종이와 그 위의 종이 */
+  --bg-canvas: #EAF0FB;
+  --grid-line: #D3DEF3;
   --bg-surface: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-recessed: #EDF3EF;
-  --bg-header: #FFFFFF;
-  --bg-code: #EDF3EF;
+  --bg-recessed: #F1F4FB;
+  --bg-code: #F1F4FB;
 
-  /* Ink */
-  --text-primary: #16231D;
-  --text-secondary: #44534B;
-  --text-muted: #5A6961;
+  --text-primary: #2E2B45;
+  --text-secondary: #55516F;
+  --text-muted: #625E7D;
   --text-on-accent: #FFFFFF;
 
-  /* Accents */
-  --accent-primary: #1F5C45;
-  --accent-primary-hover: #174634;
-  --accent-primary-soft: #DFECE5;
-  --accent-primary-text: #1F5C45;
-  --accent-secondary: #8F2F3A;
-  --accent-secondary-soft: #FBE3E0;
+  /* 파란 볼펜, 분홍 펜 */
+  --accent-primary: #2F4FA8;
+  --accent-primary-hover: #243E87;
+  --accent-primary-soft: #E3EAFB;
+  --accent-primary-text: #2F4FA8;
+  --accent-secondary: #A02E50;
+  --accent-secondary-soft: #FFE1E8;
 
-  /* Drawer */
-  --drawer-front: #1F5C45;
-  --drawer-wall: #123B2B;
-  --drawer-floor: #3A7F64;
-  --cell-green: #DCEBE3;
-  --cell-yellow: #FCEBB6;
-  --cell-pink: #FADAD6;
-  --cell-blue: #DAE6F6;
+  /* 색지, 형광펜, 마스킹 테이프 */
+  --note-yellow: #FFF0A6;
+  --note-pink: #FFD3DC;
+  --note-green: #CDEED2;
+  --note-purple: #E0D5F9;
+  --marker: #FFE07A;
+  --tape-pink: rgba(247, 160, 182, 0.85);
+  --tape-green: rgba(150, 213, 168, 0.85);
+  --tape-yellow: rgba(255, 214, 110, 0.88);
 
-  --border-hairline: #DCE5E0;
-  --border-strong: #A9BAB1;
-  --shadow-md: 0 10px 24px rgba(22, 35, 29, 0.14);
-  --shadow-lg: 0 20px 44px rgba(22, 35, 29, 0.22);
-  --sheen-color: rgba(255, 255, 255, 0.35);
+  --border-hairline: #DFE5F2;
+  --border-strong: #A9B3CE;
+  --shadow-paper: 0 3px 9px rgba(46, 43, 69, 0.18);
+  --shadow-lg: 0 16px 40px rgba(46, 43, 69, 0.26);
+  --sheen-color: rgba(255, 255, 255, 0.3);
 
-  /* Stationery objects keep their colour in both themes */
-  --pencil: #F6C63C;
-  --eraser: #F3B3AE;
-  --chalk: #F7FBF8;
-  --ink: #16231D;
-
-  /* Typography */
-  --font-display: "Do Hyeon", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-hand: "Gaegu", "Yomogi", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", cursive;
   --font-sans: "IBM Plex Sans KR", "IBM Plex Sans JP", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Hiragino Sans", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Layout & radii: 큰 통은 둥글게, 라벨은 각지게 */
-  --header-height: 64px;
-  --max-width: 1200px;
-  --sidebar-width: 272px;
+  --max-width: 1180px;
+  --cover-height: 0px;
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 14px;
+  --radius-pill: 999px;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -69,38 +60,39 @@ html[data-theme="light"] {
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-canvas: #16241E;
-  --bg-surface: #1D2F27;
-  --bg-card: #1D2F27;
-  --bg-recessed: #22382E;
-  --bg-header: #16241E;
-  --bg-code: #101B16;
+  --bg-canvas: #1E2136;
+  --grid-line: #292D47;
+  --bg-surface: #2C304B;
+  --bg-card: #2C304B;
+  --bg-recessed: #363B59;
+  --bg-code: #20233A;
 
-  --text-primary: #EEF4EF;
-  --text-secondary: #BFCDC5;
-  --text-muted: #9DAFA5;
-  --text-on-accent: #16231D;
+  --text-primary: #F1F0FA;
+  --text-secondary: #C9C7DE;
+  --text-muted: #B3B1CC;
+  --text-on-accent: #2E2B45;
 
-  --accent-primary: #F6C63C;
-  --accent-primary-hover: #FAD76C;
-  --accent-primary-soft: #35452F;
-  --accent-primary-text: #F6C63C;
-  --accent-secondary: #F3B3AE;
-  --accent-secondary-soft: #45332F;
+  --accent-primary: #FFD978;
+  --accent-primary-hover: #FFE5A3;
+  --accent-primary-soft: #46466A;
+  --accent-primary-text: #FFD978;
+  --accent-secondary: #FFB6C6;
+  --accent-secondary-soft: #573C55;
 
-  --drawer-front: #1F4A39;
-  --drawer-wall: #0D1D16;
-  --drawer-floor: #356E57;
-  --cell-green: #28483A;
-  --cell-yellow: #4A4425;
-  --cell-pink: #4B3533;
-  --cell-blue: #2B3F50;
+  --note-yellow: #5B5230;
+  --note-pink: #63404F;
+  --note-green: #35543F;
+  --note-purple: #4B4170;
+  --marker: #7B6424;
+  --tape-pink: rgba(205, 115, 140, 0.8);
+  --tape-green: rgba(98, 158, 116, 0.8);
+  --tape-yellow: rgba(196, 157, 66, 0.82);
 
-  --border-hairline: #2F463B;
-  --border-strong: #567264;
-  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.36);
-  --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.5);
-  --sheen-color: rgba(255, 255, 255, 0.08);
+  --border-hairline: #40456A;
+  --border-strong: #6A7099;
+  --shadow-paper: 0 3px 9px rgba(8, 9, 20, 0.4);
+  --shadow-lg: 0 16px 40px rgba(8, 9, 20, 0.55);
+  --sheen-color: rgba(255, 255, 255, 0.06);
 }
 
 /* Unified Button System */
@@ -111,7 +103,7 @@ html[data-theme="dark"] {
   gap: 0.45rem;
   min-height: 40px;
   padding: 0.55rem 1.2rem;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
   font-family: var(--font-sans);
   font-size: 0.92rem;
@@ -124,7 +116,7 @@ html[data-theme="dark"] {
 }
 
 .btn-pill {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
 }
 
 .btn-sm {
@@ -165,7 +157,7 @@ html[data-theme="dark"] {
   width: 38px;
   height: 38px;
   padding: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   border: 0;
   background-color: transparent;
   color: var(--text-primary);

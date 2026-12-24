@@ -105,7 +105,7 @@ def _compute_effective_bg(page: Any, handle: Any) -> tuple[int, int, int]:
     5,
     "FIX3",
     "T5_FIX3_01",
-    "Fix 1 preserved: 4 study links point to study guide and zero standalone 공부 label link",
+    "Fix 1 preserved: both study links point to study guide and zero standalone 공부 label link",
     needs_browser=False,
 )
 def t5_fix3_01(h: E2EHarness) -> None:
@@ -116,8 +116,6 @@ def t5_fix3_01(h: E2EHarness) -> None:
         matched = {
             "nav_trigger": False,
             "dropdown_all": False,
-            "header_cta": False,
-            "hero_cta": False,
         }
         study_guide_anchors = 0
         for a in root.findall(".//xhtml:a", NS):
@@ -132,17 +130,11 @@ def t5_fix3_01(h: E2EHarness) -> None:
             if "dropdown-item" in cls and "학습 공간 전체" in text:
                 assert href == STUDY_GUIDE_URL, f"{label}: dropdown 학습 공간 전체 href={href!r}"
                 matched["dropdown_all"] = True
-            if "header-study-cta" in cls:
-                assert href == STUDY_GUIDE_URL, f"{label}: header-study-cta href={href!r}"
-                matched["header_cta"] = True
-            if "btn-primary" in cls and "학습 공간 들어가기" in text:
-                assert href == STUDY_GUIDE_URL, f"{label}: hero CTA href={href!r}"
-                matched["hero_cta"] = True
 
         missing = [k for k, v in matched.items() if not v]
         assert not missing, f"{label}: missing expected study guide links: {missing}"
-        assert study_guide_anchors == 4, (
-            f"{label}: expected exactly 4 study guide links, found {study_guide_anchors}"
+        assert study_guide_anchors == 2, (
+            f"{label}: expected exactly 2 study guide links, found {study_guide_anchors}"
         )
 
 

@@ -4,168 +4,6 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Hero 3D Architectural Stage
-   -------------------------------------------------------------------------- */
-.hero-stage {
-  perspective: 1200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-scene {
-  position: relative;
-  width: 100%;
-  max-width: 540px;
-  aspect-ratio: 520 / 340;
-  transform-style: preserve-3d;
-  transform: rotateX(10deg) rotateY(-8deg);
-  transition: transform 280ms var(--ease-editorial);
-}
-
-.hero-layer {
-  position: absolute;
-}
-
-.hero-layer svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.hero-layer[data-depth="1"] {
-  inset: 0;
-  transform: translateZ(-30px);
-}
-
-.hero-layer[data-depth="2"] {
-  top: 13%;
-  left: 14%;
-  width: 34%;
-  transform: translateZ(6px);
-}
-
-.hero-layer[data-depth="3"] {
-  bottom: 9%;
-  left: 14%;
-  width: 41%;
-  transform: translateZ(18px);
-}
-
-.hero-layer[data-depth="4"] {
-  top: 5%;
-  right: 6%;
-  width: 29%;
-  transform: translateZ(34px);
-}
-
-/* 페이지가 열릴 때 서랍이 한 번 열린다 */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes drawerOpen {
-    from { transform: translateY(-42%); }
-    to { transform: none; }
-  }
-
-  .hero-stage {
-    animation: drawerOpen 900ms var(--ease-editorial) both;
-  }
-
-  .hero-stage.is-paused .hero-layer {
-    animation-play-state: paused;
-  }
-}
-
-.tray-wall { fill: var(--drawer-wall); }
-.tray-floor { fill: var(--drawer-floor); }
-.tray-shade { fill: rgba(9, 28, 20, 0.34); }
-
-.tray-label {
-  fill: var(--chalk);
-  font-family: var(--font-display);
-  font-size: 19px;
-}
-
-.obj-shadow { fill: rgba(9, 28, 20, 0.38); }
-.obj-paper { fill: var(--chalk); }
-.obj-ink { fill: var(--ink); }
-.obj-yellow { fill: var(--pencil); }
-.obj-pink { fill: var(--eraser); }
-.obj-blue { fill: #5B86C7; }
-.obj-red { fill: #C4505A; }
-.obj-screen { fill: #A9CDB9; }
-.obj-metal { fill: #C6D2CB; }
-.obj-wood { fill: #F3DDBB; }
-
-.obj-line,
-.obj-spine,
-.obj-stripe {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.5;
-}
-
-.obj-spine { opacity: 0.3; }
-.obj-stripe { opacity: 0.18; }
-
-.obj-key text {
-  fill: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 700;
-  text-anchor: middle;
-}
-
-.index-card {
-  position: relative;
-  aspect-ratio: 5 / 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  background-color: var(--chalk);
-  color: var(--ink);
-  box-shadow: 0 5px 10px rgba(9, 28, 20, 0.34);
-  transform: rotate(-5deg);
-}
-
-.index-card-back {
-  position: absolute;
-  inset: 0;
-  align-items: flex-end;
-  padding-right: 6%;
-  background-color: var(--eraser);
-  font-size: 0.9rem;
-  color: transparent;
-  transform: translate(17%, 7%) rotate(9deg);
-}
-
-/* 암기장 고리 구멍 */
-.index-card-front::before {
-  content: "";
-  position: absolute;
-  top: 9%;
-  left: 7%;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background-color: var(--drawer-floor);
-}
-
-.stage-heading {
-  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
-  font-weight: 700;
-  line-height: 1.15;
-}
-
-.stage-sub {
-  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
-  font-weight: 600;
-  color: #44534B;
-}
-
-/* --------------------------------------------------------------------------
    3D Interactive Card Tilt & Matte Specular Sheen
    -------------------------------------------------------------------------- */
 .card-sheen {
@@ -228,8 +66,9 @@
   position: absolute;
   inset: 0;
   padding: 1.15rem;
-  border-radius: var(--radius-md);
-  background-color: var(--cell-yellow);
+  border-radius: var(--radius-sm);
+  background-color: var(--note-yellow);
+  box-shadow: var(--shadow-paper);
   color: var(--text-primary);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -240,7 +79,7 @@
 
 .flashcard-back {
   transform: rotateY(180deg);
-  background-color: var(--cell-pink);
+  background-color: var(--note-pink);
 }
 
 .flashcard-badge {
@@ -251,7 +90,8 @@
 
 .flashcard-term,
 .flashcard-meaning {
-  font-size: 1.35rem;
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.35;
@@ -261,6 +101,33 @@
 .flashcard-example {
   font-size: 0.84rem;
   color: var(--text-secondary);
+}
+
+/* 메모지에 붙은 카드는 메모지 색을 그대로 쓴다 */
+.memo-card .flashcard-inner {
+  min-height: 150px;
+}
+
+.memo-card .flashcard-face {
+  padding: 0.8rem 0 0;
+  background-color: var(--note-yellow);
+  box-shadow: none;
+}
+
+.memo-card .flashcard-term,
+.memo-card .flashcard-meaning {
+  font-size: 2rem;
+}
+
+@media (max-width: 560px) {
+  .memo-card .flashcard-inner {
+    min-height: 190px;
+  }
+
+  .memo-card .flashcard-term,
+  .memo-card .flashcard-meaning {
+    font-size: 1.5rem;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -276,17 +143,10 @@
     scroll-behavior: auto !important;
   }
 
-  .hero-scene,
   [data-tilt],
   [data-reveal],
   html.motion-ready [data-reveal] {
     transform: none !important;
-    opacity: 1 !important;
-  }
-
-  .hero-stage,
-  .hero-layer {
-    animation: none !important;
     opacity: 1 !important;
   }
 
