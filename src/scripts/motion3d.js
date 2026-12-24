@@ -109,7 +109,7 @@
 
   function initCardTilt() {
     var cards = document.querySelectorAll('[data-tilt]');
-    var maxTilt = 5.5;
+    var maxTilt = 3;
 
     for (var i = 0; i < cards.length; i++) {
       (function (card) {
@@ -224,8 +224,8 @@
       }
       var nx = clamp(((lastX - rect.left) / rect.width) - 0.5, -0.5, 0.5);
       var ny = clamp(((lastY - rect.top) / rect.height) - 0.5, -0.5, 0.5);
-      var rx = 4 - (ny * 8);
-      var ry = -6 + (nx * 10);
+      var rx = 10 - (ny * 8);
+      var ry = -8 + (nx * 10);
       scene.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
     }
 
@@ -234,7 +234,7 @@
         global.cancelAnimationFrame(rafId);
         rafId = 0;
       }
-      scene.style.transform = 'rotateX(4deg) rotateY(-6deg)';
+      scene.style.transform = 'rotateX(10deg) rotateY(-8deg)';
     }
 
     hero.addEventListener('pointermove', function (e) {

@@ -48,7 +48,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "5분 읽기",
         "labels": ["공부-일본어-JLPT N5", "공부-일본어-문법", "공부-일본어-입문"],
-        "accent": "#3730A3",
+        "accent": "#1F5C45",
         "motif": "これ · それ",
     },
     {
@@ -60,7 +60,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "6분 읽기",
         "labels": ["블로그 운영", "블로그"],
-        "accent": "#B45309",
+        "accent": "#A23B45",
         "motif": "Blogger v3",
     },
     {
@@ -72,7 +72,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "4분 읽기",
         "labels": ["공부-일본어-JLPT N5", "공부-일본어-회화"],
-        "accent": "#4338CA",
+        "accent": "#2F5DA8",
         "motif": "はじめまして",
     },
     {
@@ -84,7 +84,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "7분 읽기",
         "labels": ["개발-웹-CSS", "개발-웹-디자인"],
-        "accent": "#3730A3",
+        "accent": "#1F5C45",
         "motif": "preserve-3d",
     },
     {
@@ -96,7 +96,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "4분 읽기",
         "labels": ["공부-일본어-JLPT N5", "공부-일본어-회화"],
-        "accent": "#4338CA",
+        "accent": "#2F5DA8",
         "motif": "おはよう",
     },
     {
@@ -108,7 +108,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "6분 읽기",
         "labels": ["개발-파이썬-자동화", "블로그 운영"],
-        "accent": "#B45309",
+        "accent": "#A23B45",
         "motif": "build.py",
     },
     {
@@ -120,7 +120,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "5분 읽기",
         "labels": ["공부-일본어-문자", "공부-일본어-입문"],
-        "accent": "#3730A3",
+        "accent": "#1F5C45",
         "motif": "あいうえお",
     },
     {
@@ -132,7 +132,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "5분 읽기",
         "labels": ["공부-일본어-JLPT N5", "공부-일본어-회화"],
-        "accent": "#4338CA",
+        "accent": "#2F5DA8",
         "motif": "コンビニ",
     },
     {
@@ -144,7 +144,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "4분 읽기",
         "labels": ["공부-일본어-JLPT N5", "공부-일본어-어휘"],
-        "accent": "#3730A3",
+        "accent": "#1F5C45",
         "motif": "ついたち",
     },
     {
@@ -156,7 +156,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "5분 읽기",
         "labels": ["공부-CS-접근성", "개발-웹-CSS", "개발-웹-접근성"],
-        "accent": "#3730A3",
+        "accent": "#1F5C45",
         "motif": "A11y · 3D",
     },
     {
@@ -164,11 +164,11 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "date": "2026-10-16",
         "published": "2026-10-16T09:50:00+09:00",
         "title": "[공지] PAshKite의 잡동사니 2026 테마 개편 및 학습 공간 오픈 안내",
-        "summary": "더 깔끔한 2단 편집 레이아웃과 일본어 3D 암기 플래시카드가 포함된 학습 공간을 새롭게 열었습니다.",
+        "summary": "더 깔끔한 2단 편집 레이아웃과 일본어 암기 카드가 포함된 학습 공간을 새롭게 열었습니다.",
         "url": "post.html",
         "read_time": "3분 읽기",
         "labels": ["공지", "블로그 운영"],
-        "accent": "#B45309",
+        "accent": "#A23B45",
         "motif": "Notice 2026",
     },
     {
@@ -180,56 +180,10 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "5분 읽기",
         "labels": ["독서-기록", "회고"],
-        "accent": "#B45309",
+        "accent": "#A23B45",
         "motif": "Daily Note",
     },
 ]
-
-MOCK_FLASHCARDS: list[dict[str, str]] = [
-    {
-        "badge": "JLPT N5 · 지시어",
-        "term": "これ · それ · あれ",
-        "reading": "코레 · 소레 · 아레",
-        "meaning": "이것 · 그것 · 저것",
-        "example": "これは 日本語の 本です。",
-    },
-    {
-        "badge": "JLPT N5 · 인사",
-        "term": "おはようございます",
-        "reading": "오하요- 고자이마스",
-        "meaning": "안녕하세요 (아침 인사)",
-        "example": "先生、おはようございます。",
-    },
-    {
-        "badge": "JLPT N5 · 회화",
-        "term": "はじめまして",
-        "reading": "하지메마시테",
-        "meaning": "처음 뵙겠습니다",
-        "example": "はじめまして、パシュカイトです。",
-    },
-    {
-        "badge": "JLPT N5 · 날짜",
-        "term": "ついたち · ふつか · みっか",
-        "reading": "츠이타치 · 후츠카 · 밋카",
-        "meaning": "1일 · 2일 · 3일",
-        "example": "四月 ついたちに 会いましょう。",
-    },
-    {
-        "badge": "JLPT N5 · 생활",
-        "term": "ふくろは いりません",
-        "reading": "후쿠로와 이리마센",
-        "meaning": "봉투는 필요 없습니다",
-        "example": "すみません、ふくろは いりません。",
-    },
-    {
-        "badge": "JLPT N5 · 쇼핑",
-        "term": "いくらですか",
-        "reading": "이쿠라데스카",
-        "meaning": "얼마입니까?",
-        "example": "この コーヒーは いくらですか。",
-    },
-]
-
 
 def make_svg_thumb(motif: str, accent: str, subtitle: str) -> str:
     """Create a crisp 16:10 offline inline SVG data URI thumbnail."""
@@ -237,11 +191,11 @@ def make_svg_thumb(motif: str, accent: str, subtitle: str) -> str:
     safe_sub = html.escape(subtitle)
     svg = (
         f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' width='640' height='400'>"
-        f"<rect width='640' height='400' fill='#EFECE6'/>"
-        f"<rect x='36' y='36' width='568' height='328' rx='20' fill='#FFFFFF' stroke='#DDDCE8' stroke-width='2'/>"
+        f"<rect width='640' height='400' fill='#EDF3EF'/>"
+        f"<rect x='36' y='36' width='568' height='328' rx='20' fill='#FFFFFF' stroke='#D5DFD9' stroke-width='2'/>"
         f"<rect x='68' y='72' width='120' height='10' rx='5' fill='{accent}' opacity='0.85'/>"
-        f"<text x='68' y='198' font-family='sans-serif' font-size='46' font-weight='800' fill='#161920'>{safe_motif}</text>"
-        f"<text x='68' y='252' font-family='sans-serif' font-size='22' font-weight='600' fill='#4E5565'>{safe_sub}</text>"
+        f"<text x='68' y='198' font-family='sans-serif' font-size='46' font-weight='800' fill='#16231D'>{safe_motif}</text>"
+        f"<text x='68' y='252' font-family='sans-serif' font-size='22' font-weight='600' fill='#44534B'>{safe_sub}</text>"
         f"<circle cx='530' cy='112' r='34' fill='{accent}' opacity='0.12'/>"
         f"<circle cx='530' cy='112' r='16' fill='{accent}' opacity='0.28'/>"
         f"</svg>"
@@ -252,6 +206,16 @@ def make_svg_thumb(motif: str, accent: str, subtitle: str) -> str:
 def parse_leaf_label(label: str) -> str:
     parts = [p.strip() for p in label.split("-") if p.strip()]
     return parts[-1] if parts else label
+
+
+def template_block(root: Path, name: str) -> str:
+    """Return the static markup between `<!-- name:start -->` and `<!-- name:end -->`
+    in src/template.xml, so previews show exactly what the theme ships."""
+    src = read_text(root / TEMPLATE_FILE)
+    m = re.search(rf"<!-- {re.escape(name)}:start.*?-->(.*?)<!-- {re.escape(name)}:end -->", src, re.S)
+    if m is None:
+        raise ValueError(f"Template block '{name}' not found in {TEMPLATE_FILE}")
+    return m.group(1).strip()
 
 
 def render_tag_list(labels: list[str], max_visible: int = 2) -> str:
@@ -574,7 +538,6 @@ def render_header(active_key: str) -> str:
     <div class="header-brand">
       <a class="brand-link" href="home.html">
         <span class="brand-title">PAshKite의 잡동사니</span>
-        <span class="brand-url">pashkite.blogspot.com</span>
       </a>
     </div>
 
@@ -608,12 +571,6 @@ def render_header(active_key: str) -> str:
     </nav>
 
     <div class="header-actions">
-      <label class="sr-only" for="langSelect">언어 선택</label>
-      <select class="lang-select" id="langSelect" aria-label="언어 선택">
-        <option value="ko" selected="selected">한국어</option>
-        <option value="ja">日本語</option>
-        <option value="en">English</option>
-      </select>
       <a class="btn btn-primary btn-sm header-study-cta" href="study.html"><span>학습 공간</span></a>
       <button class="icon-btn" type="button" id="themeToggleBtn" data-theme-toggle="true" aria-label="다크 모드 전환" aria-pressed="false">
         <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -672,7 +629,7 @@ def render_sidebar() -> str:
       </div>
     </div>
     <p class="profile-bio">개발과 프로젝트, 게임, 기록과 리뷰 등 좋아하는 것을 기록하는 개인 블로그입니다. 작은 기록들이 모여, 조금 더 나은 하루가 되기를 바랍니다.</p>
-    <a class="sidebar-link" href="rss.html">블로그 소개 · 구독 보기 →</a>
+    <a class="sidebar-link" href="rss.html">블로그 소개 · 구독 보기</a>
   </section>
 
   <section class="widget widget-categories" id="Label1">
@@ -704,7 +661,7 @@ def render_sidebar() -> str:
       <li class="tree-node"><div class="tree-row"><a class="tree-link" href="home.html#recentPosts">블로그 운영</a><span class="count-badge">2</span></div></li>
       <li class="tree-node"><div class="tree-row"><a class="tree-link" href="home.html#recentPosts">독서·기록</a><span class="count-badge">1</span></div></li>
     </ul>
-    <a class="sidebar-link" href="home.html#recentPosts">전체 글 보기 →</a>
+    <a class="sidebar-link" href="home.html#recentPosts">전체 글 보기</a>
   </section>
 
   <section class="widget widget-popular" id="PopularPosts1">
@@ -775,7 +732,8 @@ def render_overlays_and_footer() -> str:
 def render_post_card(post: dict[str, Any], card_class: str = "post-card") -> str:
     thumb = make_svg_thumb(post["motif"], post["accent"], parse_leaf_label(post["labels"][0]))
     labels_attr = html.escape(",".join(post["labels"]))
-    return f"""<article class="{card_class}" data-tilt="true" data-reveal="true" data-post-id="{post['id']}" data-labels="{labels_attr}" data-category="{labels_attr}" tabindex="0">
+    tilt = "" if card_class == "post-card" else ' data-tilt="true"'
+    return f"""<article class="{card_class}"{tilt} data-reveal="true" data-post-id="{post['id']}" data-labels="{labels_attr}" data-category="{labels_attr}" tabindex="0">
   <div class="card-sheen" aria-hidden="true"></div>
   <a class="card-thumb" href="{post['url']}">
     <img src="{thumb}" alt="{html.escape(post['title'])}" loading="lazy" />
@@ -819,12 +777,16 @@ def wrap_preview_page(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <meta id="metaThemeColor" name="theme-color" content="#F7F6FC" />
+  <meta id="metaThemeColor" name="theme-color" content="#FFFFFF" />
   <title>{html.escape(title)}</title>
   <script type="application/ld+json">{website_ld}</script>
   {extra_jsonld}
   <script>
-  (function(){{try{{var t=localStorage.getItem('pk-theme');if(t==='dark'){{document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0F111A');}}}}catch(e){{}}}})();
+  (function(){{try{{var t=localStorage.getItem('pk-theme');if(t==='dark'){{document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#16241E');}}}}catch(e){{}}}})();
+  </script>
+  <script>
+  /* Web fonts only when a person opens the file directly; the E2E server stays offline. */
+  if(location.protocol==='file:'){{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+JP:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap';document.head.appendChild(l);}}
   </script>
   <style id="pk-theme-styles">
 {css_bundle}
@@ -862,42 +824,20 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
     hero_html = """<section class="hero-section" id="heroSection" aria-label="블로그 소개 배너">
   <div class="hero-inner">
     <div class="hero-copy">
-      <span class="hero-badge">PAshKite의 잡동사니</span>
       <h1 class="hero-title">기록이 쌓이고,<br />배움이 이어지는 공간.</h1>
       <p class="hero-desc">개발·프로젝트, 공부, 게임, 기록, 리뷰를 남기는 개인 블로그이자, 그림·외국어·자격증 공부를 정리하는 작은 학습 공간입니다.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="study.html">학습 공간 들어가기 →</a>
+        <a class="btn btn-primary" href="study.html">학습 공간 들어가기</a>
         <a class="btn btn-secondary" href="#recentPosts">최신 글 보기</a>
       </div>
     </div>
-    <div class="hero-stage" aria-label="3D 학습 및 기록 요약 스테이지">
-      <div class="hero-scene" data-hero-scene="true">
-        <div class="hero-layer hero-layer-base" data-depth="1">
-          <span class="stage-label">EDITORIAL ARCHIVE · 2026</span>
-        </div>
-        <div class="hero-layer hero-layer-main" data-depth="2">
-          <span class="stage-chip">JLPT N5 · 일본어 노트</span>
-          <strong class="stage-heading">これ · それ · あれ</strong>
-          <p class="stage-sub">지시어 핵심 정리 &amp; 3D 암기 카드</p>
-          <div class="stage-progress"><span style="width: 72%"></span></div>
-        </div>
-        <div class="hero-layer hero-layer-accent" data-depth="3">
-          <span class="stage-chip stage-chip-warm">개발 · 웹 CSS</span>
-          <code class="stage-code">transform-style: preserve-3d;</code>
-        </div>
-        <div class="hero-layer hero-layer-float" data-depth="4">
-          <span class="stage-stat-num">12</span>
-          <span class="stage-stat-label">누적 기록 · 4개 트랙</span>
-        </div>
-      </div>
-    </div>
+    __HERO_STAGE__
   </div>
-</section>"""
+</section>""".replace("__HERO_STAGE__", template_block(root, "hero-stage"))
 
     categories_html = """<section class="section-block categories-section" id="categories" data-reveal="true">
   <div class="section-head">
     <h2 class="section-title">주요 카테고리</h2>
-    <p class="section-hint">주제별로 정리된 기록을 둘러보세요.</p>
   </div>
   <div class="category-grid">
     <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="study.html">
@@ -944,7 +884,6 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
 <section class="section-block recent-section" id="recentPosts" data-reveal="true">
   <div class="section-head">
     <h2 class="section-title">최신 글</h2>
-    <p class="section-hint">주목할 만한 글과 중복되지 않는 최근 기록입니다.</p>
   </div>
   <div class="post-grid" id="latestPosts">{recent_cards}</div>
 </section>"""
@@ -966,27 +905,6 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
     generated.append(home_path)
 
     # 2. preview/study.html
-    flashcards_html = []
-    for fc in MOCK_FLASHCARDS:
-        flashcards_html.append(
-            f"""<div class="flashcard-scene">
-  <button class="flashcard-inner" type="button" aria-pressed="false" aria-label="플래시카드 뒤집기: {html.escape(fc['term'])}">
-    <span class="flashcard-face flashcard-front">
-      <span class="flashcard-badge">{html.escape(fc['badge'])}</span>
-      <strong class="flashcard-term">{html.escape(fc['term'])}</strong>
-      <span class="flashcard-reading">{html.escape(fc['reading'])}</span>
-      <span class="flashcard-cue">뜻 보기 ↻</span>
-    </span>
-    <span class="flashcard-face flashcard-back">
-      <span class="flashcard-badge">의미 &amp; 예문</span>
-      <strong class="flashcard-meaning">{html.escape(fc['meaning'])}</strong>
-      <span class="flashcard-example">{html.escape(fc['example'])}</span>
-      <span class="flashcard-cue">앞면으로 ↺</span>
-    </span>
-  </button>
-</div>"""
-        )
-
     study_posts = [p for p in MOCK_POSTS if any(lbl.startswith("공부-") for lbl in p["labels"])]
     study_cards = "".join(render_post_card(p, "study-card") for p in study_posts)
 
@@ -1012,10 +930,10 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
 
 <section class="section-block flashcard-section" data-reveal="true" aria-labelledby="flashcardTitle">
   <div class="section-head">
-    <h2 class="section-title" id="flashcardTitle">3D 암기 플래시카드</h2>
-    <p class="section-hint">카드를 클릭하거나 Enter / Space 키로 뒤집어 뜻을 확인하세요.</p>
+    <h2 class="section-title" id="flashcardTitle">암기 카드</h2>
+    <p class="section-hint">카드를 누르면 뜻이 보입니다.</p>
   </div>
-  <div class="flashcard-grid">{"".join(flashcards_html)}</div>
+  {template_block(root, "flashcards")}
 </section>
 
 <section class="section-block study-posts-section" data-reveal="true">
@@ -1042,8 +960,8 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
 
     # 3. preview/post.html
     post0 = MOCK_POSTS[0]
-    fig1 = make_svg_thumb("これ · それ · あれ", "#3730A3", "화자·청자 거리 도식")
-    fig2 = make_svg_thumb("preserve-3d", "#B45309", "3D 카드 깊이 레이어")
+    fig1 = make_svg_thumb("これ · それ · あれ", "#1F5C45", "화자·청자 거리 도식")
+    fig2 = make_svg_thumb("preserve-3d", "#A23B45", "3D 카드 깊이 레이어")
     related_cards = "".join(render_post_card(p, "post-card") for p in MOCK_POSTS[2:5])
 
     blog_posting_ld = safe_json_for_script(

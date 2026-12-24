@@ -8,7 +8,6 @@
    -------------------------------------------------------------------------- */
 .hero-stage {
   perspective: 1200px;
-  min-height: 290px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,78 +16,59 @@
 .hero-scene {
   position: relative;
   width: 100%;
-  max-width: 440px;
-  height: 270px;
+  max-width: 540px;
+  aspect-ratio: 520 / 340;
   transform-style: preserve-3d;
-  transform: rotateX(4deg) rotateY(-6deg);
+  transform: rotateX(10deg) rotateY(-8deg);
   transition: transform 280ms var(--ease-editorial);
-  will-change: transform;
 }
 
 .hero-layer {
   position: absolute;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
-  background-color: var(--bg-card);
-  box-shadow: var(--shadow-md);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+}
+
+.hero-layer svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 .hero-layer[data-depth="1"] {
-  inset: 14px 12px 14px 12px;
-  padding: 1rem 1.2rem;
-  background-color: var(--bg-recessed);
-  transform: translateZ(-36px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  inset: 0;
+  transform: translateZ(-30px);
 }
 
 .hero-layer[data-depth="2"] {
-  top: 26px;
-  left: 24px;
-  right: 48px;
-  padding: 1.15rem 1.25rem;
-  transform: translateZ(0px);
+  top: 13%;
+  left: 14%;
+  width: 34%;
+  transform: translateZ(6px);
 }
 
 .hero-layer[data-depth="3"] {
-  bottom: 24px;
-  left: 16px;
-  padding: 0.75rem 1rem;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transform: translate3d(0, 0, 28px);
+  bottom: 9%;
+  left: 14%;
+  width: 41%;
+  transform: translateZ(18px);
 }
 
 .hero-layer[data-depth="4"] {
-  top: 12px;
-  right: 8px;
-  padding: 0.85rem 1rem;
-  text-align: right;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transform: translate3d(0, 0, 56px);
+  top: 5%;
+  right: 6%;
+  width: 29%;
+  transform: translateZ(34px);
 }
 
+/* 페이지가 열릴 때 서랍이 한 번 열린다 */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes heroLayerDrift3 {
-    from { transform: translate3d(0, 0, 28px); }
-    to { transform: translate3d(0, 4px, 28px); }
+  @keyframes drawerOpen {
+    from { transform: translateY(-42%); }
+    to { transform: none; }
   }
 
-  @keyframes heroLayerDrift4 {
-    from { transform: translate3d(0, 0, 56px); }
-    to { transform: translate3d(0, -4px, 56px); }
-  }
-
-  .hero-layer[data-depth="3"] {
-    animation: heroLayerDrift3 7s ease-in-out infinite alternate;
-  }
-
-  .hero-layer[data-depth="4"] {
-    animation: heroLayerDrift4 7s ease-in-out infinite alternate;
+  .hero-stage {
+    animation: drawerOpen 900ms var(--ease-editorial) both;
   }
 
   .hero-stage.is-paused .hero-layer {
@@ -96,74 +76,93 @@
   }
 }
 
-.stage-label {
+.tray-wall { fill: var(--drawer-wall); }
+.tray-floor { fill: var(--drawer-floor); }
+.tray-shade { fill: rgba(9, 28, 20, 0.34); }
+
+.tray-label {
+  fill: var(--chalk);
+  font-family: var(--font-display);
+  font-size: 19px;
+}
+
+.obj-shadow { fill: rgba(9, 28, 20, 0.38); }
+.obj-paper { fill: var(--chalk); }
+.obj-ink { fill: var(--ink); }
+.obj-yellow { fill: var(--pencil); }
+.obj-pink { fill: var(--eraser); }
+.obj-blue { fill: #5B86C7; }
+.obj-red { fill: #C4505A; }
+.obj-screen { fill: #A9CDB9; }
+.obj-metal { fill: #C6D2CB; }
+.obj-wood { fill: #F3DDBB; }
+
+.obj-line,
+.obj-spine,
+.obj-stripe {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.obj-spine { opacity: 0.3; }
+.obj-stripe { opacity: 0.18; }
+
+.obj-key text {
+  fill: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-
-.stage-chip {
-  display: inline-block;
-  padding: 0.16rem 0.55rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--accent-primary-soft);
-  color: var(--accent-primary-text);
-  font-size: 0.72rem;
+  font-size: 15px;
   font-weight: 700;
-  margin-bottom: 0.45rem;
+  text-anchor: middle;
 }
 
-.stage-chip-warm {
-  background-color: var(--accent-secondary-soft);
-  color: var(--accent-secondary);
+.index-card {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background-color: var(--chalk);
+  color: var(--ink);
+  box-shadow: 0 5px 10px rgba(9, 28, 20, 0.34);
+  transform: rotate(-5deg);
+}
+
+.index-card-back {
+  position: absolute;
+  inset: 0;
+  align-items: flex-end;
+  padding-right: 6%;
+  background-color: var(--eraser);
+  font-size: 0.9rem;
+  color: transparent;
+  transform: translate(17%, 7%) rotate(9deg);
+}
+
+/* 암기장 고리 구멍 */
+.index-card-front::before {
+  content: "";
+  position: absolute;
+  top: 9%;
+  left: 7%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--drawer-floor);
 }
 
 .stage-heading {
-  display: block;
-  font-size: 1.12rem;
-  font-weight: 800;
-  margin-bottom: 0.2rem;
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .stage-sub {
-  margin: 0 0 0.6rem;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.stage-progress {
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-recessed);
-  overflow: hidden;
-}
-
-.stage-progress span {
-  display: block;
-  height: 100%;
-  background-color: var(--accent-primary);
-  border-radius: var(--radius-pill);
-}
-
-.stage-code {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--text-primary);
-}
-
-.stage-stat-num {
-  display: block;
-  font-size: 1.45rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--accent-primary);
-}
-
-.stage-stat-label {
-  font-size: 0.72rem;
-  color: var(--text-muted);
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  font-weight: 600;
+  color: #44534B;
 }
 
 /* --------------------------------------------------------------------------
@@ -180,15 +179,11 @@
     will-change: transform;
   }
 
-  [data-tilt]:hover {
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-md);
-  }
-
   .card-sheen {
     display: block;
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     pointer-events: none;
     opacity: 0;
     transition: opacity 220ms ease;
@@ -210,7 +205,7 @@
 .flashcard-inner {
   position: relative;
   width: 100%;
-  min-height: 196px;
+  min-height: 184px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -234,9 +229,8 @@
   inset: 0;
   padding: 1.15rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
-  background-color: var(--bg-card);
-  box-shadow: var(--shadow-sm);
+  background-color: var(--cell-yellow);
+  color: var(--text-primary);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   display: flex;
@@ -246,19 +240,19 @@
 
 .flashcard-back {
   transform: rotateY(180deg);
-  background-color: var(--bg-recessed);
+  background-color: var(--cell-pink);
 }
 
 .flashcard-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .flashcard-term,
 .flashcard-meaning {
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-size: 1.35rem;
+  font-weight: 700;
   color: var(--text-primary);
   line-height: 1.35;
 }
@@ -267,61 +261,6 @@
 .flashcard-example {
   font-size: 0.84rem;
   color: var(--text-secondary);
-}
-
-.flashcard-cue {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-/* --------------------------------------------------------------------------
-   SSR-Safe 3D Scroll Reveal
-   -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  html.motion-ready [data-reveal] {
-    opacity: 0;
-    transform: translate3d(0, 18px, -24px) rotateX(4deg);
-    transition: opacity 480ms ease, transform 480ms var(--ease-editorial);
-  }
-
-  html.motion-ready [data-reveal].is-revealed {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-stage {
-    min-height: 268px;
-  }
-
-  .hero-scene {
-    height: 268px;
-  }
-
-  .hero-layer[data-depth="2"] {
-    top: 64px;
-    left: 14px;
-    right: 24px;
-    padding: 0.9rem 1rem;
-  }
-
-  .hero-layer[data-depth="3"] {
-    bottom: 12px;
-    left: 10px;
-    padding: 0.55rem 0.85rem;
-  }
-
-  .hero-layer[data-depth="4"] {
-    top: 6px;
-    right: 6px;
-    padding: 0.45rem 0.7rem;
-  }
-
-  .hero-layer[data-depth="4"] .stage-stat-num {
-    font-size: 1.15rem;
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -345,6 +284,7 @@
     opacity: 1 !important;
   }
 
+  .hero-stage,
   .hero-layer {
     animation: none !important;
     opacity: 1 !important;

@@ -6,8 +6,8 @@
 
   var THEME_KEY = 'pk-theme';
   var THEME_COLORS = {
-    light: '#F7F6FC',
-    dark: '#0F111A'
+    light: '#FFFFFF',
+    dark: '#16241E'
   };
 
   function createLookup(keys) {
@@ -1031,7 +1031,7 @@
   }
 
   global.PKTheme = {
-    version: '1.0.0',
+    version: '2.0.0',
     setTheme: setTheme,
     sanitizeHtml: sanitizeHtml,
     parseHierarchicalLabel: parseHierarchicalLabel,
