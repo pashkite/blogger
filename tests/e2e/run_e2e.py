@@ -29,6 +29,7 @@ from tests.e2e import test_tier2_boundaries  # noqa: F401, E402
 from tests.e2e import test_tier3_combinations  # noqa: F401, E402
 from tests.e2e import test_tier4_journeys  # noqa: F401, E402
 from tests.e2e import test_tier5_adversarial  # noqa: F401, E402
+from tests.e2e import test_subway_skin  # noqa: F401, E402
 from tests.e2e import test_fix3_regressions  # noqa: F401, E402
 
 

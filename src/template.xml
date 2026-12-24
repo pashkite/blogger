@@ -4,6 +4,7 @@
       b:defaultwidgetversion='2'
       b:layoutsVersion='3'
       b:responsive='true'
+      data-skin='note'
       data-theme='light'
       expr:data-page-type='data:view.isHomepage ? &quot;home&quot; : (data:view.isPost ? &quot;post&quot; : (data:view.isPage ? &quot;page&quot; : (data:view.isArchive ? &quot;archive&quot; : (data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot; ? &quot;study&quot; : (data:view.isSearch ? &quot;search&quot; : &quot;home&quot;)))))'
       expr:dir='data:blog.languageDirection'
@@ -136,19 +137,30 @@
         <b:section class='header-section' id='header-section' maxwidgets='1' showaddelement='no'>
           <b:widget id='Header1' locked='true' title='PAshKite의 잡동사니 (Header)' type='Header' version='2' visible='true'>
             <b:includable id='main'>
+<!-- skin:note -->
               <!-- 블로그 이름은 탭 제목과 블로그 소개 메모에 나온다. 표지에는 이 문구만 쓴다. -->
               <b:if cond='data:view.isHomepage'>
                 <h1 class='cover-title'><span>기록이 쌓이고,</span> <span>배움이 이어지는 공간</span></h1>
               </b:if>
+<!-- /skin:note -->
+<!-- skin:subway -->
+              <b:if cond='data:view.isHomepage'>
+                <h1 class='cover-title'>기록이 쌓이고, 배움이 이어지는 공간</h1>
+              <b:else/>
+                <a class='cover-title' expr:href='data:blog.homepageUrl'>기록이 쌓이고, 배움이 이어지는 공간</a>
+              </b:if>
+<!-- /skin:subway -->
             </b:includable>
           </b:widget>
         </b:section>
+<!-- skin:note -->
         <!-- stickers:start -->
         <div aria-hidden='true' class='header-stickers'>
           <svg class='sticker sticker-star' focusable='false' viewBox='0 0 90 90'><path d='M45 8l11 24 26 3-19 18 5 26-23-13-23 13 5-26L8 35l26-3z' fill='#FFD04F' stroke='#FFFFFF' stroke-linejoin='round' stroke-width='6'/><path d='M37 43v5M53 43v5M39 55q6 6 12 0' fill='none' stroke='#33304A' stroke-linecap='round' stroke-width='3'/></svg>
           <svg class='sticker sticker-cup' focusable='false' viewBox='0 0 90 90'><path d='M16 34h48v26a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16zM64 40h6a9 9 0 0 1 0 20h-6' fill='#F68FA8' stroke='#FFFFFF' stroke-linejoin='round' stroke-width='6'/><path d='M30 25q-5-6 0-13M45 25q-5-6 0-13' fill='none' stroke='#8A86A5' stroke-linecap='round' stroke-width='4'/></svg>
         </div>
         <!-- stickers:end -->
+<!-- /skin:note -->
       </div>
 
       <nav aria-label='주 메뉴' class='primary-nav' id='primaryNav'>
@@ -180,7 +192,6 @@
                   </b:loop>
                 </div>
               </div>
-              <a class='nav-link' data-nav-key='rss' href='/p/rss.html'>새 글 구독</a>
             </b:includable>
           </b:widget>
         </b:section>
@@ -288,13 +299,16 @@
                   </div>
                 </div>
               <b:elseif cond='data:view.isHomepage'/>
+<!-- skin:note -->
                 <section class='section-block categories-section' data-reveal='true' id='categories'>
                   <div class='section-head'>
                     <h2 class='section-title'>주요 카테고리</h2>
                   </div>
                   <div class='category-grid'/>
                 </section>
+<!-- /skin:note -->
 
+<!-- skin:note -->
                 <b:if cond='data:posts.size gte 3'>
                   <section class='section-block featured-section' data-reveal='true' id='featuredPosts'>
                     <h2 class='sr-only'>새로 붙인 글</h2>
@@ -309,6 +323,26 @@
                     </div>
                   </section>
                 </b:if>
+<!-- /skin:note -->
+<!-- skin:subway -->
+                <b:if cond='not data:posts.empty'>
+                  <section aria-label='최신 글' class='station-sign'>
+                    <b:loop index='idx' values='data:posts' var='post'>
+                      <b:if cond='data:idx == 0'>
+                        <h2 class='sign-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                      </b:if>
+                    </b:loop>
+                    <div class='sign-bar'>
+                      <span class='sign-now'>최신 글</span>
+                      <b:loop index='idx' values='data:posts' var='post'>
+                        <b:if cond='data:idx == 1'>
+                          <a class='sign-next' expr:href='data:post.url'><data:post.title/></a>
+                        </b:if>
+                      </b:loop>
+                    </div>
+                  </section>
+                </b:if>
+<!-- /skin:subway -->
               </b:if>
 
               <section class='section-block recent-section' data-reveal='true' id='recentPosts'>
@@ -323,12 +357,14 @@
                   </div>
                 <b:else/>
                   <div expr:class='(data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot;) ? &quot;study-grid&quot; : &quot;post-grid&quot;' id='latestPosts'>
+<!-- skin:note -->
                     <b:if cond='data:view.isHomepage'>
                       <div class='memo-card'>
                         <h3 class='memo-title'>오늘 외울 말</h3>
                         <b:include name='flashcardDeck'/>
                       </div>
                     </b:if>
+<!-- /skin:note -->
                     <b:loop index='idx' values='data:posts' var='post'>
                       <b:if cond='data:view.isHomepage and data:posts.size gte 3'>
                         <b:if cond='data:idx gte 2'>
@@ -694,7 +730,6 @@
                   개발과 프로젝트, 공부, 기록과 리뷰를 남기는 개인 블로그입니다.
                 </b:if>
               </p>
-              <a class='sidebar-link' href='/p/rss.html'>새 글 구독 보기</a>
             </section>
           </b:includable>
         </b:widget>
@@ -772,8 +807,6 @@
         <a href='https://pashkite.blogspot.com/p/blog-page.html'>개인정보처리방침</a>
         <span aria-hidden='true' class='footer-sep'>·</span>
         <a href='https://pashkite.blogspot.com/p/blog-page_513.html'>연락처</a>
-        <span aria-hidden='true' class='footer-sep'>·</span>
-        <a href='/feeds/posts/default?alt=rss&amp;redirect=false'>RSS 피드</a>
       </nav>
     </div>
     <b:section class='footer-section' id='footer-section' showaddelement='yes'/>

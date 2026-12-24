@@ -28,7 +28,17 @@ JS_FILES = [
 ]
 
 TEMPLATE_FILE = "src/template.xml"
-OUTPUT_THEME = "bloggerTheme"
+
+# One template, two themes. "note" is 다꾸 노트, "subway" is 전철 노선도.
+SKINS: dict[str, dict[str, Any]] = {
+    "note": {"output": "bloggerTheme", "preview": "preview", "css": [], "js": []},
+    "subway": {
+        "output": "bloggerThemeSubway",
+        "preview": "preview/subway",
+        "css": ["src/styles/subway.css"],
+        "js": ["src/scripts/subway.js"],
+    },
+}
 CSS_MARKER = "/*__INLINE_CSS__*/"
 JS_MARKER = "/*__INLINE_JS__*/"
 
@@ -241,6 +251,27 @@ def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def skin_template(src: str, skin: str) -> str:
+    """Keep the `<!-- skin:NAME -->` blocks of one skin and drop the others."""
+
+    def pick(m: re.Match[str]) -> str:
+        return m.group(2) if m.group(1) == skin else ""
+
+    out = re.sub(r"<!-- skin:(\w+) -->\n(.*?)<!-- /skin:\1 -->\n", pick, src, flags=re.S)
+    if "skin:" in out:
+        raise ValueError("Unbalanced skin markers in " + TEMPLATE_FILE)
+    out = out.replace("data-skin='note'", f"data-skin='{skin}'")
+    if skin == "subway":
+        # The note home pulls two posts into a lead section; the subway home keeps all on the lines.
+        lead = "data:view.isHomepage and data:posts.size gte 3"
+        if out.count(lead) != 1:
+            raise ValueError("Lead-post condition not found in " + TEMPLATE_FILE)
+        out = out.replace(lead, "false")
+        out = out.replace("content='#EAF0FB'", "content='#FFFFFF'").replace("'#1E2136'", "'#1B2130'")
+        out = re.sub(r"family=Gaegu[^&]*&amp;", "", out).replace("&amp;family=Yomogi", "")
+    return out
+
+
 def assemble_bundle(root: Path, rel_paths: list[str]) -> tuple[str, list[tuple[str, str]]]:
     parts: list[str] = []
     files: list[tuple[str, str]] = []
@@ -251,13 +282,16 @@ def assemble_bundle(root: Path, rel_paths: list[str]) -> tuple[str, list[tuple[s
     return "\n".join(parts), files
 
 
-def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str, str, list[str]]:
+def validate_and_compile(root: Path, check_only: bool = False, skin: str = "note") -> tuple[str, str, str, list[str]]:
     errors: list[str] = []
 
     template_path = root / TEMPLATE_FILE
-    template_src = read_text(template_path)
-    css_bundle, css_sources = assemble_bundle(root, CSS_FILES)
-    js_bundle, js_sources = assemble_bundle(root, JS_FILES)
+    template_src = skin_template(read_text(template_path), skin)
+    output_theme = SKINS[skin]["output"]
+    css_bundle, css_sources = assemble_bundle(root, CSS_FILES + SKINS[skin]["css"])
+    js_bundle, js_sources = assemble_bundle(root, JS_FILES + SKINS[skin]["js"])
+    if skin == "subway":
+        js_bundle = js_bundle.replace("'#EAF0FB'", "'#FFFFFF'").replace("'#1E2136'", "'#1B2130'")
 
     # Check 1: Marker presence in src/template.xml
     css_count = template_src.count(CSS_MARKER)
@@ -279,12 +313,12 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
     compiled = template_src.replace(CSS_MARKER, css_bundle, 1).replace(JS_MARKER, js_bundle, 1)
 
     if CSS_MARKER in compiled:
-        errors.append(f"[Check 1] Leftover '{CSS_MARKER}' found in compiled {OUTPUT_THEME}.")
+        errors.append(f"[Check 1] Leftover '{CSS_MARKER}' found in compiled {output_theme}.")
     if JS_MARKER in compiled:
-        errors.append(f"[Check 1] Leftover '{JS_MARKER}' found in compiled {OUTPUT_THEME}.")
+        errors.append(f"[Check 1] Leftover '{JS_MARKER}' found in compiled {output_theme}.")
 
     # Check 4: Zero data:post. inside <head>...</head>
-    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+    for label, text in [(TEMPLATE_FILE, template_src), (output_theme, compiled)]:
         head_match = re.search(r"<head\b[^>]*>([\s\S]*?)</head>", text, flags=re.IGNORECASE)
         if not head_match:
             errors.append(f"[Check 4] Missing <head>...</head> block in {label}.")
@@ -296,7 +330,7 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
 
     # Check 5: Zero contentDocument / applyCommentFrameStyles anywhere in src/ or compiled output
     forbidden_patterns = ["contentDocument", "applyCommentFrameStyles"]
-    for rel, content in [(TEMPLATE_FILE, template_src)] + css_sources + js_sources + [(OUTPUT_THEME, compiled)]:
+    for rel, content in [(TEMPLATE_FILE, template_src)] + css_sources + js_sources + [(output_theme, compiled)]:
         for pat in forbidden_patterns:
             if pat in content:
                 errors.append(f"[Check 5] Forbidden cross-origin comment hack '{pat}' found in {rel}.")
@@ -371,14 +405,14 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
 
     # Check 8: b:js='false' / b:js="false" absent
     bjs_re = re.compile(r"""\bb:js\s*=\s*(['"])false\1""", re.IGNORECASE)
-    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+    for label, text in [(TEMPLATE_FILE, template_src), (output_theme, compiled)]:
         if bjs_re.search(text):
             errors.append(f"[Check 8] Forbidden b:js='false' found in {label}.")
 
     # Check 9: Forbidden Blogger v1 key data:post.snippet (without trailing 's') absent
     # Allows v2 data:post.snippets.short while rejecting data:post.snippet / data:post.snippet.jsonEscaped
     snippet_v1_re = re.compile(r"\bdata:post\.snippet\b")
-    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+    for label, text in [(TEMPLATE_FILE, template_src), (output_theme, compiled)]:
         if snippet_v1_re.search(text):
             errors.append(
                 f"[Check 9] Forbidden v1 key 'data:post.snippet' found in {label} "
@@ -390,7 +424,7 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
         r"""href\s*=\s*(['"])/search/label/%EA%B3%B5%EB%B6%80/?\1""",
         re.IGNORECASE,
     )
-    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+    for label, text in [(TEMPLATE_FILE, template_src), (output_theme, compiled)]:
         if study_label_re.search(text):
             errors.append(
                 f"[Check 10] Forbidden standalone study label link "
@@ -403,7 +437,7 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
         "naver-site-verification",
         "G-NDTV5JMGWC",
     )
-    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+    for label, text in [(TEMPLATE_FILE, template_src), (output_theme, compiled)]:
         for token in required_head_tokens:
             if token not in text:
                 errors.append(
@@ -429,7 +463,7 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
             errors.append(f"[Check 2] Compiled XML parse error at line/col {exc.position}: {exc}")
 
         if not errors and not check_only:
-            out_path = root / OUTPUT_THEME
+            out_path = root / output_theme
             os.chmod(tmp_path, 0o644)
             os.replace(tmp_path, out_path)
             tmp_path = None
@@ -526,9 +560,13 @@ def build_mock_feed_script() -> str:
 }})();"""
 
 
-def render_header(active_key: str, stickers: str) -> str:
+def render_header(active_key: str, stickers: str, skin: str) -> str:
     cover_html = ""
-    if active_key == "home":
+    if active_key == "home" and skin == "subway":
+        cover_html = '<h1 class="cover-title">기록이 쌓이고, 배움이 이어지는 공간</h1>'
+    elif skin == "subway":
+        cover_html = '<a class="cover-title" href="home.html">기록이 쌓이고, 배움이 이어지는 공간</a>'
+    elif active_key == "home":
         cover_html = '<h1 class="cover-title"><span>기록이 쌓이고,</span> <span>배움이 이어지는 공간</span></h1>'
 
     def nav_cls(key: str) -> str:
@@ -567,10 +605,8 @@ def render_header(active_key: str, stickers: str) -> str:
           <a class="dropdown-item" role="menuitem" href="home.html#recentPosts">최신 글 전체</a>
           <a class="dropdown-item" role="menuitem" href="post.html">개발 · 웹 CSS</a>
           <a class="dropdown-item" role="menuitem" href="home.html#categories">카테고리별 보기</a>
-          <a class="dropdown-item" role="menuitem" href="rss.html">새 글 구독 (RSS)</a>
         </div>
       </div>
-      <a class="{nav_cls('rss')}" data-nav-key="rss" href="rss.html"{aria_cur('rss')}>새 글 구독</a>
     </nav>
 
     <div class="header-actions">
@@ -631,7 +667,6 @@ def render_sidebar() -> str:
       </div>
     </div>
     <p class="profile-bio">개발과 프로젝트, 게임, 기록과 리뷰 등 좋아하는 것을 기록하는 개인 블로그입니다. 작은 기록들이 모여, 조금 더 나은 하루가 되기를 바랍니다.</p>
-    <a class="sidebar-link" href="rss.html">블로그 소개 · 구독 보기</a>
   </section>
 
   <section class="widget widget-categories" id="Label1">
@@ -698,8 +733,6 @@ def render_overlays_and_footer() -> str:
       <a href="https://pashkite.blogspot.com/p/blog-page.html">개인정보처리방침</a>
       <span aria-hidden="true" class="footer-sep">·</span>
       <a href="https://pashkite.blogspot.com/p/blog-page_513.html">연락처</a>
-      <span aria-hidden="true" class="footer-sep">·</span>
-      <a href="rss.html">RSS 피드</a>
     </nav>
   </div>
 </footer>
@@ -761,6 +794,7 @@ def wrap_preview_page(
     mock_script: str,
     main_html: str,
     stickers: str = "",
+    skin: str = "note",
     top_bar_html: str = "",
     extra_jsonld: str = "",
 ) -> str:
@@ -774,7 +808,7 @@ def wrap_preview_page(
         }
     )
     return f"""<!DOCTYPE html>
-<html lang="ko" data-theme="light" data-page-type="{page_type}">
+<html lang="ko" data-skin="{skin}" data-theme="light" data-page-type="{page_type}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
@@ -795,7 +829,7 @@ def wrap_preview_page(
 </head>
 <body>
   {top_bar_html}
-  {render_header(active_key, stickers)}
+  {render_header(active_key, stickers, skin)}
   <div class="page-shell">
     <main class="main-column" id="mainContent">
       {main_html}
@@ -814,8 +848,8 @@ def wrap_preview_page(
 """
 
 
-def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]:
-    preview_dir = root / "preview"
+def generate_previews(root: Path, css_bundle: str, js_bundle: str, skin: str = "note") -> list[Path]:
+    preview_dir = root / SKINS[skin]["preview"]
     preview_dir.mkdir(parents=True, exist_ok=True)
     mock_script = build_mock_feed_script()
     generated: list[Path] = []
@@ -871,6 +905,22 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
   <div class="post-grid" id="latestPosts">{memo_card}{recent_cards}</div>
 </section>"""
 
+    if skin == "subway":
+        first, second = MOCK_POSTS[0], MOCK_POSTS[1]
+        home_main = f"""<section class="station-sign" aria-label="최신 글">
+  <h2 class="sign-title"><a href="{first['url']}">{html.escape(first['title'])}</a></h2>
+  <div class="sign-bar">
+    <span class="sign-now">최신 글</span>
+    <a class="sign-next" href="{second['url']}">{html.escape(second['title'])}</a>
+  </div>
+</section>
+<section class="section-block recent-section" id="recentPosts" data-reveal="true">
+  <div class="section-head">
+    <h2 class="section-title">최신 글</h2>
+  </div>
+  <div class="post-grid" id="latestPosts">{"".join(render_post_card(p) for p in MOCK_POSTS)}</div>
+</section>"""
+
     home_path = preview_dir / "home.html"
     home_path.write_text(
         wrap_preview_page(
@@ -880,7 +930,8 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
-            stickers=template_block(root, "stickers"),
+            stickers=template_block(root, "stickers") if skin == "note" else "",
+            skin=skin,
             main_html=home_main,
         ),
         encoding="utf-8",
@@ -935,7 +986,8 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
-            stickers=template_block(root, "stickers"),
+            stickers=template_block(root, "stickers") if skin == "note" else "",
+            skin=skin,
             main_html=study_main,
         ),
         encoding="utf-8",
@@ -1054,7 +1106,8 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
-            stickers=template_block(root, "stickers"),
+            stickers=template_block(root, "stickers") if skin == "note" else "",
+            skin=skin,
             top_bar_html=reading_progress_html,
             main_html=post_main,
             extra_jsonld=f'<script type="application/ld+json">{blog_posting_ld}</script>',
@@ -1063,7 +1116,7 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
     )
     generated.append(post_path)
 
-    # 4. preview/rss.html
+    # 4. preview/rss.html: a static page. The themes do not link to it, but a blog may still have it.
     rss_main = """<article class="static-page rss-page">
   <header class="page-header">
     <h1 class="page-title">새 글 구독</h1>
@@ -1099,7 +1152,8 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
-            stickers=template_block(root, "stickers"),
+            stickers=template_block(root, "stickers") if skin == "note" else "",
+            skin=skin,
             main_html=rss_main,
         ),
         encoding="utf-8",
@@ -1117,27 +1171,27 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = args.root.resolve()
-    try:
-        compiled, css_bundle, js_bundle, errors = validate_and_compile(root, check_only=args.check_only)
-    except Exception as exc:
-        print(f"[BUILD ERROR] {exc}", file=sys.stderr)
-        return 1
+    for skin, conf in SKINS.items():
+        try:
+            compiled, css_bundle, js_bundle, errors = validate_and_compile(root, check_only=args.check_only, skin=skin)
+        except Exception as exc:
+            print(f"[BUILD ERROR] {conf['output']}: {exc}", file=sys.stderr)
+            return 1
 
-    if errors:
-        print("[BUILD ERROR] Validation failed:", file=sys.stderr)
-        for err in errors:
-            print(f"  - {err}", file=sys.stderr)
-        return 1
+        if errors:
+            print(f"[BUILD ERROR] {conf['output']} validation failed:", file=sys.stderr)
+            for err in errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
 
-    if args.check_only:
-        print(f"[BUILD OK] All 11 validation checks passed ({len(compiled):,} chars, check-only).")
-        return 0
+        if args.check_only:
+            print(f"[BUILD OK] {conf['output']}: all 11 validation checks passed ({len(compiled):,} chars, check-only).")
+            continue
 
-    print(f"[BUILD OK] Wrote {root / OUTPUT_THEME} ({len(compiled):,} chars) — all 11 validation checks passed.")
-
-    if not args.skip_preview:
-        previews = generate_previews(root, css_bundle, js_bundle)
-        print("[BUILD OK] Generated previews: " + ", ".join(p.name for p in previews))
+        print(f"[BUILD OK] Wrote {root / conf['output']} ({len(compiled):,} chars) — all 11 validation checks passed.")
+        if not args.skip_preview:
+            previews = generate_previews(root, css_bundle, js_bundle, skin)
+            print(f"[BUILD OK] Generated {conf['preview']}: " + ", ".join(p.name for p in previews))
 
     return 0
 

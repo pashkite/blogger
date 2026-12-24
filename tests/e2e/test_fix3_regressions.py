@@ -387,8 +387,8 @@ def t5_fix3_08(h: E2EHarness) -> None:
             assert (expected_text, expected_href) in anchors, (
                 f"{label}: footer missing policy link ({expected_text!r}, {expected_href!r}); got {anchors}"
             )
-        assert ("RSS 피드", "/feeds/posts/default?alt=rss&redirect=false") in anchors, (
-            f"{label}: footer missing RSS 피드 link; got {anchors}"
+        assert not any("rss" in href.lower() or "구독" in text for text, href in anchors), (
+            f"{label}: theme must not link to RSS or subscription pages: {anchors}"
         )
 
         footer_sec = next(
@@ -469,9 +469,9 @@ def t5_fix3_10(h: E2EHarness) -> None:
 
                 assert_no_horizontal_overflow(page, label=ctx)
 
-                # Verify all 3 policy links + RSS link are present and visible within viewport
+                # Verify all 3 policy links are present and visible within viewport
                 links = page.locator(".site-footer a").element_handles()
-                assert len(links) >= 4, f"{ctx}: expected >= 4 footer links, found {len(links)}"
+                assert len(links) >= 3, f"{ctx}: expected >= 3 footer links, found {len(links)}"
 
                 found_pairs: list[tuple[str, str]] = []
                 for handle in links:

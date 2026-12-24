@@ -1,0 +1,634 @@
+/* ==========================================================================
+   전철 노선도: 다꾸 노트 뒤에 붙어 색, 글꼴, 배치를 바꾼다.
+   노선은 카드 배경, 역은 ::before, 굽은 구간은 ::after로 그린다.
+   ========================================================================== */
+:root,
+html[data-theme="light"] {
+  --bg-canvas: #FFFFFF;
+  --grid-line: transparent;
+  --bg-recessed: #F1F3F6;
+  --bg-code: #F1F3F6;
+  --text-primary: #1B2430;
+  --text-secondary: #4B5665;
+  --text-muted: #5A6575;
+  --accent-primary: #1F5CA8;
+  --accent-primary-hover: #17477F;
+  --accent-primary-soft: #E6EEF8;
+  --accent-primary-text: #1F5CA8;
+  --marker: transparent;
+  --note-yellow: #F1F3F6;
+  --note-pink: #F1F3F6;
+  --note-green: #F1F3F6;
+  --note-purple: #F1F3F6;
+  --border-hairline: #DDE2E9;
+  --border-strong: #A7B1BF;
+  --shadow-paper: none;
+  --station: #1B2430;
+  --latest: #FFD23F;
+  --line-1: #E0473E;
+  --line-2: #2464B4;
+  --line-3: #2E8B57;
+  --line-4: #E58A1F;
+  --line-5: #8455A8;
+  --line: var(--line-1);
+  --font-hand: var(--font-sans);
+  --radius-pill: 8px;
+}
+
+html[data-theme="dark"] {
+  --bg-canvas: #1B2130;
+  --grid-line: transparent;
+  --bg-surface: #262E40;
+  --bg-card: #262E40;
+  --bg-recessed: #262E40;
+  --bg-code: #141926;
+  --text-primary: #F0F3F8;
+  --text-secondary: #C3CBD8;
+  --text-muted: #AAB4C4;
+  --accent-primary: #8DB9F2;
+  --accent-primary-hover: #AFCFF8;
+  --accent-primary-soft: #2D3F5C;
+  --accent-primary-text: #A5C9F7;
+  --marker: transparent;
+  --note-yellow: #262E40;
+  --note-pink: #262E40;
+  --note-green: #262E40;
+  --note-purple: #262E40;
+  --border-hairline: #394358;
+  --border-strong: #66728A;
+  --shadow-paper: none;
+  --station: #F0F3F8;
+  --line-1: #E8655D;
+  --line-2: #5C95DC;
+  --line-3: #55AE7D;
+  --line-4: #E9A04A;
+  --line-5: #A982CB;
+}
+
+body,
+.site-header {
+  background-image: none;
+}
+
+/* Header: 문구, 메뉴, 도구가 한 줄 */
+.site-header {
+  top: 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+html[data-page-type] {
+  --cover-height: auto;
+}
+
+.header-inner {
+  grid-template-columns: auto 1fr auto;
+  min-height: 68px;
+  gap: 0 1.5rem;
+}
+
+.header-brand {
+  grid-column: 1;
+}
+
+.cover-title {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.primary-nav {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.nav-link {
+  padding: 1.35rem 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.nav-link.is-active {
+  background: none;
+  box-shadow: inset 0 -5px 0 var(--line-1);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
+  background-color: var(--accent-primary-soft);
+}
+
+/* 역 간판 */
+.station-sign {
+  margin-bottom: 4rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--bg-recessed);
+}
+
+.sign-title {
+  margin: 0;
+  padding: 3.25rem 2rem;
+  font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sign-title a:hover {
+  color: var(--accent-primary-text);
+}
+
+.sign-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  padding: 1rem 1.75rem;
+  background-color: #C73A32;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.sign-bar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  background-color: var(--latest);
+}
+
+.sign-next {
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sign-next:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 노선 */
+.subway-line-1 { --line: var(--line-1); }
+.subway-line-2 { --line: var(--line-2); }
+.subway-line-3 { --line: var(--line-3); }
+.subway-line-4 { --line: var(--line-4); }
+.subway-line-5 { --line: var(--line-5); }
+
+html[data-page-type="home"] .recent-section:has(.subway-line) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 0;
+}
+
+.subway-line {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* 역이 하나뿐인 노선은 나란히 선다 */
+.subway-line.is-short {
+  grid-column: auto;
+}
+
+.is-short .post-grid {
+  display: block;
+  padding: 0 24px 0 0;
+}
+
+.section-title,
+.line-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.line-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.5rem;
+}
+
+.line-title::before {
+  content: "";
+  width: 34px;
+  height: 34px;
+  border: 8px solid var(--line);
+  border-radius: 50%;
+}
+
+.post-grid,
+.study-grid,
+.related-grid {
+  grid-auto-flow: dense;
+  align-items: stretch;
+  gap: 0;
+  padding: 0 48px 0 0;
+}
+
+/* 일곱 번째 역부터는 왼쪽에도 굽은 구간이 생긴다 */
+:is(.post-grid, .study-grid):has(> :nth-child(7 of :not([hidden]))) {
+  padding-left: 48px;
+}
+
+.post-card,
+.study-card,
+.post-card:not(:has(.card-thumb)),
+.study-card:not(:has(.card-thumb)) {
+  padding: 56px 32px 44px 0;
+  background: linear-gradient(var(--line), var(--line)) 0 10px / 100% 14px no-repeat;
+  box-shadow: none;
+}
+
+.post-card:nth-child(n),
+.study-card:nth-child(n) {
+  rotate: none;
+}
+
+/* 역 */
+.post-card::before,
+.study-card::before,
+.post-card:nth-child(n)::before,
+.study-card:nth-child(n)::before {
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  border: 7px solid var(--station);
+  border-radius: 50%;
+  background-color: var(--bg-canvas);
+  transform: none;
+}
+
+.post-card.is-latest::before {
+  background-color: var(--latest);
+}
+
+.card-sheen {
+  display: none;
+}
+
+.card-thumb {
+  border-radius: 6px;
+}
+
+.card-body {
+  padding: 0.85rem 0 0;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.card-title a:hover {
+  background: none;
+  color: var(--accent-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.card-excerpt {
+  display: none;
+}
+
+.card-meta {
+  font-size: 0.9rem;
+}
+
+.tag-pill,
+.tag-overflow {
+  border-radius: 4px;
+}
+
+/* 세 역마다 선이 돌아간다. 필터로 숨긴 카드는 세지 않는다. */
+@media (min-width: 961px) {
+  :is(.post-card, .study-card):nth-child(6n + 1 of :not([hidden])),
+  :is(.post-card, .study-card):nth-child(6n + 6 of :not([hidden])) { grid-column: 1; }
+  :is(.post-card, .study-card):nth-child(6n + 2 of :not([hidden])),
+  :is(.post-card, .study-card):nth-child(6n + 5 of :not([hidden])) { grid-column: 2; }
+  :is(.post-card, .study-card):nth-child(6n + 3 of :not([hidden])),
+  :is(.post-card, .study-card):nth-child(6n + 4 of :not([hidden])) { grid-column: 3; }
+
+  /* 첫 역에서 출발 */
+  :is(.post-card, .study-card):nth-child(1 of :not([hidden])) {
+    background-position: 17px 10px;
+  }
+
+  /* 종점: 오른쪽으로 가던 줄은 역에서 멈추고, 돌아오던 줄은 역까지만 온다 */
+  :is(.post-card, .study-card):nth-last-child(1 of :not([hidden])) {
+    background-size: 17px 14px;
+  }
+
+  :is(.post-card, .study-card):nth-last-child(1 of :not([hidden])):is(:nth-child(6n + 4 of :not([hidden])), :nth-child(6n + 5 of :not([hidden])), :nth-child(6n + 6 of :not([hidden])), :nth-child(1 of :not([hidden]))) {
+    background-position: 17px 10px;
+    background-size: 100% 14px;
+  }
+
+  :is(.post-card, .study-card):nth-child(3n + 3 of :not([hidden])):not(:nth-last-child(1 of :not([hidden])))::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 100%;
+    width: 48px;
+    height: calc(100% + 14px);
+    border: 14px solid var(--line);
+    border-left: 0;
+    border-radius: 0 48px 48px 0;
+    pointer-events: none;
+  }
+
+  :is(.post-card, .study-card):nth-child(6n + 6 of :not([hidden])):not(:nth-last-child(1 of :not([hidden])))::after {
+    left: auto;
+    right: 100%;
+    border: 14px solid var(--line);
+    border-right: 0;
+    border-radius: 48px 0 0 48px;
+  }
+}
+
+/* 좁은 화면: 세로 노선 */
+@media (max-width: 960px) {
+  html[data-page-type="home"] .recent-section:has(.subway-line) {
+    display: block;
+  }
+
+  .subway-line + .subway-line {
+    margin-top: 2.5rem;
+  }
+
+  .is-short .post-grid,
+  :is(.post-grid, .study-grid):has(> :nth-child(7 of :not([hidden]))) {
+    padding: 0;
+  }
+
+  .post-grid,
+  .study-grid,
+  .related-grid {
+    display: block;
+    padding: 0;
+  }
+
+  .post-card,
+  .study-card,
+  .post-card:not(:has(.card-thumb)),
+  .study-card:not(:has(.card-thumb)) {
+    display: grid;
+    grid-template-columns: minmax(104px, 34%) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    min-height: 74px;
+    padding: 0 0 2rem 52px;
+    background: linear-gradient(var(--line), var(--line)) 10px 0 / 14px 100% no-repeat;
+  }
+
+  :is(.post-card, .study-card):nth-child(1 of :not([hidden])) {
+    background-position: 10px 17px;
+  }
+
+  :is(.post-card, .study-card):nth-last-child(1 of :not([hidden])) {
+    background-size: 14px 17px;
+    background-position: 10px 0;
+  }
+
+  .post-card:not(:has(.card-thumb)),
+  .study-card:not(:has(.card-thumb)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-card::before,
+  .study-card::before,
+  .post-card:nth-child(n)::before,
+  .study-card:nth-child(n)::before {
+    width: 34px;
+    height: 34px;
+  }
+
+  .card-body {
+    padding: 0;
+  }
+}
+
+/* 글과 고정 페이지: 상자 없이 바로 읽는다 */
+.post-article::before,
+.static-page::before {
+  content: none;
+}
+
+.post-article,
+.static-page,
+.comments,
+.comments-section {
+  max-width: 760px;
+  padding: 0;
+  background: none;
+}
+
+.post-title,
+.page-title {
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+}
+
+.post-body h2 {
+  text-decoration: none;
+}
+
+/* 목차도 작은 노선 */
+.post-toc {
+  padding: 1.4rem 1.5rem;
+  border-radius: 10px;
+}
+
+.post-toc-title,
+.widget-title,
+.comments-title,
+.subscribe-card-title,
+.modal-title {
+  font-size: 1.15rem;
+}
+
+.toc-list li {
+  position: relative;
+  padding: 0.35rem 0 0.35rem 2.1rem;
+}
+
+.toc-list li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 6px;
+  background-color: var(--line);
+}
+
+.toc-list li:first-child::before { top: 1.1rem; }
+.toc-list li:last-child::before { bottom: calc(100% - 1.1rem); }
+
+.toc-list li::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--station);
+  border-radius: 50%;
+  background-color: var(--bg-canvas);
+}
+
+.toc-list .toc-subitem {
+  padding-left: 2.1rem;
+}
+
+.toc-list .toc-subitem::after {
+  top: 0.75rem;
+  left: 4px;
+  width: 12px;
+  height: 12px;
+  border-width: 3px;
+}
+
+/* 암기 카드 */
+.flashcard-face {
+  padding: 1.2rem;
+  border-radius: 10px;
+  background-color: var(--bg-recessed);
+  box-shadow: inset 0 -8px 0 var(--line-1);
+}
+
+.flashcard-back {
+  box-shadow: inset 0 -8px 0 var(--line-2);
+}
+
+.flashcard-reading,
+.flashcard-example {
+  padding-bottom: 0.4rem;
+}
+
+.flashcard-term,
+.flashcard-meaning {
+  font-size: 1.4rem;
+}
+
+.filter-chip {
+  padding: 0.5rem 1rem;
+  background-color: var(--bg-recessed);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.filter-chip:hover,
+.quick-tag:hover {
+  background-color: var(--accent-primary-soft);
+}
+
+.filter-chip.is-active {
+  background-color: var(--accent-primary);
+}
+
+.study-count {
+  font-size: 0.95rem;
+}
+
+/* 블로그 정보 */
+.sidebar-column {
+  padding-top: 3rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.widget-profile,
+.widget-categories,
+.widget-popular,
+.widget-archive {
+  padding: 0;
+  background: none;
+  rotate: none;
+}
+
+.profile-avatar {
+  background-color: var(--station);
+  color: var(--bg-canvas);
+  font-size: 1rem;
+}
+
+.count-badge,
+.archive-count,
+.archive-badge {
+  font-size: 0.9rem;
+}
+
+.popular-rank {
+  font-size: 0.95rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.post-footer {
+  border-top: 1px solid var(--border-hairline);
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 60px;
+  }
+
+  .header-brand {
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .cover-title {
+    font-size: 0.98rem;
+  }
+
+  .header-actions {
+    grid-column: 2;
+    justify-self: end;
+    gap: 0;
+  }
+
+  .site-header .primary-nav {
+    justify-self: stretch;
+  }
+
+  .nav-link {
+    padding: 0.8rem 0;
+  }
+
+  .station-sign {
+    margin-bottom: 2.75rem;
+  }
+
+  .sign-title {
+    padding: 2.25rem 1.1rem;
+  }
+
+  .sign-bar {
+    gap: 3rem;
+    padding: 0.85rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .sign-bar::after {
+    width: 22px;
+    height: 22px;
+    margin: -11px;
+  }
+}

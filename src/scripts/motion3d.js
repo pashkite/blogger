@@ -187,7 +187,8 @@
     initScrollReveal(prefersReducedMotion);
     initDailyCard();
 
-    if (!prefersReducedMotion && isFinePointer) {
+    var isFlatSkin = document.documentElement.getAttribute('data-skin') === 'subway';
+    if (!isFlatSkin && !prefersReducedMotion && isFinePointer) {
       initCardTilt();
     }
   }

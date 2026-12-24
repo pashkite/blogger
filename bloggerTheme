@@ -4,6 +4,7 @@
       b:defaultwidgetversion='2'
       b:layoutsVersion='3'
       b:responsive='true'
+      data-skin='note'
       data-theme='light'
       expr:data-page-type='data:view.isHomepage ? &quot;home&quot; : (data:view.isPost ? &quot;post&quot; : (data:view.isPage ? &quot;page&quot; : (data:view.isArchive ? &quot;archive&quot; : (data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot; ? &quot;study&quot; : (data:view.isSearch ? &quot;search&quot; : &quot;home&quot;)))))'
       expr:dir='data:blog.languageDirection'
@@ -2107,7 +2108,6 @@ html[data-theme="dark"] .post-body [style*="color: #666"] {
                   </b:loop>
                 </div>
               </div>
-              <a class='nav-link' data-nav-key='rss' href='/p/rss.html'>새 글 구독</a>
             </b:includable>
           </b:widget>
         </b:section>
@@ -2621,7 +2621,6 @@ html[data-theme="dark"] .post-body [style*="color: #666"] {
                   개발과 프로젝트, 공부, 기록과 리뷰를 남기는 개인 블로그입니다.
                 </b:if>
               </p>
-              <a class='sidebar-link' href='/p/rss.html'>새 글 구독 보기</a>
             </section>
           </b:includable>
         </b:widget>
@@ -2699,8 +2698,6 @@ html[data-theme="dark"] .post-body [style*="color: #666"] {
         <a href='https://pashkite.blogspot.com/p/blog-page.html'>개인정보처리방침</a>
         <span aria-hidden='true' class='footer-sep'>·</span>
         <a href='https://pashkite.blogspot.com/p/blog-page_513.html'>연락처</a>
-        <span aria-hidden='true' class='footer-sep'>·</span>
-        <a href='/feeds/posts/default?alt=rss&amp;redirect=false'>RSS 피드</a>
       </nav>
     </div>
     <b:section class='footer-section' id='footer-section' showaddelement='yes'/>
@@ -3969,7 +3966,8 @@ html[data-theme="dark"] .post-body [style*="color: #666"] {
     initScrollReveal(prefersReducedMotion);
     initDailyCard();
 
-    if (!prefersReducedMotion && isFinePointer) {
+    var isFlatSkin = document.documentElement.getAttribute('data-skin') === 'subway';
+    if (!isFlatSkin && !prefersReducedMotion && isFinePointer) {
       initCardTilt();
     }
   }

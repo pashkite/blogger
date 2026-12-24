@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light" data-page-type="page">
+<html lang="ko" data-skin="note" data-theme="light" data-page-type="page">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
@@ -1980,10 +1980,8 @@ html[data-theme="dark"] .post-body [style*="color: #666"] {
           <a class="dropdown-item" role="menuitem" href="home.html#recentPosts">최신 글 전체</a>
           <a class="dropdown-item" role="menuitem" href="post.html">개발 · 웹 CSS</a>
           <a class="dropdown-item" role="menuitem" href="home.html#categories">카테고리별 보기</a>
-          <a class="dropdown-item" role="menuitem" href="rss.html">새 글 구독 (RSS)</a>
         </div>
       </div>
-      <a class="nav-link is-active" data-nav-key="rss" href="rss.html" aria-current="page">새 글 구독</a>
     </nav>
 
     <div class="header-actions">
@@ -2056,7 +2054,6 @@ html[data-theme="dark"] .post-body [style*="color: #666"] {
       </div>
     </div>
     <p class="profile-bio">개발과 프로젝트, 게임, 기록과 리뷰 등 좋아하는 것을 기록하는 개인 블로그입니다. 작은 기록들이 모여, 조금 더 나은 하루가 되기를 바랍니다.</p>
-    <a class="sidebar-link" href="rss.html">블로그 소개 · 구독 보기</a>
   </section>
 
   <section class="widget widget-categories" id="Label1">
@@ -2145,8 +2142,6 @@ html[data-theme="dark"] .post-body [style*="color: #666"] {
       <a href="https://pashkite.blogspot.com/p/blog-page.html">개인정보처리방침</a>
       <span aria-hidden="true" class="footer-sep">·</span>
       <a href="https://pashkite.blogspot.com/p/blog-page_513.html">연락처</a>
-      <span aria-hidden="true" class="footer-sep">·</span>
-      <a href="rss.html">RSS 피드</a>
     </nav>
   </div>
 </footer>
@@ -3464,7 +3459,8 @@ html[data-theme="dark"] .post-body [style*="color: #666"] {
     initScrollReveal(prefersReducedMotion);
     initDailyCard();
 
-    if (!prefersReducedMotion && isFinePointer) {
+    var isFlatSkin = document.documentElement.getAttribute('data-skin') === 'subway';
+    if (!isFlatSkin && !prefersReducedMotion && isFinePointer) {
       initCardTilt();
     }
   }

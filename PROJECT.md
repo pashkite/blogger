@@ -12,6 +12,9 @@ Complete SSR-first Blogger Layouts v3 / Widget v2 XML theme redesign for **"PAsh
   - Home: cover phrase (no blog name), label stickers, collage, one flashcard of the day. Other pages show only the menu row. The blog name stays in `<title>`, JSON-LD, the 블로그 소개 note and the footer.
   - Sidebar widgets are notes below the content, not a side column. A post without an image becomes a yellow memo.
   - Light is pale-blue paper, dark is a navy notebook. No neon glows. `prefers-reduced-motion` disables tilt and flips.
+- **Two themes, one template** (`SKINS` in `scripts/build.py`): `bloggerTheme` is 다꾸 노트, `bloggerThemeSubway` is 전철 노선도 (`src/styles/subway.css`, `src/scripts/subway.js`, previews in `preview/subway/`). `<!-- skin:note -->` / `<!-- skin:subway -->` blocks in `src/template.xml` belong to one theme only.
+- **전철 노선도**: `subway.js` groups the home posts into lines by the first label (second level if present: `공부-일본어-JLPT N5` → 일본어선). Without JS the posts stay on one line.
+- **No RSS or subscription links** in either theme. `preview/rss.html` only checks how an existing static page renders.
 - **Single source for shared markup**: `scripts/build.py` copies the `<!-- stickers -->` and `<!-- flashcards -->` blocks of `src/template.xml` into the previews.
 
 > F5 (3D hero) and the two-column part of F6 in the inventory and contracts below are historical; the current behaviour is what the F5/F6 tests describe.
@@ -52,7 +55,7 @@ Every Survey feature is assigned a milestone (none unassigned).
 
 | # | Feature | Description | Milestone | Source |
 |---|---------|-------------|-----------|--------|
-| F1 | Valid Blogger XML v3/v2 & Build Pipeline | Well-formed XML, namespaces, `b:css='false'`, `b:js` enabled, single `<b:skin>`, `<b:template-skin>`, real sections/widgets (`Header1`, `PageList1`, `Blog1`, `Profile1`/About, `Label1`, `PopularPosts1`, `BlogArchive1`), `scripts/build.py` → `bloggerTheme` + `preview/` | M1 | survey_1, survey_3 |
+| F1 | Valid Blogger XML v3/v2 & Build Pipeline | Well-formed XML, namespaces, `b:css='false'`, `b:js` enabled, single `<b:skin>`, `<b:template-skin>`, real sections/widgets (`Header1`, `PageList1`, `Blog1`, `Profile1`/About, `Label1`, `PopularPosts1`, `BlogArchive1`), `scripts/build.py` → `bloggerTheme`, `bloggerThemeSubway` + previews | M1 | survey_1, survey_3 |
 | F2 | Scope-Correct SEO & SSR Architecture | `<head>` uses only `data:view.*`/`data:blog.*` + `all-head-content` (zero `data:post.*` in `<head>`); `Blog1` renders real SSR `<article>` HTML for home/label/search/post/static pages + `.jsonEscaped` `BlogPosting` JSON-LD & `WebSite` JSON-LD | M1 | survey_1, survey_3 |
 | F3 | Non-Neon Editorial Light & Dark Theme | Alabaster Light & Obsidian Dark palettes with mineral accents, neutral multi-layer elevation shadows, strictly zero neon glows, `localStorage` persistence, `#metaThemeColor` sync | M2, M3 | ORIGINAL_REQUEST, survey_2, survey_3 |
 | F4 | Sticky Header, Nav & Search Popover | Brand `PAshKite의 잡동사니`, dropdowns (`공부`, `전체 글`), language selector, `학습 공간` pill, theme toggle, accurate active-nav matching (fixes `홈` stuck active on `/p/...`), popover search (`/` & `⌘K`, `.title-hl` highlighting) | M1, M2, M3 | survey_1, survey_2 |
