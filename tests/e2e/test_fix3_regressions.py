@@ -236,7 +236,8 @@ def t5_fix3_04(h: E2EHarness) -> None:
             if "WebSite" not in serialized:
                 continue
             found_website = True
-            assert EXPECTED_WEBSITE_DESC in serialized, (
+            # \u00b7 is the JSON spelling of "·": Blogger would print the bare character as &#183;.
+            assert EXPECTED_WEBSITE_DESC in serialized.replace("\\u00b7", "·"), (
                 f"{label}: WebSite JSON-LD missing fixed description {EXPECTED_WEBSITE_DESC!r}"
             )
             assert "blog.metaDescription" not in serialized, (

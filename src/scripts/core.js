@@ -995,6 +995,33 @@
     });
   }
 
+  /* Blogger는 본문 자리의 ·, 〜 같은 문자를 &#183;, &#12316;으로 내보낸다. HTML은 이를
+     되돌리지만 JSON-LD는 그대로 읽으므로, 구조화 데이터의 문자열만 원래 글자로 되돌린다. */
+  function decodeEntities(text) {
+    var box = document.createElement('textarea');
+    return text.replace(/&(?:#\d+|#x[\da-f]+|[a-z][\da-z]*);/gi, function (entity) {
+      box.innerHTML = entity;
+      return box.value;
+    });
+  }
+
+  function cleanStructuredData() {
+    var blocks = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].textContent.indexOf('&') === -1) {
+        continue;
+      }
+      try {
+        var data = JSON.parse(blocks[i].textContent, function (key, value) {
+          return typeof value === 'string' ? decodeEntities(value) : value;
+        });
+        blocks[i].textContent = JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+      } catch (e) {
+        // Leave a block that is not valid JSON as it is
+      }
+    }
+  }
+
   function initCore() {
     var saved = 'light';
     try {
@@ -1015,6 +1042,7 @@
       });
     }
 
+    cleanStructuredData();
     syncActiveNavigation();
     initLeafTagLabels();
     initSearchPopover();

@@ -14,6 +14,7 @@ Complete SSR-first Blogger Layouts v3 / Widget v2 XML theme redesign for **"PAsh
   - Light is pale-blue paper, dark is a navy notebook. No neon glows. `prefers-reduced-motion` disables tilt and flips.
 - **Two themes, one template** (`SKINS` in `scripts/build.py`): `bloggerTheme` is 다꾸 노트, `bloggerThemeSubway` is 전철 노선도 (`src/styles/subway.css`, `src/scripts/subway.js`, previews in `preview/subway/`). `<!-- skin:note -->` / `<!-- skin:subway -->` blocks in `src/template.xml` belong to one theme only.
 - **전철 노선도**: `subway.js` groups the home posts into lines by the first label (second level if present: `공부-일본어-JLPT N5` → 일본어선). Without JS the posts stay on one line.
+- **Head tags are printed once**: the theme does not include `all-head-content` (it repeats description/OG tags) and writes canonical, favicon and feed links itself. Blogger prints `·` as `&#183;` in text nodes, so fixed JSON-LD text uses `\u00b7` and `cleanStructuredData()` in `core.js` decodes the dynamic fields. Covered by `tests/e2e/test_seo_head.py`.
 - **No RSS or subscription links** in either theme. `preview/rss.html` only checks how an existing static page renders.
 - **Single source for shared markup**: `scripts/build.py` copies the `<!-- stickers -->` and `<!-- flashcards -->` blocks of `src/template.xml` into the previews.
 

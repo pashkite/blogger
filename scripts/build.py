@@ -1000,17 +1000,34 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str, skin: str = "
     fig2 = make_svg_thumb("preserve-3d", "#A23B45", "3D 카드 깊이 레이어")
     related_cards = "".join(render_post_card(p, "post-card") for p in MOCK_POSTS[2:5])
 
-    blog_posting_ld = safe_json_for_script(
+    # Blogger writes · as &#183; in text nodes; keep that here so the clean-up script is exercised.
+    post_title_raw = post0["title"].replace("·", "&#183;")
+    breadcrumb_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": n, "name": name, "item": f"https://pashkite.blogspot.com/{path}"}
+                for n, (name, path) in enumerate(
+                    [("홈", ""), (post0["labels"][0], "search/label/study"), (post_title_raw, "2026/11/japanese-demonstratives.html")], 1
+                )
+            ],
+        },
+        ensure_ascii=False,
+    )
+    blog_posting_ld = json.dumps(
         {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
-            "headline": post0["title"],
+            "headline": post_title_raw,
+            "inLanguage": "ko-KR",
             "description": post0["summary"],
             "url": "https://pashkite.blogspot.com/2026/11/japanese-demonstratives.html",
             "datePublished": post0["published"],
             "author": {"@type": "Person", "name": "PAshKite"},
             "publisher": {"@type": "Organization", "name": "PAshKite의 잡동사니"},
-        }
+        },
+        ensure_ascii=False,
     )
 
     reading_progress_html = """<div class="reading-progress" id="readingProgress" role="progressbar" aria-label="읽기 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -1110,7 +1127,8 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str, skin: str = "
             skin=skin,
             top_bar_html=reading_progress_html,
             main_html=post_main,
-            extra_jsonld=f'<script type="application/ld+json">{blog_posting_ld}</script>',
+            extra_jsonld=f'<script type="application/ld+json">{blog_posting_ld}</script>\n'
+            f'  <script type="application/ld+json">{breadcrumb_ld}</script>',
         ),
         encoding="utf-8",
     )
