@@ -23,19 +23,16 @@ from .harness import (
 )
 
 
-@register_test(3, "T3", "T3_01", "Dark Mode + Hero 3D Stage + Card 3D Tilt + Non-Neon Computed Check")
+@register_test(3, "T3", "T3_01", "Dark Mode + Collage Angles + Card 3D Tilt + Non-Neon Computed Check")
 def t3_01(h: E2EHarness) -> None:
     with h.open_page("home.html", viewport=(1280, 800)) as sess:
         sess.page.locator("[data-theme-toggle]").first.click()
         assert sess.page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark"
 
-        persp = sess.page.evaluate("getComputedStyle(document.querySelector('.hero-stage')).perspective")
-        assert persp and persp != "none"
-        assert sess.page.evaluate("getComputedStyle(document.querySelector('.hero-scene')).transformStyle") == "preserve-3d"
-        z_vals = sess.page.evaluate(
-            "() => Array.from(document.querySelectorAll('.hero-layer[data-depth]')).map(el => getComputedStyle(el).transform)"
+        angles = sess.page.evaluate(
+            "() => Array.from(document.querySelectorAll('[data-tilt]')).map(el => getComputedStyle(el).rotate)"
         )
-        assert len({round(parse_transform_matrix(t)["tz"], 1) for t in z_vals}) >= 2
+        assert len(set(angles)) >= 2, f"Collage angles lost in dark mode: {angles}"
 
         card = sess.page.locator("[data-tilt]").first
         card.scroll_into_view_if_needed()
@@ -74,14 +71,14 @@ def t3_02(h: E2EHarness) -> None:
         assert not sess.all_errors
 
 
-@register_test(3, "T3", "T3_03", "Study Filter + Leaf Tags + 3D Flashcards (Click & Keyboard) + Sidebar Alignment")
+@register_test(3, "T3", "T3_03", "Study Filter + Leaf Tags + 3D Flashcards (Click & Keyboard) + Notes Below")
 def t3_03(h: E2EHarness) -> None:
     with h.open_page("study.html", viewport=(1280, 800)) as sess:
         main_b = get_bbox(sess.page, "main.main-column")
         aside_b = get_bbox(sess.page, "aside.sidebar-column")
         filt_b = get_bbox(sess.page, ".study-filter-bar")
         assert filt_b["right"] <= main_b["right"] + 2
-        assert abs(aside_b["y"] - main_b["y"]) <= 40
+        assert aside_b["y"] >= main_b["bottom"] - 2
 
         total_before = sess.page.locator(".study-card:visible").count()
         sess.page.locator(".study-filter-bar button", has_text="일본어").first.click()

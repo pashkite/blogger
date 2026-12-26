@@ -963,55 +963,27 @@ def t5_post_01(h: E2EHarness) -> None:
     5,
     "F5/F14",
     "T5_C2_01",
-    "Hero idle animation pauses off-screen AND on visibilitychange (tab hidden)",
+    "Cover phrase stays inside the viewport, <=2 lines, clear of stickers and menu (5 widths)",
 )
 def t5_c2_01(h: E2EHarness) -> None:
-    with h.open_page("home.html", viewport=(1280, 800), reduced_motion="no-preference") as sess:
-        page = sess.page
-
-        def read_state() -> dict[str, Any]:
-            return page.evaluate(
+    for width in (1280, 960, 768, 375, 320):
+        with h.open_page("home.html", viewport=(width, 800)) as sess:
+            g = sess.page.evaluate(
                 """() => {
-                    const stage = document.querySelector('.hero-stage');
-                    const layer = document.querySelector('.hero-layer[data-depth="3"]');
-                    return {
-                        pausedCls: stage.classList.contains('is-paused'),
-                        playState: getComputedStyle(layer).animationPlayState,
-                    };
+                    const box = e => { const r = e.getBoundingClientRect();
+                        return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
+                    const one = s => box(document.querySelector(s));
+                    return { parts: [...document.querySelectorAll('.cover-title span')].map(box),
+                        others: { star: one('.sticker-star'), cup: one('.sticker-cup'), menu: one('.header-actions') } };
                 }"""
             )
-
-        s0 = read_state()
-        assert s0["pausedCls"] is False and s0["playState"] == "running", f"Initial state not running: {s0}"
-
-        page.evaluate("() => window.scrollTo(0, 1500)")
-        page.wait_for_timeout(120)
-        s1 = read_state()
-        assert s1["pausedCls"] is True and s1["playState"] == "paused", f"Off-screen did not pause: {s1}"
-
-        page.evaluate("() => window.scrollTo(0, 0)")
-        page.wait_for_timeout(120)
-        s2 = read_state()
-        assert s2["pausedCls"] is False and s2["playState"] == "running", f"Back on-screen did not resume: {s2}"
-
-        page.evaluate(
-            """() => {
-                Object.defineProperty(document, 'hidden', { value: true, configurable: true });
-                document.dispatchEvent(new Event('visibilitychange'));
-            }"""
-        )
-        s3 = read_state()
-        assert s3["pausedCls"] is True and s3["playState"] == "paused", f"visibilitychange hidden did not pause: {s3}"
-
-        page.evaluate(
-            """() => {
-                Object.defineProperty(document, 'hidden', { value: false, configurable: true });
-                document.dispatchEvent(new Event('visibilitychange'));
-            }"""
-        )
-        s4 = read_state()
-        assert s4["pausedCls"] is False and s4["playState"] == "running", f"visibilitychange visible did not resume: {s4}"
-        assert not sess.all_errors
+            assert len({round(p["t"]) for p in g["parts"]}) <= 2, f"Cover phrase wraps too often at {width}px: {g}"
+            for p in g["parts"]:
+                assert p["l"] >= 0 and p["r"] <= width, f"Cover phrase clipped at {width}px: {g}"
+                for name, o in g["others"].items():
+                    ox = min(p["r"], o["r"]) - max(p["l"], o["l"])
+                    oy = min(p["b"], o["b"]) - max(p["t"], o["t"])
+                    assert not (ox > 1 and oy > 1), f"Cover phrase collides with {name} at {width}px: {g}"
 
 
 @register_test(
@@ -1154,7 +1126,7 @@ def t5_c2_04(h: E2EHarness) -> None:
     5,
     "F5/F7/F14",
     "T5_C2_05",
-    "24-matrix visual geometry and mobile 375px Hero non-overlap (4 pages x 2 themes x 3 viewports)",
+    "24-matrix visual geometry (4 pages x 2 themes x 3 viewports)",
 )
 def t5_c2_05(h: E2EHarness) -> None:
     viewports = ((1280, 800), (768, 1024), (375, 812))
@@ -1211,24 +1183,6 @@ def t5_c2_05(h: E2EHarness) -> None:
                         )
                         assert not study_geom["clippedFaces"], (
                             f".flashcard-face overflow on {label}: {study_geom['clippedFaces']}"
-                        )
-
-                    if fname == "home.html" and vp == (375, 812):
-                        overlap = page.evaluate(
-                            """() => {
-                                const d4 = document.querySelector('.hero-layer[data-depth="4"]').getBoundingClientRect();
-                                const h2 = document.querySelector('.hero-layer[data-depth="2"] .stage-heading').getBoundingClientRect();
-                                const ox = Math.max(0, Math.min(d4.right, h2.right) - Math.max(d4.left, h2.left));
-                                const oy = Math.max(0, Math.min(d4.bottom, h2.bottom) - Math.max(d4.top, h2.top));
-                                return {
-                                    area: Math.round(ox * oy),
-                                    d4: { t: Math.round(d4.top), b: Math.round(d4.bottom), l: Math.round(d4.left), r: Math.round(d4.right) },
-                                    h2: { t: Math.round(h2.top), b: Math.round(h2.bottom), l: Math.round(h2.left), r: Math.round(h2.right) },
-                                };
-                            }"""
-                        )
-                        assert overlap["area"] == 0, (
-                            f"Mobile Hero depth=4 overlaps depth=2 .stage-heading on {label}: {overlap}"
                         )
 
 

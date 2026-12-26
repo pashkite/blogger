@@ -6,11 +6,19 @@ Complete SSR-first Blogger Layouts v3 / Widget v2 XML theme redesign for **"PAsh
 ## Architecture
 - **SSR-First + Progressive Enhancement**: Blogger `<b:widget type='Blog' id='Blog1'>` renders full semantic HTML (`<article>`, headings, metadata, links, post body, pagination, native threaded comments, and `.jsonEscaped` `BlogPosting` JSON-LD) so crawlers and no-JS visitors receive complete content. Client-side JS progressively enhances 3D interactions, search popover, hierarchical category filtering, Study Space flashcards, paginated feed indexing, TOC, code copy, lightbox, and theme switching.
 - **Modular Source → Single Compiled Blogger XML**: Modular source files under `src/` are compiled by a zero-dependency Python 3.12 build script (`scripts/build.py`) into the single ready-to-paste Blogger XML theme at `/home/antigravity/pashkite/blogger/bloggerTheme`, validated for XML well-formedness and Blogger v3 rules, and rendered into static local preview HTML pages (`preview/`) for real-browser Playwright testing.
-- **Non-Neon Editorial Depth & Architectural 3D Aesthetic**:
-  - **Light Mode (Alabaster Editorial)**: Canvas `#F7F6FC`, elevated cards `#FFFFFF`, recessed surface `#EFECE6`, refined indigo-sapphire primary `#3730A3` / `#4338CA`, warm amber/terracotta secondary micro-accent `#B45309`, soft neutral multi-layer elevation shadows.
-  - **Dark Mode (Obsidian Architectural)**: Canvas `#0F111A`, elevated surface `#171A26`, card `#1E2231`, hairline border `rgba(255,255,255,0.08)`, soft slate-periwinkle `#818CF8` and warm sand/gold `#C8A96B`.
-  - **Strictly Zero Neon**: No saturated cyan/magenta/purple neon `box-shadow` glows, no cyberpunk grids, no glowing borders.
-  - **GPU-Composited 3D Motion**: Only `transform` and `opacity` animated; Hero 3D architectural floating stage (`perspective: 1200px`, `preserve-3d`, distinct `translateZ` planes), `rAF`-throttled pointer-tracked 3D card tilt (`±5–6deg`) + subtle matte specular sheen, 3D Study Space flashcard flip (`rotateY(180deg)`, `backface-visibility: hidden`), `.motion-ready` 3D scroll reveals, strictly gated by `@media (prefers-reduced-motion: reduce)` and `(hover: hover) and (pointer: fine)`.
+- **Design: 다꾸 노트 (scrapbook)** — supersedes the earlier editorial/3D-hero design:
+  - Grid-paper canvas; posts are photos pasted with masking tape at small angles. Angles use the CSS `rotate` property because `transform` belongs to the pointer tilt in `motion3d.js`.
+  - Handwriting (Gaegu + Yomogi for kana) for titles and labels; IBM Plex Sans KR/JP for post bodies.
+  - Home: cover phrase (no blog name), label stickers, collage, one flashcard of the day. Other pages show only the menu row. The blog name stays in `<title>`, JSON-LD, the 블로그 소개 note and the footer.
+  - Sidebar widgets are notes below the content, not a side column. A post without an image becomes a yellow memo.
+  - Light is pale-blue paper, dark is a navy notebook. No neon glows. `prefers-reduced-motion` disables tilt and flips.
+- **Two themes, one template** (`SKINS` in `scripts/build.py`): `bloggerTheme` is 다꾸 노트, `bloggerThemeSubway` is 전철 노선도 (`src/styles/subway.css`, `src/scripts/subway.js`, previews in `preview/subway/`). `<!-- skin:note -->` / `<!-- skin:subway -->` blocks in `src/template.xml` belong to one theme only.
+- **전철 노선도**: `subway.js` groups the home posts into lines by the first label (second level if present: `공부-일본어-JLPT N5` → 일본어선). Without JS the posts stay on one line.
+- **Head tags are printed once**: the theme does not include `all-head-content` (it repeats description/OG tags) and writes canonical, favicon and feed links itself. Blogger prints `·` as `&#183;` in text nodes, so fixed JSON-LD text uses `\u00b7` and `cleanStructuredData()` in `core.js` decodes the dynamic fields. Covered by `tests/e2e/test_seo_head.py`.
+- **No RSS or subscription links** in either theme. `preview/rss.html` only checks how an existing static page renders.
+- **Single source for shared markup**: `scripts/build.py` copies the `<!-- stickers -->` and `<!-- flashcards -->` blocks of `src/template.xml` into the previews.
+
+> F5 (3D hero) and the two-column part of F6 in the inventory and contracts below are historical; the current behaviour is what the F5/F6 tests describe.
 
 ## Code Layout
 ```
@@ -48,7 +56,7 @@ Every Survey feature is assigned a milestone (none unassigned).
 
 | # | Feature | Description | Milestone | Source |
 |---|---------|-------------|-----------|--------|
-| F1 | Valid Blogger XML v3/v2 & Build Pipeline | Well-formed XML, namespaces, `b:css='false'`, `b:js` enabled, single `<b:skin>`, `<b:template-skin>`, real sections/widgets (`Header1`, `PageList1`, `Blog1`, `Profile1`/About, `Label1`, `PopularPosts1`, `BlogArchive1`), `scripts/build.py` → `bloggerTheme` + `preview/` | M1 | survey_1, survey_3 |
+| F1 | Valid Blogger XML v3/v2 & Build Pipeline | Well-formed XML, namespaces, `b:css='false'`, `b:js` enabled, single `<b:skin>`, `<b:template-skin>`, real sections/widgets (`Header1`, `PageList1`, `Blog1`, `Profile1`/About, `Label1`, `PopularPosts1`, `BlogArchive1`), `scripts/build.py` → `bloggerTheme`, `bloggerThemeSubway` + previews | M1 | survey_1, survey_3 |
 | F2 | Scope-Correct SEO & SSR Architecture | `<head>` uses only `data:view.*`/`data:blog.*` + `all-head-content` (zero `data:post.*` in `<head>`); `Blog1` renders real SSR `<article>` HTML for home/label/search/post/static pages + `.jsonEscaped` `BlogPosting` JSON-LD & `WebSite` JSON-LD | M1 | survey_1, survey_3 |
 | F3 | Non-Neon Editorial Light & Dark Theme | Alabaster Light & Obsidian Dark palettes with mineral accents, neutral multi-layer elevation shadows, strictly zero neon glows, `localStorage` persistence, `#metaThemeColor` sync | M2, M3 | ORIGINAL_REQUEST, survey_2, survey_3 |
 | F4 | Sticky Header, Nav & Search Popover | Brand `PAshKite의 잡동사니`, dropdowns (`공부`, `전체 글`), language selector, `학습 공간` pill, theme toggle, accurate active-nav matching (fixes `홈` stuck active on `/p/...`), popover search (`/` & `⌘K`, `.title-hl` highlighting) | M1, M2, M3 | survey_1, survey_2 |

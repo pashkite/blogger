@@ -105,7 +105,7 @@ def _compute_effective_bg(page: Any, handle: Any) -> tuple[int, int, int]:
     5,
     "FIX3",
     "T5_FIX3_01",
-    "Fix 1 preserved: 4 study links point to study guide and zero standalone 공부 label link",
+    "Fix 1 preserved: both study links point to study guide and zero standalone 공부 label link",
     needs_browser=False,
 )
 def t5_fix3_01(h: E2EHarness) -> None:
@@ -116,8 +116,6 @@ def t5_fix3_01(h: E2EHarness) -> None:
         matched = {
             "nav_trigger": False,
             "dropdown_all": False,
-            "header_cta": False,
-            "hero_cta": False,
         }
         study_guide_anchors = 0
         for a in root.findall(".//xhtml:a", NS):
@@ -132,17 +130,11 @@ def t5_fix3_01(h: E2EHarness) -> None:
             if "dropdown-item" in cls and "학습 공간 전체" in text:
                 assert href == STUDY_GUIDE_URL, f"{label}: dropdown 학습 공간 전체 href={href!r}"
                 matched["dropdown_all"] = True
-            if "header-study-cta" in cls:
-                assert href == STUDY_GUIDE_URL, f"{label}: header-study-cta href={href!r}"
-                matched["header_cta"] = True
-            if "btn-primary" in cls and "학습 공간 들어가기" in text:
-                assert href == STUDY_GUIDE_URL, f"{label}: hero CTA href={href!r}"
-                matched["hero_cta"] = True
 
         missing = [k for k, v in matched.items() if not v]
         assert not missing, f"{label}: missing expected study guide links: {missing}"
-        assert study_guide_anchors == 4, (
-            f"{label}: expected exactly 4 study guide links, found {study_guide_anchors}"
+        assert study_guide_anchors == 2, (
+            f"{label}: expected exactly 2 study guide links, found {study_guide_anchors}"
         )
 
 
@@ -244,7 +236,8 @@ def t5_fix3_04(h: E2EHarness) -> None:
             if "WebSite" not in serialized:
                 continue
             found_website = True
-            assert EXPECTED_WEBSITE_DESC in serialized, (
+            # \u00b7 is the JSON spelling of "·": Blogger would print the bare character as &#183;.
+            assert EXPECTED_WEBSITE_DESC in serialized.replace("\\u00b7", "·"), (
                 f"{label}: WebSite JSON-LD missing fixed description {EXPECTED_WEBSITE_DESC!r}"
             )
             assert "blog.metaDescription" not in serialized, (
@@ -395,8 +388,8 @@ def t5_fix3_08(h: E2EHarness) -> None:
             assert (expected_text, expected_href) in anchors, (
                 f"{label}: footer missing policy link ({expected_text!r}, {expected_href!r}); got {anchors}"
             )
-        assert ("RSS 피드", "/feeds/posts/default?alt=rss&redirect=false") in anchors, (
-            f"{label}: footer missing RSS 피드 link; got {anchors}"
+        assert not any("rss" in href.lower() or "구독" in text for text, href in anchors), (
+            f"{label}: theme must not link to RSS or subscription pages: {anchors}"
         )
 
         footer_sec = next(
@@ -477,9 +470,9 @@ def t5_fix3_10(h: E2EHarness) -> None:
 
                 assert_no_horizontal_overflow(page, label=ctx)
 
-                # Verify all 3 policy links + RSS link are present and visible within viewport
+                # Verify all 3 policy links are present and visible within viewport
                 links = page.locator(".site-footer a").element_handles()
-                assert len(links) >= 4, f"{ctx}: expected >= 4 footer links, found {len(links)}"
+                assert len(links) >= 3, f"{ctx}: expected >= 3 footer links, found {len(links)}"
 
                 found_pairs: list[tuple[str, str]] = []
                 for handle in links:

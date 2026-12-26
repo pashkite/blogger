@@ -4,6 +4,7 @@
       b:defaultwidgetversion='2'
       b:layoutsVersion='3'
       b:responsive='true'
+      data-skin='note'
       data-theme='light'
       expr:data-page-type='data:view.isHomepage ? &quot;home&quot; : (data:view.isPost ? &quot;post&quot; : (data:view.isPage ? &quot;page&quot; : (data:view.isArchive ? &quot;archive&quot; : (data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot; ? &quot;study&quot; : (data:view.isSearch ? &quot;search&quot; : &quot;home&quot;)))))'
       expr:dir='data:blog.languageDirection'
@@ -15,7 +16,7 @@
 <head>
   <meta charset='UTF-8'/>
   <meta content='width=device-width, initial-scale=1, maximum-scale=5' name='viewport'/>
-  <meta content='#F7F6FC' id='metaThemeColor' name='theme-color'/>
+  <meta content='#EAF0FB' id='metaThemeColor' name='theme-color'/>
   <meta content='light dark' name='color-scheme'/>
   <meta content='strict-origin-when-cross-origin' name='referrer'/>
   <meta content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' name='robots'/>
@@ -25,9 +26,18 @@
   <link href='//img1.blogblog.com' rel='dns-prefetch'/>
   <link href='//resources.blogblog.com' rel='dns-prefetch'/>
   <link crossorigin='anonymous' href='https://www.blogger.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=IBM+Plex+Sans+JP:wght@400;600;700&amp;family=IBM+Plex+Sans+KR:wght@400;600;700&amp;family=Yomogi&amp;display=swap' rel='stylesheet'/>
   <link href='/sitemap.xml' rel='sitemap' type='application/xml'/>
 
-  <b:include data='blog' name='all-head-content'/>
+  <!-- all-head-content를 쓰지 않는다. 아래 메타·OG 태그와 겹쳐 두 번 출력되기 때문이다.
+       거기서 꼭 필요한 canonical, favicon, 피드 주소만 직접 넣는다. AdSense는 Blogger가 따로 넣는다. -->
+  <meta content='blogger' name='generator'/>
+  <link href='/favicon.ico' rel='icon' type='image/x-icon'/>
+  <link expr:href='data:view.url.canonical' rel='canonical'/>
+  <link expr:title='data:blog.title.escaped' href='/feeds/posts/default' rel='alternate' type='application/atom+xml'/>
+  <link expr:title='data:blog.title.escaped' href='/feeds/posts/default?alt=rss' rel='alternate' type='application/rss+xml'/>
 
   <meta content='m9nd8H_z7kpmaNJwtAXgfVI0_m_JCnc2wyoKvfsoovo' name='google-site-verification'/>
   <meta content='31947c16d2363bc7c56b4b9387b61734a0423e77' name='naver-site-verification'/>
@@ -80,8 +90,8 @@
     <meta expr:content='data:blog.logoUrl' name='twitter:image'/>
     <meta expr:content='data:blog.title.escaped' property='og:image:alt'/>
   <b:else/>
-    <meta content='https://resources.blogblog.com/img/blogger-logotype-color-black-1x.png' property='og:image'/>
-    <meta content='https://resources.blogblog.com/img/blogger-logotype-color-black-1x.png' name='twitter:image'/>
+    <meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjIDu2XGr1kXfhst-Xtop1U9YrlHDVJLOX28roMYju852yVtU8uui6cs10iFJL25Mr9Var2Oeh-SxkpfHHWeYaetfYXdJFtnekdBbAV5e9k2omGZ_Hk10uyHmuRlo5p2H7EkjIVD_26yGnnobt6Xkv2xnho2wY3JpXaKyigkiLEAH2DQIAUE7RDOsJvFJo/w1200-h630-p-k-no-nu/image.jpeg' property='og:image'/>
+    <meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjIDu2XGr1kXfhst-Xtop1U9YrlHDVJLOX28roMYju852yVtU8uui6cs10iFJL25Mr9Var2Oeh-SxkpfHHWeYaetfYXdJFtnekdBbAV5e9k2omGZ_Hk10uyHmuRlo5p2H7EkjIVD_26yGnnobt6Xkv2xnho2wY3JpXaKyigkiLEAH2DQIAUE7RDOsJvFJo/w1200-h630-p-k-no-nu/image.jpeg' name='twitter:image'/>
     <meta expr:content='data:blog.title.escaped' property='og:image:alt'/>
   </b:if>
 
@@ -91,7 +101,7 @@
     "@type": "WebSite",
     "name": "<data:blog.title.jsonEscaped/>",
     "url": "<data:blog.homepageUrl.canonical.jsonEscaped/>",
-    "description": "PAshKite의 일본어 N5 공부 노트와 AI·앱 실사용 기록입니다.",
+    "description": "PAshKite의 일본어 N5 공부 노트와 AI\u00b7앱 실사용 기록입니다.",
     "inLanguage": "ko",
     "potentialAction": {
       "@type": "SearchAction",
@@ -102,20 +112,20 @@
   </script>
 
   <script>//<![CDATA[
-  (function(){try{var t=localStorage.getItem('pk-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0F111A');}}catch(e){}})();
+  (function(){try{var t=localStorage.getItem('pk-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#1E2136');}}catch(e){}})();
   //]]></script>
 
   <b:skin><![CDATA[/*__INLINE_CSS__*/]]></b:skin>
   <b:template-skin><![CDATA[
-    body#layout { background: #F7F6FC; padding: 16px; font-family: sans-serif; }
-    body#layout .page-shell { display: grid; grid-template-columns: 7fr 3fr; gap: 16px; }
+    body#layout { background: #FFFFFF; padding: 16px; font-family: sans-serif; }
+    body#layout .page-shell { display: block; }
     body#layout #header-section, body#layout #nav-section, body#layout #footer-section {
-      background: #FFFFFF; border: 1px solid #DDDCE8; border-radius: 8px; padding: 10px; margin-bottom: 12px;
+      background: #FFFFFF; border: 1px solid #C3CFE8; border-radius: 8px; padding: 10px; margin-bottom: 12px;
     }
     body#layout #main-section, body#layout #sidebar-section {
-      background: #FFFFFF; border: 1px solid #DDDCE8; border-radius: 8px; padding: 12px;
+      background: #FFFFFF; border: 1px solid #C3CFE8; border-radius: 8px; padding: 12px;
     }
-    body#layout .hero-section, body#layout .lightbox, body#layout .modal { display: none; }
+    body#layout .header-stickers, body#layout .lightbox, body#layout .modal { display: none; }
   ]]></b:template-skin>
 </head>
 
@@ -133,13 +143,30 @@
         <b:section class='header-section' id='header-section' maxwidgets='1' showaddelement='no'>
           <b:widget id='Header1' locked='true' title='PAshKite의 잡동사니 (Header)' type='Header' version='2' visible='true'>
             <b:includable id='main'>
-              <a class='brand-link' expr:href='data:blog.homepageUrl'>
-                <span class='brand-title'><data:title/></span>
-                <span class='brand-url'>pashkite.blogspot.com</span>
-              </a>
+<!-- skin:note -->
+              <!-- 블로그 이름은 탭 제목과 블로그 소개 메모에 나온다. 표지에는 이 문구만 쓴다. -->
+              <b:if cond='data:view.isHomepage'>
+                <h1 class='cover-title'><span>기록이 쌓이고,</span> <span>배움이 이어지는 공간</span></h1>
+              </b:if>
+<!-- /skin:note -->
+<!-- skin:subway -->
+              <b:if cond='data:view.isHomepage'>
+                <h1 class='cover-title'>기록이 쌓이고, 배움이 이어지는 공간</h1>
+              <b:else/>
+                <a class='cover-title' expr:href='data:blog.homepageUrl'>기록이 쌓이고, 배움이 이어지는 공간</a>
+              </b:if>
+<!-- /skin:subway -->
             </b:includable>
           </b:widget>
         </b:section>
+<!-- skin:note -->
+        <!-- stickers:start -->
+        <div aria-hidden='true' class='header-stickers'>
+          <svg class='sticker sticker-star' focusable='false' viewBox='0 0 90 90'><path d='M45 8l11 24 26 3-19 18 5 26-23-13-23 13 5-26L8 35l26-3z' fill='#FFD04F' stroke='#FFFFFF' stroke-linejoin='round' stroke-width='6'/><path d='M37 43v5M53 43v5M39 55q6 6 12 0' fill='none' stroke='#33304A' stroke-linecap='round' stroke-width='3'/></svg>
+          <svg class='sticker sticker-cup' focusable='false' viewBox='0 0 90 90'><path d='M16 34h48v26a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16zM64 40h6a9 9 0 0 1 0 20h-6' fill='#F68FA8' stroke='#FFFFFF' stroke-linejoin='round' stroke-width='6'/><path d='M30 25q-5-6 0-13M45 25q-5-6 0-13' fill='none' stroke='#8A86A5' stroke-linecap='round' stroke-width='4'/></svg>
+        </div>
+        <!-- stickers:end -->
+<!-- /skin:note -->
       </div>
 
       <nav aria-label='주 메뉴' class='primary-nav' id='primaryNav'>
@@ -171,24 +198,12 @@
                   </b:loop>
                 </div>
               </div>
-              <a class='nav-link' data-nav-key='rss' href='/p/rss.html'>새 글 구독</a>
             </b:includable>
           </b:widget>
         </b:section>
       </nav>
 
       <div class='header-actions'>
-        <label class='sr-only' for='langSelect'>언어 선택</label>
-        <select aria-label='언어 선택' class='lang-select' id='langSelect'>
-          <option selected='selected' value='ko'>한국어</option>
-          <option value='ja'>日本語</option>
-          <option value='en'>English</option>
-        </select>
-
-        <a class='btn btn-primary btn-sm header-study-cta' href='/2026/11/japanese-beginner-jlpt-n5-study-guide.html'>
-          <span>학습 공간</span>
-        </a>
-
         <button aria-label='다크 모드 전환' aria-pressed='false' class='icon-btn' data-theme-toggle='true' id='themeToggleBtn' type='button'>
           <svg aria-hidden='true' class='icon-sun' focusable='false' height='18' viewBox='0 0 24 24' width='18'><circle cx='12' cy='12' fill='none' r='5' stroke='currentColor' stroke-width='2'/><path d='M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42' stroke='currentColor' stroke-linecap='round' stroke-width='2'/></svg>
           <svg aria-hidden='true' class='icon-moon' focusable='false' height='18' viewBox='0 0 24 24' width='18'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>
@@ -223,45 +238,7 @@
     </div>
   </header>
 
-  <!-- Homepage 50/50 Hero with 3D Architectural Stage -->
-  <b:if cond='data:view.isHomepage'>
-    <section aria-label='블로그 소개 배너' class='hero-section' id='heroSection'>
-      <div class='hero-inner'>
-        <div class='hero-copy'>
-          <span class='hero-badge'><data:blog.title/></span>
-          <h1 class='hero-title'>기록이 쌓이고,<br/>배움이 이어지는 공간.</h1>
-          <p class='hero-desc'>개발·프로젝트, 공부, 게임, 기록, 리뷰를 남기는 개인 블로그이자, 외국어와 자격증 공부를 정리하는 작은 학습 공간입니다.</p>
-          <div class='hero-actions'>
-            <a class='btn btn-primary' href='/2026/11/japanese-beginner-jlpt-n5-study-guide.html'>학습 공간 들어가기 →</a>
-            <a class='btn btn-secondary' href='#recentPosts'>최신 글 보기</a>
-          </div>
-        </div>
-        <div aria-label='3D 학습 및 기록 요약 스테이지' class='hero-stage'>
-          <div class='hero-scene' data-hero-scene='true'>
-            <div class='hero-layer hero-layer-base' data-depth='1'>
-              <span class='stage-label'>EDITORIAL ARCHIVE · 2026</span>
-            </div>
-            <div class='hero-layer hero-layer-main' data-depth='2'>
-              <span class='stage-chip'>JLPT N5 · 일본어 노트</span>
-              <strong class='stage-heading'>これ · それ · あれ</strong>
-              <p class='stage-sub'>지시어 핵심 정리 &amp; 3D 암기 카드</p>
-              <div class='stage-progress'><span style='width: 72%'/></div>
-            </div>
-            <div class='hero-layer hero-layer-accent' data-depth='3'>
-              <span class='stage-chip stage-chip-warm'>개발 · 웹 CSS</span>
-              <code class='stage-code'>transform-style: preserve-3d;</code>
-            </div>
-            <div class='hero-layer hero-layer-float' data-depth='4'>
-              <span class='stage-stat-num'>12+</span>
-              <span class='stage-stat-label'>누적 기록 · 4개 트랙</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </b:if>
-
-  <!-- 2-Column Main + Sidebar Layout -->
+  <!-- Content, then the note widgets -->
   <div class='page-shell'>
     <main class='main-column' id='mainContent'>
       <b:section class='main-section' id='main-section' maxwidgets='1' showaddelement='no'>
@@ -314,29 +291,12 @@
                     <button aria-selected='false' class='filter-chip' data-filter='CS' data-study-filter='CS' type='button'>CS · 개발</button>
                   </div>
                 </div>
-                <section aria-label='3D 암기 플래시카드' class='section-block flashcard-section' data-reveal='true'>
+                <section aria-label='암기 카드' class='section-block flashcard-section' data-reveal='true'>
                   <div class='section-head'>
-                    <h2 class='section-title'>3D 암기 플래시카드</h2>
-                    <p class='section-hint'>카드를 클릭하거나 Enter / Space 키로 뒤집어 뜻을 확인하세요.</p>
+                    <h2 class='section-title'>암기 카드</h2>
+                    <p class='section-hint'>카드를 누르면 뜻이 보입니다.</p>
                   </div>
-                  <div class='flashcard-grid' id='studyFlashcardGrid'>
-                    <div class='flashcard-scene'>
-                      <button aria-label='플래시카드 뒤집기: これ · それ · あれ' aria-pressed='false' class='flashcard-inner' type='button'>
-                        <span class='flashcard-face flashcard-front'>
-                          <span class='flashcard-badge'>JLPT N5 · 지시어</span>
-                          <strong class='flashcard-term'>これ · それ · あれ</strong>
-                          <span class='flashcard-reading'>코레 · 소레 · 아레</span>
-                          <span class='flashcard-cue'>뜻 보기 ↻</span>
-                        </span>
-                        <span class='flashcard-face flashcard-back'>
-                          <span class='flashcard-badge'>의미 &amp; 예문</span>
-                          <strong class='flashcard-meaning'>이것 · 그것 · 저것</strong>
-                          <span class='flashcard-example'>これは 日本語の 本です。</span>
-                          <span class='flashcard-cue'>앞면으로 ↺</span>
-                        </span>
-                      </button>
-                    </div>
-                  </div>
+                  <b:include name='flashcardDeck'/>
                 </section>
               <b:elseif cond='data:view.isSearch or data:view.isArchive'/>
                 <div class='study-filter-bar'>
@@ -345,41 +305,50 @@
                   </div>
                 </div>
               <b:elseif cond='data:view.isHomepage'/>
+<!-- skin:note -->
                 <section class='section-block categories-section' data-reveal='true' id='categories'>
                   <div class='section-head'>
                     <h2 class='section-title'>주요 카테고리</h2>
-                    <p class='section-hint'>주제별로 정리된 기록을 둘러보세요.</p>
                   </div>
                   <div class='category-grid'/>
                 </section>
+<!-- /skin:note -->
 
-                <b:if cond='data:posts.size gte 2'>
+<!-- skin:note -->
+                <b:if cond='data:posts.size gte 3'>
                   <section class='section-block featured-section' data-reveal='true' id='featuredPosts'>
-                    <div class='section-head'>
-                      <h2 class='section-title'>주목할 만한 글</h2>
-                    </div>
+                    <h2 class='sr-only'>새로 붙인 글</h2>
                     <div class='featured-bento'>
                       <b:loop index='idx' values='data:posts' var='post'>
                         <b:if cond='data:idx == 0'>
                           <b:include data='post' name='featuredPrimaryCard'/>
+                        <b:elseif cond='data:idx == 1'/>
+                          <b:include data='post' name='featuredCompactCard'/>
                         </b:if>
                       </b:loop>
-                      <b:if cond='data:posts.size gte 3'>
-                        <div class='featured-stack'>
-                          <b:loop index='idx' values='data:posts' var='post'>
-                            <b:if cond='data:posts.size gte 5'>
-                              <b:if cond='data:idx gte 1 and data:idx lt 4'>
-                                <b:include data='post' name='featuredCompactCard'/>
-                              </b:if>
-                            <b:elseif cond='data:idx == 1'/>
-                              <b:include data='post' name='featuredCompactCard'/>
-                            </b:if>
-                          </b:loop>
-                        </div>
-                      </b:if>
                     </div>
                   </section>
                 </b:if>
+<!-- /skin:note -->
+<!-- skin:subway -->
+                <b:if cond='not data:posts.empty'>
+                  <section aria-label='최신 글' class='station-sign'>
+                    <b:loop index='idx' values='data:posts' var='post'>
+                      <b:if cond='data:idx == 0'>
+                        <h2 class='sign-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                      </b:if>
+                    </b:loop>
+                    <div class='sign-bar'>
+                      <span class='sign-now'>최신 글</span>
+                      <b:loop index='idx' values='data:posts' var='post'>
+                        <b:if cond='data:idx == 1'>
+                          <a class='sign-next' expr:href='data:post.url'><data:post.title/></a>
+                        </b:if>
+                      </b:loop>
+                    </div>
+                  </section>
+                </b:if>
+<!-- /skin:subway -->
               </b:if>
 
               <section class='section-block recent-section' data-reveal='true' id='recentPosts'>
@@ -387,29 +356,28 @@
                   <h2 class='section-title'>
                     <b:if cond='data:view.isHomepage'>최신 글<b:else/><data:view.title.escaped/></b:if>
                   </h2>
-                  <b:if cond='data:view.isHomepage'>
-                    <p class='section-hint'>주목할 만한 글과 중복되지 않는 최근 기록입니다.</p>
-                  </b:if>
                 </div>
                 <b:if cond='data:posts.empty'>
                   <div class='static-page'>
                     <p>표시할 게시물이 아직 없습니다.</p>
                   </div>
                 <b:else/>
-                  <div class='post-grid' id='latestPosts'>
+                  <div expr:class='(data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot;) ? &quot;study-grid&quot; : &quot;post-grid&quot;' id='latestPosts'>
+<!-- skin:note -->
+                    <b:if cond='data:view.isHomepage'>
+                      <div class='memo-card'>
+                        <h3 class='memo-title'>오늘 외울 말</h3>
+                        <b:include name='flashcardDeck'/>
+                      </div>
+                    </b:if>
+<!-- /skin:note -->
                     <b:loop index='idx' values='data:posts' var='post'>
-                      <b:if cond='data:view.isHomepage and data:posts.size gte 5'>
-                        <b:if cond='data:idx gte 4'>
-                          <b:include data='post' name='postCard'/>
-                        </b:if>
-                      <b:elseif cond='data:view.isHomepage and data:posts.size gte 3'/>
+                      <b:if cond='data:view.isHomepage and data:posts.size gte 3'>
                         <b:if cond='data:idx gte 2'>
                           <b:include data='post' name='postCard'/>
                         </b:if>
-                      <b:elseif cond='data:view.isHomepage and data:posts.size gte 2'/>
-                        <b:if cond='data:idx gte 1'>
-                          <b:include data='post' name='postCard'/>
-                        </b:if>
+                      <b:elseif cond='data:view.isLabelSearch and data:view.search.label contains &quot;공부&quot;'/>
+                        <b:include data='post' name='studyCard'/>
                       <b:else/>
                         <b:include data='post' name='postCard'/>
                       </b:if>
@@ -421,6 +389,97 @@
               <b:include name='postPagination'/>
               </b:if>
             </b:if>
+          </b:includable>
+
+          <b:includable id='flashcardDeck'>
+            <!-- flashcards:start -->
+                  <div class='flashcard-grid' id='studyFlashcardGrid'>
+                    <div class='flashcard-scene'>
+                      <button aria-label='암기 카드 뒤집기: これ · それ · あれ' aria-pressed='false' class='flashcard-inner' type='button'>
+                        <span class='flashcard-face flashcard-front'>
+                          <span class='flashcard-badge'>지시어</span>
+                          <strong class='flashcard-term' lang='ja'>これ · それ · あれ</strong>
+                          <span class='flashcard-reading'>코레 · 소레 · 아레</span>
+                        </span>
+                        <span class='flashcard-face flashcard-back'>
+                          <span class='flashcard-badge'>뜻과 예문</span>
+                          <strong class='flashcard-meaning'>이것 · 그것 · 저것</strong>
+                          <span class='flashcard-example' lang='ja'>これは 日本語の 本です。</span>
+                        </span>
+                      </button>
+                    </div>
+                    <div class='flashcard-scene'>
+                      <button aria-label='암기 카드 뒤집기: おはようございます' aria-pressed='false' class='flashcard-inner' type='button'>
+                        <span class='flashcard-face flashcard-front'>
+                          <span class='flashcard-badge'>인사</span>
+                          <strong class='flashcard-term' lang='ja'>おはようございます</strong>
+                          <span class='flashcard-reading'>오하요- 고자이마스</span>
+                        </span>
+                        <span class='flashcard-face flashcard-back'>
+                          <span class='flashcard-badge'>뜻과 예문</span>
+                          <strong class='flashcard-meaning'>안녕하세요 (아침 인사)</strong>
+                          <span class='flashcard-example' lang='ja'>先生、おはようございます。</span>
+                        </span>
+                      </button>
+                    </div>
+                    <div class='flashcard-scene'>
+                      <button aria-label='암기 카드 뒤집기: はじめまして' aria-pressed='false' class='flashcard-inner' type='button'>
+                        <span class='flashcard-face flashcard-front'>
+                          <span class='flashcard-badge'>회화</span>
+                          <strong class='flashcard-term' lang='ja'>はじめまして</strong>
+                          <span class='flashcard-reading'>하지메마시테</span>
+                        </span>
+                        <span class='flashcard-face flashcard-back'>
+                          <span class='flashcard-badge'>뜻과 예문</span>
+                          <strong class='flashcard-meaning'>처음 뵙겠습니다</strong>
+                          <span class='flashcard-example' lang='ja'>はじめまして、パシュカイトです。</span>
+                        </span>
+                      </button>
+                    </div>
+                    <div class='flashcard-scene'>
+                      <button aria-label='암기 카드 뒤집기: ついたち · ふつか · みっか' aria-pressed='false' class='flashcard-inner' type='button'>
+                        <span class='flashcard-face flashcard-front'>
+                          <span class='flashcard-badge'>날짜</span>
+                          <strong class='flashcard-term' lang='ja'>ついたち · ふつか · みっか</strong>
+                          <span class='flashcard-reading'>츠이타치 · 후츠카 · 밋카</span>
+                        </span>
+                        <span class='flashcard-face flashcard-back'>
+                          <span class='flashcard-badge'>뜻과 예문</span>
+                          <strong class='flashcard-meaning'>1일 · 2일 · 3일</strong>
+                          <span class='flashcard-example' lang='ja'>四月 ついたちに 会いましょう。</span>
+                        </span>
+                      </button>
+                    </div>
+                    <div class='flashcard-scene'>
+                      <button aria-label='암기 카드 뒤집기: ふくろは いりません' aria-pressed='false' class='flashcard-inner' type='button'>
+                        <span class='flashcard-face flashcard-front'>
+                          <span class='flashcard-badge'>생활</span>
+                          <strong class='flashcard-term' lang='ja'>ふくろは いりません</strong>
+                          <span class='flashcard-reading'>후쿠로와 이리마센</span>
+                        </span>
+                        <span class='flashcard-face flashcard-back'>
+                          <span class='flashcard-badge'>뜻과 예문</span>
+                          <strong class='flashcard-meaning'>봉투는 필요 없습니다</strong>
+                          <span class='flashcard-example' lang='ja'>すみません、ふくろは いりません。</span>
+                        </span>
+                      </button>
+                    </div>
+                    <div class='flashcard-scene'>
+                      <button aria-label='암기 카드 뒤집기: いくらですか' aria-pressed='false' class='flashcard-inner' type='button'>
+                        <span class='flashcard-face flashcard-front'>
+                          <span class='flashcard-badge'>쇼핑</span>
+                          <strong class='flashcard-term' lang='ja'>いくらですか</strong>
+                          <span class='flashcard-reading'>이쿠라데스카</span>
+                        </span>
+                        <span class='flashcard-face flashcard-back'>
+                          <span class='flashcard-badge'>뜻과 예문</span>
+                          <strong class='flashcard-meaning'>얼마입니까?</strong>
+                          <span class='flashcard-example' lang='ja'>この コーヒーは いくらですか。</span>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                  <!-- flashcards:end -->
           </b:includable>
 
           <b:includable id='postCardBody' var='post'>
@@ -460,6 +519,12 @@
             </article>
           </b:includable>
 
+          <b:includable id='studyCard' var='post'>
+            <article class='study-card' data-reveal='true' data-tilt='true' expr:data-post-id='data:post.id' tabindex='0'>
+              <b:include data='post' name='postCardBody'/>
+            </article>
+          </b:includable>
+
           <b:includable id='featuredPrimaryCard' var='post'>
             <article class='featured-card featured-primary' data-reveal='true' data-tilt='true' expr:data-post-id='data:post.id' tabindex='0'>
               <b:include data='post' name='postCardBody'/>
@@ -479,6 +544,7 @@
               "@type": "BlogPosting",
               "headline": "<data:post.title.jsonEscaped/>",
               "description": "<data:view.description.jsonEscaped/>",
+              "inLanguage": "ko-KR",
               "url": "<data:post.url.canonical.jsonEscaped/>",
               "mainEntityOfPage": {
                 "@type": "WebPage",
@@ -488,13 +554,44 @@
               "dateModified": "<data:post.lastUpdated.iso8601/>",
               "author": {
                 "@type": "Person",
-                "name": "<data:post.author.name.jsonEscaped/>"
+                "name": "<b:if cond='data:post.author.name and data:post.author.name != &quot;ashktie&quot;'><data:post.author.name.jsonEscaped/><b:else/>PAshKite</b:if>"
               },
               "publisher": {
                 "@type": "Organization",
-                "name": "<data:blog.title.jsonEscaped/>"
+                "name": "<data:blog.title.jsonEscaped/>",
+                "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjIDu2XGr1kXfhst-Xtop1U9YrlHDVJLOX28roMYju852yVtU8uui6cs10iFJL25Mr9Var2Oeh-SxkpfHHWeYaetfYXdJFtnekdBbAV5e9k2omGZ_Hk10uyHmuRlo5p2H7EkjIVD_26yGnnobt6Xkv2xnho2wY3JpXaKyigkiLEAH2DQIAUE7RDOsJvFJo/w600-h600-p-k-no-nu/image.jpeg"
+                }
               }<b:if cond='data:post.featuredImage'>,
               "image": "<data:post.featuredImage.jsonEscaped/>"</b:if>
+            }
+            </script>
+
+            <script type='application/ld+json'>
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "<data:blog.homepageUrl.canonical.jsonEscaped/>"
+                },<b:if cond='data:post.labels.first'>
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "<data:post.labels.first.name.jsonEscaped/>",
+                  "item": "<data:post.labels.first.url.jsonEscaped/>"
+                },</b:if>
+                {
+                  "@type": "ListItem",
+                  "position": <b:if cond='data:post.labels.first'>3<b:else/>2</b:if>,
+                  "name": "<data:post.title.jsonEscaped/>",
+                  "item": "<data:post.url.canonical.jsonEscaped/>"
+                }
+              ]
             }
             </script>
 
@@ -538,6 +635,27 @@
           </b:includable>
 
           <b:includable id='staticPageView' var='post'>
+            <script type='application/ld+json'>
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "홈",
+                  "item": "<data:blog.homepageUrl.canonical.jsonEscaped/>"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "<data:post.title.jsonEscaped/>",
+                  "item": "<data:post.url.canonical.jsonEscaped/>"
+                }
+              ]
+            }
+            </script>
+
             <article class='static-page static-page-article' expr:data-page-url='data:post.url'>
               <header class='page-header'>
                 <h1 class='page-title'><data:post.title/></h1>
@@ -551,10 +669,10 @@
           <b:includable id='postPagination'>
             <nav aria-label='페이지 이동' class='blog-pager' id='blog-pager'>
               <b:if cond='data:newerPageUrl'>
-                <a class='btn btn-secondary btn-sm' expr:href='data:newerPageUrl'>← 최신 글</a>
+                <a class='btn btn-secondary btn-sm' expr:href='data:newerPageUrl'>최신 글</a>
               </b:if>
               <b:if cond='data:olderPageUrl'>
-                <a class='btn btn-secondary btn-sm' expr:href='data:olderPageUrl'>이전 글 →</a>
+                <a class='btn btn-secondary btn-sm' expr:href='data:olderPageUrl'>이전 글</a>
               </b:if>
             </nav>
           </b:includable>
@@ -651,7 +769,7 @@
     </main>
 
     <!-- Sidebar Column -->
-    <aside aria-label='사이드바' class='sidebar-column'>
+    <aside aria-label='블로그 정보' class='sidebar-column'>
       <b:section class='sidebar-section' id='sidebar-section' showaddelement='yes'>
         <b:widget id='Profile1' locked='false' title='블로그 소개' type='Profile' version='2' visible='true'>
           <b:includable id='main'>
@@ -671,7 +789,6 @@
                   개발과 프로젝트, 공부, 기록과 리뷰를 남기는 개인 블로그입니다.
                 </b:if>
               </p>
-              <a class='sidebar-link' href='/p/rss.html'>새 글 구독 보기 →</a>
             </section>
           </b:includable>
         </b:widget>
@@ -749,8 +866,6 @@
         <a href='https://pashkite.blogspot.com/p/blog-page.html'>개인정보처리방침</a>
         <span aria-hidden='true' class='footer-sep'>·</span>
         <a href='https://pashkite.blogspot.com/p/blog-page_513.html'>연락처</a>
-        <span aria-hidden='true' class='footer-sep'>·</span>
-        <a href='/feeds/posts/default?alt=rss&amp;redirect=false'>RSS 피드</a>
       </nav>
     </div>
     <b:section class='footer-section' id='footer-section' showaddelement='yes'/>

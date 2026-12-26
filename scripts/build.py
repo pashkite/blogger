@@ -28,7 +28,17 @@ JS_FILES = [
 ]
 
 TEMPLATE_FILE = "src/template.xml"
-OUTPUT_THEME = "bloggerTheme"
+
+# One template, two themes. "note" is 다꾸 노트, "subway" is 전철 노선도.
+SKINS: dict[str, dict[str, Any]] = {
+    "note": {"output": "bloggerTheme", "preview": "preview", "css": [], "js": []},
+    "subway": {
+        "output": "bloggerThemeSubway",
+        "preview": "preview/subway",
+        "css": ["src/styles/subway.css"],
+        "js": ["src/scripts/subway.js"],
+    },
+}
 CSS_MARKER = "/*__INLINE_CSS__*/"
 JS_MARKER = "/*__INLINE_JS__*/"
 
@@ -48,7 +58,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "5분 읽기",
         "labels": ["공부-일본어-JLPT N5", "공부-일본어-문법", "공부-일본어-입문"],
-        "accent": "#3730A3",
+        "accent": "#1F5C45",
         "motif": "これ · それ",
     },
     {
@@ -60,7 +70,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "6분 읽기",
         "labels": ["블로그 운영", "블로그"],
-        "accent": "#B45309",
+        "accent": "#A23B45",
         "motif": "Blogger v3",
     },
     {
@@ -72,7 +82,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "4분 읽기",
         "labels": ["공부-일본어-JLPT N5", "공부-일본어-회화"],
-        "accent": "#4338CA",
+        "accent": "#2F5DA8",
         "motif": "はじめまして",
     },
     {
@@ -84,7 +94,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "7분 읽기",
         "labels": ["개발-웹-CSS", "개발-웹-디자인"],
-        "accent": "#3730A3",
+        "accent": "#1F5C45",
         "motif": "preserve-3d",
     },
     {
@@ -96,7 +106,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "4분 읽기",
         "labels": ["공부-일본어-JLPT N5", "공부-일본어-회화"],
-        "accent": "#4338CA",
+        "accent": "#2F5DA8",
         "motif": "おはよう",
     },
     {
@@ -108,7 +118,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "6분 읽기",
         "labels": ["개발-파이썬-자동화", "블로그 운영"],
-        "accent": "#B45309",
+        "accent": "#A23B45",
         "motif": "build.py",
     },
     {
@@ -120,7 +130,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "5분 읽기",
         "labels": ["공부-일본어-문자", "공부-일본어-입문"],
-        "accent": "#3730A3",
+        "accent": "#1F5C45",
         "motif": "あいうえお",
     },
     {
@@ -132,7 +142,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "5분 읽기",
         "labels": ["공부-일본어-JLPT N5", "공부-일본어-회화"],
-        "accent": "#4338CA",
+        "accent": "#2F5DA8",
         "motif": "コンビニ",
     },
     {
@@ -144,7 +154,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "4분 읽기",
         "labels": ["공부-일본어-JLPT N5", "공부-일본어-어휘"],
-        "accent": "#3730A3",
+        "accent": "#1F5C45",
         "motif": "ついたち",
     },
     {
@@ -156,7 +166,7 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "5분 읽기",
         "labels": ["공부-CS-접근성", "개발-웹-CSS", "개발-웹-접근성"],
-        "accent": "#3730A3",
+        "accent": "#1F5C45",
         "motif": "A11y · 3D",
     },
     {
@@ -164,11 +174,11 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "date": "2026-10-16",
         "published": "2026-10-16T09:50:00+09:00",
         "title": "[공지] PAshKite의 잡동사니 2026 테마 개편 및 학습 공간 오픈 안내",
-        "summary": "더 깔끔한 2단 편집 레이아웃과 일본어 3D 암기 플래시카드가 포함된 학습 공간을 새롭게 열었습니다.",
+        "summary": "더 깔끔한 2단 편집 레이아웃과 일본어 암기 카드가 포함된 학습 공간을 새롭게 열었습니다.",
         "url": "post.html",
         "read_time": "3분 읽기",
         "labels": ["공지", "블로그 운영"],
-        "accent": "#B45309",
+        "accent": "#A23B45",
         "motif": "Notice 2026",
     },
     {
@@ -180,56 +190,10 @@ MOCK_POSTS: list[dict[str, Any]] = [
         "url": "post.html",
         "read_time": "5분 읽기",
         "labels": ["독서-기록", "회고"],
-        "accent": "#B45309",
+        "accent": "#A23B45",
         "motif": "Daily Note",
     },
 ]
-
-MOCK_FLASHCARDS: list[dict[str, str]] = [
-    {
-        "badge": "JLPT N5 · 지시어",
-        "term": "これ · それ · あれ",
-        "reading": "코레 · 소레 · 아레",
-        "meaning": "이것 · 그것 · 저것",
-        "example": "これは 日本語の 本です。",
-    },
-    {
-        "badge": "JLPT N5 · 인사",
-        "term": "おはようございます",
-        "reading": "오하요- 고자이마스",
-        "meaning": "안녕하세요 (아침 인사)",
-        "example": "先生、おはようございます。",
-    },
-    {
-        "badge": "JLPT N5 · 회화",
-        "term": "はじめまして",
-        "reading": "하지메마시테",
-        "meaning": "처음 뵙겠습니다",
-        "example": "はじめまして、パシュカイトです。",
-    },
-    {
-        "badge": "JLPT N5 · 날짜",
-        "term": "ついたち · ふつか · みっか",
-        "reading": "츠이타치 · 후츠카 · 밋카",
-        "meaning": "1일 · 2일 · 3일",
-        "example": "四月 ついたちに 会いましょう。",
-    },
-    {
-        "badge": "JLPT N5 · 생활",
-        "term": "ふくろは いりません",
-        "reading": "후쿠로와 이리마센",
-        "meaning": "봉투는 필요 없습니다",
-        "example": "すみません、ふくろは いりません。",
-    },
-    {
-        "badge": "JLPT N5 · 쇼핑",
-        "term": "いくらですか",
-        "reading": "이쿠라데스카",
-        "meaning": "얼마입니까?",
-        "example": "この コーヒーは いくらですか。",
-    },
-]
-
 
 def make_svg_thumb(motif: str, accent: str, subtitle: str) -> str:
     """Create a crisp 16:10 offline inline SVG data URI thumbnail."""
@@ -237,11 +201,11 @@ def make_svg_thumb(motif: str, accent: str, subtitle: str) -> str:
     safe_sub = html.escape(subtitle)
     svg = (
         f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' width='640' height='400'>"
-        f"<rect width='640' height='400' fill='#EFECE6'/>"
-        f"<rect x='36' y='36' width='568' height='328' rx='20' fill='#FFFFFF' stroke='#DDDCE8' stroke-width='2'/>"
+        f"<rect width='640' height='400' fill='#EDF3EF'/>"
+        f"<rect x='36' y='36' width='568' height='328' rx='20' fill='#FFFFFF' stroke='#D5DFD9' stroke-width='2'/>"
         f"<rect x='68' y='72' width='120' height='10' rx='5' fill='{accent}' opacity='0.85'/>"
-        f"<text x='68' y='198' font-family='sans-serif' font-size='46' font-weight='800' fill='#161920'>{safe_motif}</text>"
-        f"<text x='68' y='252' font-family='sans-serif' font-size='22' font-weight='600' fill='#4E5565'>{safe_sub}</text>"
+        f"<text x='68' y='198' font-family='sans-serif' font-size='46' font-weight='800' fill='#16231D'>{safe_motif}</text>"
+        f"<text x='68' y='252' font-family='sans-serif' font-size='22' font-weight='600' fill='#44534B'>{safe_sub}</text>"
         f"<circle cx='530' cy='112' r='34' fill='{accent}' opacity='0.12'/>"
         f"<circle cx='530' cy='112' r='16' fill='{accent}' opacity='0.28'/>"
         f"</svg>"
@@ -252,6 +216,16 @@ def make_svg_thumb(motif: str, accent: str, subtitle: str) -> str:
 def parse_leaf_label(label: str) -> str:
     parts = [p.strip() for p in label.split("-") if p.strip()]
     return parts[-1] if parts else label
+
+
+def template_block(root: Path, name: str) -> str:
+    """Return the static markup between `<!-- name:start -->` and `<!-- name:end -->`
+    in src/template.xml, so previews show exactly what the theme ships."""
+    src = read_text(root / TEMPLATE_FILE)
+    m = re.search(rf"<!-- {re.escape(name)}:start.*?-->(.*?)<!-- {re.escape(name)}:end -->", src, re.S)
+    if m is None:
+        raise ValueError(f"Template block '{name}' not found in {TEMPLATE_FILE}")
+    return m.group(1).strip()
 
 
 def render_tag_list(labels: list[str], max_visible: int = 2) -> str:
@@ -277,6 +251,27 @@ def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def skin_template(src: str, skin: str) -> str:
+    """Keep the `<!-- skin:NAME -->` blocks of one skin and drop the others."""
+
+    def pick(m: re.Match[str]) -> str:
+        return m.group(2) if m.group(1) == skin else ""
+
+    out = re.sub(r"<!-- skin:(\w+) -->\n(.*?)<!-- /skin:\1 -->\n", pick, src, flags=re.S)
+    if "skin:" in out:
+        raise ValueError("Unbalanced skin markers in " + TEMPLATE_FILE)
+    out = out.replace("data-skin='note'", f"data-skin='{skin}'")
+    if skin == "subway":
+        # The note home pulls two posts into a lead section; the subway home keeps all on the lines.
+        lead = "data:view.isHomepage and data:posts.size gte 3"
+        if out.count(lead) != 1:
+            raise ValueError("Lead-post condition not found in " + TEMPLATE_FILE)
+        out = out.replace(lead, "false")
+        out = out.replace("content='#EAF0FB'", "content='#FFFFFF'").replace("'#1E2136'", "'#1B2130'")
+        out = re.sub(r"family=Gaegu[^&]*&amp;", "", out).replace("&amp;family=Yomogi", "")
+    return out
+
+
 def assemble_bundle(root: Path, rel_paths: list[str]) -> tuple[str, list[tuple[str, str]]]:
     parts: list[str] = []
     files: list[tuple[str, str]] = []
@@ -287,13 +282,16 @@ def assemble_bundle(root: Path, rel_paths: list[str]) -> tuple[str, list[tuple[s
     return "\n".join(parts), files
 
 
-def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str, str, list[str]]:
+def validate_and_compile(root: Path, check_only: bool = False, skin: str = "note") -> tuple[str, str, str, list[str]]:
     errors: list[str] = []
 
     template_path = root / TEMPLATE_FILE
-    template_src = read_text(template_path)
-    css_bundle, css_sources = assemble_bundle(root, CSS_FILES)
-    js_bundle, js_sources = assemble_bundle(root, JS_FILES)
+    template_src = skin_template(read_text(template_path), skin)
+    output_theme = SKINS[skin]["output"]
+    css_bundle, css_sources = assemble_bundle(root, CSS_FILES + SKINS[skin]["css"])
+    js_bundle, js_sources = assemble_bundle(root, JS_FILES + SKINS[skin]["js"])
+    if skin == "subway":
+        js_bundle = js_bundle.replace("'#EAF0FB'", "'#FFFFFF'").replace("'#1E2136'", "'#1B2130'")
 
     # Check 1: Marker presence in src/template.xml
     css_count = template_src.count(CSS_MARKER)
@@ -315,12 +313,12 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
     compiled = template_src.replace(CSS_MARKER, css_bundle, 1).replace(JS_MARKER, js_bundle, 1)
 
     if CSS_MARKER in compiled:
-        errors.append(f"[Check 1] Leftover '{CSS_MARKER}' found in compiled {OUTPUT_THEME}.")
+        errors.append(f"[Check 1] Leftover '{CSS_MARKER}' found in compiled {output_theme}.")
     if JS_MARKER in compiled:
-        errors.append(f"[Check 1] Leftover '{JS_MARKER}' found in compiled {OUTPUT_THEME}.")
+        errors.append(f"[Check 1] Leftover '{JS_MARKER}' found in compiled {output_theme}.")
 
     # Check 4: Zero data:post. inside <head>...</head>
-    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+    for label, text in [(TEMPLATE_FILE, template_src), (output_theme, compiled)]:
         head_match = re.search(r"<head\b[^>]*>([\s\S]*?)</head>", text, flags=re.IGNORECASE)
         if not head_match:
             errors.append(f"[Check 4] Missing <head>...</head> block in {label}.")
@@ -332,7 +330,7 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
 
     # Check 5: Zero contentDocument / applyCommentFrameStyles anywhere in src/ or compiled output
     forbidden_patterns = ["contentDocument", "applyCommentFrameStyles"]
-    for rel, content in [(TEMPLATE_FILE, template_src)] + css_sources + js_sources + [(OUTPUT_THEME, compiled)]:
+    for rel, content in [(TEMPLATE_FILE, template_src)] + css_sources + js_sources + [(output_theme, compiled)]:
         for pat in forbidden_patterns:
             if pat in content:
                 errors.append(f"[Check 5] Forbidden cross-origin comment hack '{pat}' found in {rel}.")
@@ -407,14 +405,14 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
 
     # Check 8: b:js='false' / b:js="false" absent
     bjs_re = re.compile(r"""\bb:js\s*=\s*(['"])false\1""", re.IGNORECASE)
-    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+    for label, text in [(TEMPLATE_FILE, template_src), (output_theme, compiled)]:
         if bjs_re.search(text):
             errors.append(f"[Check 8] Forbidden b:js='false' found in {label}.")
 
     # Check 9: Forbidden Blogger v1 key data:post.snippet (without trailing 's') absent
     # Allows v2 data:post.snippets.short while rejecting data:post.snippet / data:post.snippet.jsonEscaped
     snippet_v1_re = re.compile(r"\bdata:post\.snippet\b")
-    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+    for label, text in [(TEMPLATE_FILE, template_src), (output_theme, compiled)]:
         if snippet_v1_re.search(text):
             errors.append(
                 f"[Check 9] Forbidden v1 key 'data:post.snippet' found in {label} "
@@ -426,7 +424,7 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
         r"""href\s*=\s*(['"])/search/label/%EA%B3%B5%EB%B6%80/?\1""",
         re.IGNORECASE,
     )
-    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+    for label, text in [(TEMPLATE_FILE, template_src), (output_theme, compiled)]:
         if study_label_re.search(text):
             errors.append(
                 f"[Check 10] Forbidden standalone study label link "
@@ -439,7 +437,7 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
         "naver-site-verification",
         "G-NDTV5JMGWC",
     )
-    for label, text in [(TEMPLATE_FILE, template_src), (OUTPUT_THEME, compiled)]:
+    for label, text in [(TEMPLATE_FILE, template_src), (output_theme, compiled)]:
         for token in required_head_tokens:
             if token not in text:
                 errors.append(
@@ -465,7 +463,7 @@ def validate_and_compile(root: Path, check_only: bool = False) -> tuple[str, str
             errors.append(f"[Check 2] Compiled XML parse error at line/col {exc.position}: {exc}")
 
         if not errors and not check_only:
-            out_path = root / OUTPUT_THEME
+            out_path = root / output_theme
             os.chmod(tmp_path, 0o644)
             os.replace(tmp_path, out_path)
             tmp_path = None
@@ -562,7 +560,15 @@ def build_mock_feed_script() -> str:
 }})();"""
 
 
-def render_header(active_key: str) -> str:
+def render_header(active_key: str, stickers: str, skin: str) -> str:
+    cover_html = ""
+    if active_key == "home" and skin == "subway":
+        cover_html = '<h1 class="cover-title">기록이 쌓이고, 배움이 이어지는 공간</h1>'
+    elif skin == "subway":
+        cover_html = '<a class="cover-title" href="home.html">기록이 쌓이고, 배움이 이어지는 공간</a>'
+    elif active_key == "home":
+        cover_html = '<h1 class="cover-title"><span>기록이 쌓이고,</span> <span>배움이 이어지는 공간</span></h1>'
+
     def nav_cls(key: str) -> str:
         return "nav-link is-active" if key == active_key else "nav-link"
 
@@ -572,10 +578,8 @@ def render_header(active_key: str) -> str:
     return f"""<header class="site-header" id="siteHeader">
   <div class="header-inner">
     <div class="header-brand">
-      <a class="brand-link" href="home.html">
-        <span class="brand-title">PAshKite의 잡동사니</span>
-        <span class="brand-url">pashkite.blogspot.com</span>
-      </a>
+      {cover_html}
+      {stickers}
     </div>
 
     <nav class="primary-nav" id="primaryNav" aria-label="주 메뉴">
@@ -601,20 +605,11 @@ def render_header(active_key: str) -> str:
           <a class="dropdown-item" role="menuitem" href="home.html#recentPosts">최신 글 전체</a>
           <a class="dropdown-item" role="menuitem" href="post.html">개발 · 웹 CSS</a>
           <a class="dropdown-item" role="menuitem" href="home.html#categories">카테고리별 보기</a>
-          <a class="dropdown-item" role="menuitem" href="rss.html">새 글 구독 (RSS)</a>
         </div>
       </div>
-      <a class="{nav_cls('rss')}" data-nav-key="rss" href="rss.html"{aria_cur('rss')}>새 글 구독</a>
     </nav>
 
     <div class="header-actions">
-      <label class="sr-only" for="langSelect">언어 선택</label>
-      <select class="lang-select" id="langSelect" aria-label="언어 선택">
-        <option value="ko" selected="selected">한국어</option>
-        <option value="ja">日本語</option>
-        <option value="en">English</option>
-      </select>
-      <a class="btn btn-primary btn-sm header-study-cta" href="study.html"><span>학습 공간</span></a>
       <button class="icon-btn" type="button" id="themeToggleBtn" data-theme-toggle="true" aria-label="다크 모드 전환" aria-pressed="false">
         <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -661,7 +656,7 @@ def render_sidebar() -> str:
         </li>"""
         )
 
-    return f"""<aside class="sidebar-column" aria-label="사이드바">
+    return f"""<aside class="sidebar-column" aria-label="블로그 정보"><div class="sidebar-section section">
   <section class="widget widget-profile" id="Profile1">
     <h2 class="widget-title">블로그 소개</h2>
     <div class="profile-head">
@@ -672,7 +667,6 @@ def render_sidebar() -> str:
       </div>
     </div>
     <p class="profile-bio">개발과 프로젝트, 게임, 기록과 리뷰 등 좋아하는 것을 기록하는 개인 블로그입니다. 작은 기록들이 모여, 조금 더 나은 하루가 되기를 바랍니다.</p>
-    <a class="sidebar-link" href="rss.html">블로그 소개 · 구독 보기 →</a>
   </section>
 
   <section class="widget widget-categories" id="Label1">
@@ -704,7 +698,7 @@ def render_sidebar() -> str:
       <li class="tree-node"><div class="tree-row"><a class="tree-link" href="home.html#recentPosts">블로그 운영</a><span class="count-badge">2</span></div></li>
       <li class="tree-node"><div class="tree-row"><a class="tree-link" href="home.html#recentPosts">독서·기록</a><span class="count-badge">1</span></div></li>
     </ul>
-    <a class="sidebar-link" href="home.html#recentPosts">전체 글 보기 →</a>
+    <a class="sidebar-link" href="home.html#recentPosts">전체 글 보기</a>
   </section>
 
   <section class="widget widget-popular" id="PopularPosts1">
@@ -726,7 +720,7 @@ def render_sidebar() -> str:
       </li>
     </ul>
   </section>
-</aside>"""
+</div></aside>"""
 
 
 def render_overlays_and_footer() -> str:
@@ -739,8 +733,6 @@ def render_overlays_and_footer() -> str:
       <a href="https://pashkite.blogspot.com/p/blog-page.html">개인정보처리방침</a>
       <span aria-hidden="true" class="footer-sep">·</span>
       <a href="https://pashkite.blogspot.com/p/blog-page_513.html">연락처</a>
-      <span aria-hidden="true" class="footer-sep">·</span>
-      <a href="rss.html">RSS 피드</a>
     </nav>
   </div>
 </footer>
@@ -801,7 +793,8 @@ def wrap_preview_page(
     js_bundle: str,
     mock_script: str,
     main_html: str,
-    hero_html: str = "",
+    stickers: str = "",
+    skin: str = "note",
     top_bar_html: str = "",
     extra_jsonld: str = "",
 ) -> str:
@@ -815,16 +808,20 @@ def wrap_preview_page(
         }
     )
     return f"""<!DOCTYPE html>
-<html lang="ko" data-theme="light" data-page-type="{page_type}">
+<html lang="ko" data-skin="{skin}" data-theme="light" data-page-type="{page_type}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <meta id="metaThemeColor" name="theme-color" content="#F7F6FC" />
+  <meta id="metaThemeColor" name="theme-color" content="#EAF0FB" />
   <title>{html.escape(title)}</title>
   <script type="application/ld+json">{website_ld}</script>
   {extra_jsonld}
   <script>
-  (function(){{try{{var t=localStorage.getItem('pk-theme');if(t==='dark'){{document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#0F111A');}}}}catch(e){{}}}})();
+  (function(){{try{{var t=localStorage.getItem('pk-theme');if(t==='dark'){{document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content','#1E2136');}}}}catch(e){{}}}})();
+  </script>
+  <script>
+  /* Web fonts only when a person opens the file directly; the E2E server stays offline. */
+  if(location.protocol==='file:'){{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=IBM+Plex+Sans+JP:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Yomogi&display=swap';document.head.appendChild(l);}}
   </script>
   <style id="pk-theme-styles">
 {css_bundle}
@@ -832,8 +829,7 @@ def wrap_preview_page(
 </head>
 <body>
   {top_bar_html}
-  {render_header(active_key)}
-  {hero_html}
+  {render_header(active_key, stickers, skin)}
   <div class="page-shell">
     <main class="main-column" id="mainContent">
       {main_html}
@@ -852,74 +848,34 @@ def wrap_preview_page(
 """
 
 
-def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]:
-    preview_dir = root / "preview"
+def generate_previews(root: Path, css_bundle: str, js_bundle: str, skin: str = "note") -> list[Path]:
+    preview_dir = root / SKINS[skin]["preview"]
     preview_dir.mkdir(parents=True, exist_ok=True)
     mock_script = build_mock_feed_script()
     generated: list[Path] = []
 
     # 1. preview/home.html
-    hero_html = """<section class="hero-section" id="heroSection" aria-label="블로그 소개 배너">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <span class="hero-badge">PAshKite의 잡동사니</span>
-      <h1 class="hero-title">기록이 쌓이고,<br />배움이 이어지는 공간.</h1>
-      <p class="hero-desc">개발·프로젝트, 공부, 게임, 기록, 리뷰를 남기는 개인 블로그이자, 그림·외국어·자격증 공부를 정리하는 작은 학습 공간입니다.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="study.html">학습 공간 들어가기 →</a>
-        <a class="btn btn-secondary" href="#recentPosts">최신 글 보기</a>
-      </div>
-    </div>
-    <div class="hero-stage" aria-label="3D 학습 및 기록 요약 스테이지">
-      <div class="hero-scene" data-hero-scene="true">
-        <div class="hero-layer hero-layer-base" data-depth="1">
-          <span class="stage-label">EDITORIAL ARCHIVE · 2026</span>
-        </div>
-        <div class="hero-layer hero-layer-main" data-depth="2">
-          <span class="stage-chip">JLPT N5 · 일본어 노트</span>
-          <strong class="stage-heading">これ · それ · あれ</strong>
-          <p class="stage-sub">지시어 핵심 정리 &amp; 3D 암기 카드</p>
-          <div class="stage-progress"><span style="width: 72%"></span></div>
-        </div>
-        <div class="hero-layer hero-layer-accent" data-depth="3">
-          <span class="stage-chip stage-chip-warm">개발 · 웹 CSS</span>
-          <code class="stage-code">transform-style: preserve-3d;</code>
-        </div>
-        <div class="hero-layer hero-layer-float" data-depth="4">
-          <span class="stage-stat-num">12</span>
-          <span class="stage-stat-label">누적 기록 · 4개 트랙</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>"""
-
     categories_html = """<section class="section-block categories-section" id="categories" data-reveal="true">
   <div class="section-head">
     <h2 class="section-title">주요 카테고리</h2>
-    <p class="section-hint">주제별로 정리된 기록을 둘러보세요.</p>
   </div>
   <div class="category-grid">
-    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="study.html">
-      <div class="card-sheen" aria-hidden="true"></div>
+    <article class="category-card" tabindex="0" role="link" data-card-href="study.html">
       <h3 class="category-name"><a href="study.html">공부</a></h3>
       <p class="category-desc">JLPT N5 일본어 문법·회화·어휘 노트</p>
       <span class="category-count">7편</span>
     </article>
-    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="post.html">
-      <div class="card-sheen" aria-hidden="true"></div>
+    <article class="category-card" tabindex="0" role="link" data-card-href="post.html">
       <h3 class="category-name"><a href="post.html">개발</a></h3>
       <p class="category-desc">웹 CSS 3D, 접근성, 파이썬 자동화</p>
       <span class="category-count">3편</span>
     </article>
-    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="home.html#recentPosts">
-      <div class="card-sheen" aria-hidden="true"></div>
+    <article class="category-card" tabindex="0" role="link" data-card-href="home.html#recentPosts">
       <h3 class="category-name"><a href="home.html#recentPosts">블로그 운영</a></h3>
       <p class="category-desc">Blogger 테마 설계와 운영 기록</p>
       <span class="category-count">2편</span>
     </article>
-    <article class="category-card" data-tilt="true" tabindex="0" role="link" data-card-href="home.html#recentPosts">
-      <div class="card-sheen" aria-hidden="true"></div>
+    <article class="category-card" tabindex="0" role="link" data-card-href="home.html#recentPosts">
       <h3 class="category-name"><a href="home.html#recentPosts">독서·기록</a></h3>
       <p class="category-desc">매일의 학습 회고와 정리 습관</p>
       <span class="category-count">1편</span>
@@ -928,25 +884,41 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
 </section>"""
 
     featured_primary = render_post_card(MOCK_POSTS[0], "featured-card featured-primary")
-    featured_stack = "".join(render_post_card(p, "featured-card featured-compact") for p in MOCK_POSTS[1:4])
-    recent_cards = "".join(render_post_card(p, "post-card") for p in MOCK_POSTS[4:])
+    featured_second = render_post_card(MOCK_POSTS[1], "featured-card featured-compact")
+    recent_cards = "".join(render_post_card(p, "post-card") for p in MOCK_POSTS[2:])
+    memo_card = f'''<div class="memo-card"><h3 class="memo-title">오늘 외울 말</h3>{template_block(root, "flashcards")}</div>'''
 
     home_main = f"""{categories_html}
 <section class="section-block featured-section" id="featuredPosts" data-reveal="true">
   <div class="section-head">
-    <h2 class="section-title">주목할 만한 글</h2>
+    <h2 class="sr-only">새로 붙인 글</h2>
   </div>
   <div class="featured-bento">
     {featured_primary}
-    <div class="featured-stack">{featured_stack}</div>
+    {featured_second}
   </div>
 </section>
 <section class="section-block recent-section" id="recentPosts" data-reveal="true">
   <div class="section-head">
     <h2 class="section-title">최신 글</h2>
-    <p class="section-hint">주목할 만한 글과 중복되지 않는 최근 기록입니다.</p>
   </div>
-  <div class="post-grid" id="latestPosts">{recent_cards}</div>
+  <div class="post-grid" id="latestPosts">{memo_card}{recent_cards}</div>
+</section>"""
+
+    if skin == "subway":
+        first, second = MOCK_POSTS[0], MOCK_POSTS[1]
+        home_main = f"""<section class="station-sign" aria-label="최신 글">
+  <h2 class="sign-title"><a href="{first['url']}">{html.escape(first['title'])}</a></h2>
+  <div class="sign-bar">
+    <span class="sign-now">최신 글</span>
+    <a class="sign-next" href="{second['url']}">{html.escape(second['title'])}</a>
+  </div>
+</section>
+<section class="section-block recent-section" id="recentPosts" data-reveal="true">
+  <div class="section-head">
+    <h2 class="section-title">최신 글</h2>
+  </div>
+  <div class="post-grid" id="latestPosts">{"".join(render_post_card(p) for p in MOCK_POSTS)}</div>
 </section>"""
 
     home_path = preview_dir / "home.html"
@@ -958,7 +930,8 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
-            hero_html=hero_html,
+            stickers=template_block(root, "stickers") if skin == "note" else "",
+            skin=skin,
             main_html=home_main,
         ),
         encoding="utf-8",
@@ -966,27 +939,6 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
     generated.append(home_path)
 
     # 2. preview/study.html
-    flashcards_html = []
-    for fc in MOCK_FLASHCARDS:
-        flashcards_html.append(
-            f"""<div class="flashcard-scene">
-  <button class="flashcard-inner" type="button" aria-pressed="false" aria-label="플래시카드 뒤집기: {html.escape(fc['term'])}">
-    <span class="flashcard-face flashcard-front">
-      <span class="flashcard-badge">{html.escape(fc['badge'])}</span>
-      <strong class="flashcard-term">{html.escape(fc['term'])}</strong>
-      <span class="flashcard-reading">{html.escape(fc['reading'])}</span>
-      <span class="flashcard-cue">뜻 보기 ↻</span>
-    </span>
-    <span class="flashcard-face flashcard-back">
-      <span class="flashcard-badge">의미 &amp; 예문</span>
-      <strong class="flashcard-meaning">{html.escape(fc['meaning'])}</strong>
-      <span class="flashcard-example">{html.escape(fc['example'])}</span>
-      <span class="flashcard-cue">앞면으로 ↺</span>
-    </span>
-  </button>
-</div>"""
-        )
-
     study_posts = [p for p in MOCK_POSTS if any(lbl.startswith("공부-") for lbl in p["labels"])]
     study_cards = "".join(render_post_card(p, "study-card") for p in study_posts)
 
@@ -1012,10 +964,10 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
 
 <section class="section-block flashcard-section" data-reveal="true" aria-labelledby="flashcardTitle">
   <div class="section-head">
-    <h2 class="section-title" id="flashcardTitle">3D 암기 플래시카드</h2>
-    <p class="section-hint">카드를 클릭하거나 Enter / Space 키로 뒤집어 뜻을 확인하세요.</p>
+    <h2 class="section-title" id="flashcardTitle">암기 카드</h2>
+    <p class="section-hint">카드를 누르면 뜻이 보입니다.</p>
   </div>
-  <div class="flashcard-grid">{"".join(flashcards_html)}</div>
+  {template_block(root, "flashcards")}
 </section>
 
 <section class="section-block study-posts-section" data-reveal="true">
@@ -1034,6 +986,8 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
+            stickers=template_block(root, "stickers") if skin == "note" else "",
+            skin=skin,
             main_html=study_main,
         ),
         encoding="utf-8",
@@ -1042,21 +996,38 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
 
     # 3. preview/post.html
     post0 = MOCK_POSTS[0]
-    fig1 = make_svg_thumb("これ · それ · あれ", "#3730A3", "화자·청자 거리 도식")
-    fig2 = make_svg_thumb("preserve-3d", "#B45309", "3D 카드 깊이 레이어")
+    fig1 = make_svg_thumb("これ · それ · あれ", "#1F5C45", "화자·청자 거리 도식")
+    fig2 = make_svg_thumb("preserve-3d", "#A23B45", "3D 카드 깊이 레이어")
     related_cards = "".join(render_post_card(p, "post-card") for p in MOCK_POSTS[2:5])
 
-    blog_posting_ld = safe_json_for_script(
+    # Blogger writes · as &#183; in text nodes; keep that here so the clean-up script is exercised.
+    post_title_raw = post0["title"].replace("·", "&#183;")
+    breadcrumb_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": n, "name": name, "item": f"https://pashkite.blogspot.com/{path}"}
+                for n, (name, path) in enumerate(
+                    [("홈", ""), (post0["labels"][0], "search/label/study"), (post_title_raw, "2026/11/japanese-demonstratives.html")], 1
+                )
+            ],
+        },
+        ensure_ascii=False,
+    )
+    blog_posting_ld = json.dumps(
         {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
-            "headline": post0["title"],
+            "headline": post_title_raw,
+            "inLanguage": "ko-KR",
             "description": post0["summary"],
             "url": "https://pashkite.blogspot.com/2026/11/japanese-demonstratives.html",
             "datePublished": post0["published"],
             "author": {"@type": "Person", "name": "PAshKite"},
             "publisher": {"@type": "Organization", "name": "PAshKite의 잡동사니"},
-        }
+        },
+        ensure_ascii=False,
     )
 
     reading_progress_html = """<div class="reading-progress" id="readingProgress" role="progressbar" aria-label="읽기 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -1152,15 +1123,18 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
+            stickers=template_block(root, "stickers") if skin == "note" else "",
+            skin=skin,
             top_bar_html=reading_progress_html,
             main_html=post_main,
-            extra_jsonld=f'<script type="application/ld+json">{blog_posting_ld}</script>',
+            extra_jsonld=f'<script type="application/ld+json">{blog_posting_ld}</script>\n'
+            f'  <script type="application/ld+json">{breadcrumb_ld}</script>',
         ),
         encoding="utf-8",
     )
     generated.append(post_path)
 
-    # 4. preview/rss.html
+    # 4. preview/rss.html: a static page. The themes do not link to it, but a blog may still have it.
     rss_main = """<article class="static-page rss-page">
   <header class="page-header">
     <h1 class="page-title">새 글 구독</h1>
@@ -1196,6 +1170,8 @@ def generate_previews(root: Path, css_bundle: str, js_bundle: str) -> list[Path]
             css_bundle=css_bundle,
             js_bundle=js_bundle,
             mock_script=mock_script,
+            stickers=template_block(root, "stickers") if skin == "note" else "",
+            skin=skin,
             main_html=rss_main,
         ),
         encoding="utf-8",
@@ -1213,27 +1189,27 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = args.root.resolve()
-    try:
-        compiled, css_bundle, js_bundle, errors = validate_and_compile(root, check_only=args.check_only)
-    except Exception as exc:
-        print(f"[BUILD ERROR] {exc}", file=sys.stderr)
-        return 1
+    for skin, conf in SKINS.items():
+        try:
+            compiled, css_bundle, js_bundle, errors = validate_and_compile(root, check_only=args.check_only, skin=skin)
+        except Exception as exc:
+            print(f"[BUILD ERROR] {conf['output']}: {exc}", file=sys.stderr)
+            return 1
 
-    if errors:
-        print("[BUILD ERROR] Validation failed:", file=sys.stderr)
-        for err in errors:
-            print(f"  - {err}", file=sys.stderr)
-        return 1
+        if errors:
+            print(f"[BUILD ERROR] {conf['output']} validation failed:", file=sys.stderr)
+            for err in errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
 
-    if args.check_only:
-        print(f"[BUILD OK] All 11 validation checks passed ({len(compiled):,} chars, check-only).")
-        return 0
+        if args.check_only:
+            print(f"[BUILD OK] {conf['output']}: all 11 validation checks passed ({len(compiled):,} chars, check-only).")
+            continue
 
-    print(f"[BUILD OK] Wrote {root / OUTPUT_THEME} ({len(compiled):,} chars) — all 11 validation checks passed.")
-
-    if not args.skip_preview:
-        previews = generate_previews(root, css_bundle, js_bundle)
-        print("[BUILD OK] Generated previews: " + ", ".join(p.name for p in previews))
+        print(f"[BUILD OK] Wrote {root / conf['output']} ({len(compiled):,} chars) — all 11 validation checks passed.")
+        if not args.skip_preview:
+            previews = generate_previews(root, css_bundle, js_bundle, skin)
+            print(f"[BUILD OK] Generated {conf['preview']}: " + ", ".join(p.name for p in previews))
 
     return 0
 
